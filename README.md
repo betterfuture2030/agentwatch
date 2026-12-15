@@ -4,7 +4,7 @@
 
 AgentWatch is a free, interactive chart of every publicly disclosed case in which an AI agent or AI model got around, or tried to get around, a security or safety control. Examples are escaping a sandbox, getting past a network boundary or allowlist, evading review or monitoring, tampering with logs or graders, and using exposed credentials. It covers April 30 to December 15, 2026, with 59 cases. The chart is the centrepiece, and every layer, day and case can be clicked through to the underlying sources.
 
-- **Website:** https://www.sie.life/agentwatch (staging copy: https://agentwatch-sie.vercel.app)
+- **Website:** https://agentwatch.sie.life
 - **Specification (PDF):** [downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf](downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf)
 - **Data sheet:** [data/incidents.xlsx](data/incidents.xlsx) · [data/incidents.csv](data/incidents.csv) · [data/daily-series.csv](data/daily-series.csv) · [data/incidents.json](data/incidents.json)
 - **DOI:** https://doi.org/10.5281/zenodo.25253994
@@ -60,7 +60,7 @@ A daily job re-runs this after the case list is updated. To preview the site loc
 
 ## How to cite
 
-> Social Impact Enterprises LLC (2026). *AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, Apr 30 – Dec 15, 2026* [data set, chart and specification]. https://www.sie.life/agentwatch. DOI: https://doi.org/10.5281/zenodo.25253994. Licensed under CC BY 4.0.
+> Social Impact Enterprises LLC (2026). *AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, Apr 30 – Dec 15, 2026* [data set, chart and specification]. https://agentwatch.sie.life. DOI: https://doi.org/10.5281/zenodo.25253994. Licensed under CC BY 4.0.
 
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 

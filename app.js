@@ -119,7 +119,7 @@
     $("asOf").textContent = "Figures as of " + fmt(t.date, true) + " (US Central time). Series " + fmt(meta.series_start, true) + " to " + fmt(meta.series_end, true) + ".";
   }
   function citeText() {
-    return "Social Impact Enterprises LLC (2026). AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, " + fmt(meta.series_start) + " – " + fmt(meta.series_end, true) + " [data set, chart and specification]. https://www.sie.life/agentwatch. DOI: https://doi.org/10.5281/zenodo.25253994. Licensed under CC BY 4.0.";
+    return "Social Impact Enterprises LLC (2026). AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, " + fmt(meta.series_start) + " – " + fmt(meta.series_end, true) + " [data set, chart and specification]. https://agentwatch.sie.life. DOI: https://doi.org/10.5281/zenodo.25253994. Licensed under CC BY 4.0.";
   }
   function buildCite() { $("citeText").textContent = citeText(); }
 

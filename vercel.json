@@ -27,5 +27,51 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "agentwatch-sie.vercel.app"
+        }
+      ],
+      "destination": "https://agentwatch.sie.life/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "agentwatch-steel.vercel.app"
+        }
+      ],
+      "destination": "https://agentwatch.sie.life/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "agentwatch-sie.vercel.app"
+        }
+      ],
+      "destination": "https://agentwatch.sie.life/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "agentwatch-steel.vercel.app"
+        }
+      ],
+      "destination": "https://agentwatch.sie.life/:path*",
+      "permanent": true
+    }
   ]
 }

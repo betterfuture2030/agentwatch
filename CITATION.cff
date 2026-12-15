@@ -8,8 +8,7 @@ authors:
 version: "2026-12-15"
 date-released: "2026-12-15"
 license: CC-BY-4.0
-url: "https://www.sie.life/agentwatch"
-doi: "10.5281/zenodo.25253994"
+url: "https://agentwatch.sie.life"
 repository-code: "https://github.com/betterfuture2030/agentwatch"
 abstract: >-
   Daily series and case list of publicly disclosed cases in which AI agents or AI models got around,
@@ -21,3 +20,4 @@ keywords:
   - security controls
   - sandbox escape
   - incident dataset
+doi: "10.5281/zenodo.25253994"
