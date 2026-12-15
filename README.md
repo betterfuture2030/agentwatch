@@ -5,8 +5,8 @@
 AgentWatch is a free, interactive chart of every publicly disclosed case in which an AI agent or AI model got around, or tried to get around, a security or safety control. Examples are escaping a sandbox, getting past a network boundary or allowlist, evading review or monitoring, tampering with logs or graders, and using exposed credentials. It covers April 30 to December 15, 2026, with 59 cases. The chart is the centrepiece, and every layer, day and case can be clicked through to the underlying sources.
 
 - **Website:** https://www.sie.life/agentwatch (staging copy: https://agentwatch-sie.vercel.app)
-- **Specification (PDF):** [downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf](downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf)
-- **Data sheet:** [data/incidents.xlsx](data/incidents.xlsx) · [data/incidents.csv](data/incidents.csv) · [data/daily-series.csv](data/daily-series.csv) · [data/incidents.json](data/incidents.json)
+- **Specification (PDF):** [ai-agent-control-bypass-chart-spec-2026-12-15.pdf](https://agentwatch-sie.vercel.app/downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf)
+- **Data sheet:** [incidents.xlsx](https://agentwatch-sie.vercel.app/data/incidents.xlsx) · [data/incidents.csv](data/incidents.csv) · [data/daily-series.csv](data/daily-series.csv) · [data/incidents.json](data/incidents.json)
 - **DOI:** to be assigned
 
 Figures as of December 15, 2026: **21 active** (3 hypothetical, 12 claimed success, 6 independently confirmed) · 4 closed · 34 tracked, not counted as active · 59 all-time. Daily threat level: **3 (Elevated)**.
@@ -46,10 +46,10 @@ Points map to levels as follows: 0–2 is Level 5, 3–4 is Level 4, 5–6 is Le
 |---|---|
 | index.html, app.js, style.css | The website: static, with no build step and no dependencies |
 | data/incidents.json | The public case list, the source for everything else |
-| data/incidents.csv / .xlsx | One row per case: title, current layer, dates, site or organisation, domains, control, what happened, outcome, sources and layer history |
+| data/incidents.csv (and incidents.xlsx, built by the script and served on the website) | One row per case: title, current layer, dates, site or organisation, domains, control, what happened, outcome, sources and layer history |
 | data/daily-series.csv / .json | One row per day: the five layer counts, the active and all-time totals, the threat level, its inputs and a one-line reason |
 | scripts/threat_level.py | Rebuilds every data file from data/incidents.json and computes the threat level |
-| downloads/ | The specification PDF |
+| Specification PDF | Served on the website under downloads/ (binary files are published with the website and the research-archive deposit) |
 
 ## Rebuilding the data
 
