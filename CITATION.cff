@@ -3,7 +3,9 @@ message: "If you use this data, chart or specification, please cite it as below.
 title: "AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, Apr 30 – Dec 15, 2026"
 type: dataset
 authors:
-  - name: "Social Impact Enterprises LLC"
+  - given-names: "Peter"
+    family-names: "Lowes"
+    affiliation: "Social Impact Enterprises LLC"
     website: "https://www.sie.life"
 version: "2026-12-15"
 date-released: "2026-12-15"

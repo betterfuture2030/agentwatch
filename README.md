@@ -60,7 +60,7 @@ A daily job re-runs this after the case list is updated. To preview the site loc
 
 ## How to cite
 
-> Social Impact Enterprises LLC (2026). *AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, Apr 30 – Dec 15, 2026* [data set, chart and specification]. https://www.sie.life/agentwatch. DOI: [to be assigned]. Licensed under CC BY 4.0.
+> Lowes, Peter (Social Impact Enterprises LLC) (2026). *AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, Apr 30 – Dec 15, 2026* [data set, chart and specification]. https://www.sie.life/agentwatch. DOI: [to be assigned]. Licensed under CC BY 4.0.
 
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 
