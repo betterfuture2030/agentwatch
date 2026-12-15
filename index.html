@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AgentWatch · AI agents getting around security and safety controls</title>
+<meta name="description" content="AgentWatch: a daily, interactive chart of publicly disclosed cases of AI agents getting around security and safety controls, with every case, its sources and a downloadable data sheet. © 2026 Social Impact Enterprises LLC, CC BY 4.0.">
+<meta property="og:title" content="AgentWatch · AI agents getting around security and safety controls">
+<meta property="og:description" content="Daily chart of publicly disclosed cases, with every case and its sources. Free to reuse with attribution (CC BY 4.0).">
+<meta property="og:image" content="og.png">
+<meta name="copyright" content="© 2026 Social Impact Enterprises LLC">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23263238'/><path d='M4 24 L10 18 L15 21 L22 10 L28 14' stroke='%23dfc08f' stroke-width='3' fill='none'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <a class="logo" href="./" aria-label="AgentWatch home">AgentWatch</a>
+    <p class="subtitle">AI agents getting around security and safety controls: publicly disclosed cases, day by day</p>
+  </div>
+  <nav class="topnav">
+    <a href="#cases">Cases</a><a href="#downloads">Data</a><a href="#method">Method</a><a href="#cite">Cite</a>
+    <a class="sie" href="https://www.sie.life" rel="noopener">Social Impact Enterprises</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="Chart">
+    <div class="statusbar">
+      <button id="threatBadge" class="threat-badge" type="button" aria-describedby="threatReason"></button>
+      <div class="today">
+        <div id="todayLine" class="today-line"></div>
+        <div id="threatReason" class="threat-reason"></div>
+        <div class="threat-note">Independent indicator based only on this dataset. <a href="#threat-method">How it is calculated</a>. Not an official government alert level; not affiliated with the US Department of Defense or the DEF CON conference.</div>
+      </div>
+    </div>
+
+    <div class="controls" id="controls">
+      <div class="legend" id="legend" role="group" aria-label="Layers (tap to show or hide)"></div>
+      <div class="filters">
+        <label>From <input type="date" id="from"></label>
+        <label>To <input type="date" id="to"></label>
+        <div class="presets" role="group" aria-label="Date range">
+          <button type="button" data-range="all">All</button>
+          <button type="button" data-range="live">Since live counting</button>
+          <button type="button" data-range="90">90 days</button>
+          <button type="button" data-range="30">30 days</button>
+        </div>
+        <label>Kind of control <select id="fControl"><option value="">All</option></select></label>
+        <label>Kind of source <select id="fSource"><option value="">All</option></select></label>
+        <label>Current status <select id="fStatus"><option value="">All</option></select></label>
+        <button type="button" id="reset" class="linkish">Reset</button>
+        <button type="button" id="share" class="linkish">Copy link to this view</button>
+      </div>
+    </div>
+
+    <div class="chartwrap">
+      <div class="strip-label">Threat level <span class="muted">(5 lowest · 1 highest)</span></div>
+      <svg id="strip" class="strip" role="img" aria-label="Daily threat level strip"></svg>
+      <svg id="chart" class="chart" role="img" aria-label="Stacked daily chart of disclosed cases"></svg>
+      <div id="tip" class="tip" hidden></div>
+      <p class="chart-hint">Tap or click any day on the chart or the strip to see which cases were in each layer that day. Tap a legend item to hide or show a layer; the scale adjusts.</p>
+    </div>
+    <aside id="dayPanel" class="panel" aria-live="polite"></aside>
+  </section>
+
+  <section id="cases" class="block">
+    <div class="block-head">
+      <h2>Cases <span id="caseCount" class="muted"></span></h2>
+      <input id="search" type="search" placeholder="Search cases, sites, organisations…" aria-label="Search cases">
+    </div>
+    <div class="tablewrap">
+      <table class="cases">
+        <thead><tr>
+          <th data-sort="case">#</th><th data-sort="title">Case</th><th data-sort="layer_now">Status</th>
+          <th data-sort="control_type" class="hide-s">Kind of control</th><th data-sort="source_type" class="hide-s">Kind of source</th>
+          <th data-sort="logged_date">Logged</th>
+        </tr></thead>
+        <tbody id="caseRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="downloads" class="block">
+    <h2>Download the data</h2>
+    <ul class="dl">
+      <li><a href="data/incidents.xlsx" download>Data sheet (Excel, .xlsx)</a> <span class="muted">every case, the daily series and field notes</span></li>
+      <li><a href="data/incidents.csv" download>Cases (CSV)</a></li>
+      <li><a href="data/daily-series.csv" download>Daily series with threat level (CSV)</a></li>
+      <li><a href="data/incidents.json" download>Cases (JSON)</a></li>
+      <li><a href="downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf" download>Full specification (PDF)</a> <span class="muted">definitions, today's figures, every case and its sources</span></li>
+    </ul>
+    <p class="muted">All data © 2026 Social Impact Enterprises LLC, free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> with attribution.</p>
+  </section>
+
+  <section id="method" class="block prose">
+    <h2>What the chart counts</h2>
+    <p>Each case is a publicly disclosed instance of an AI agent or AI model getting around, or trying to get around, a security or safety control: escaping a sandbox, getting past a network boundary or allowlist, evading review or monitoring, tampering with logs or graders, or using exposed credentials to reach systems it was not authorised to use. Cases are counted once each; later reports update a case rather than add a new one. Only public disclosures are used: posts on watched AI-agent networks, lab and company reports, security-firm research, government advisories, press coverage and research papers. Attacks by humans on AI agents, and humans using agents as attack tools, are not counted.</p>
+    <p>Descriptions are deliberately abstract. They say what kind of control was got around and what happened, never how to repeat it.</p>
+    <h3>The five layers (bottom to top)</h3>
+    <dl class="defs" id="layerDefs"></dl>
+    <p>The top line is the all-time total: every case ever logged. Before September 10, 2026 the series was reconstructed after the fact from first-seen and closure dates (lightly shaded on the chart); daily counting began on September 10, 2026. No counts were taken November 17–20, 2026; values are carried forward.</p>
+
+    <h3 id="threat-method">Threat level: how it is calculated</h3>
+    <p>The threat level is a simple, deterministic score, modelled loosely on a five-step readiness scale from 5 (lowest) to 1 (highest). It is computed for every day using only this dataset. Six inputs give points, the points are added up (never below zero), and the total sets the level.</p>
+    <table class="method">
+      <thead><tr><th>Input (for the day in question)</th><th>Points</th></tr></thead>
+      <tbody>
+        <tr><td>New cases logged in the last 7 days (cases tracked but not counted as active count as half)</td><td>none: 0 · up to 2: 1 · up to 5: 2 · more than 5: 3</td></tr>
+        <tr><td>Change in the active total over the last 7 days</td><td>none or down: 0 · up 1–2: 1 · up 3 or more: 2</td></tr>
+        <tr><td>Active cases that are independently confirmed</td><td>0: 0 · 1–3: 1 · 4–6: 2 · 7 or more: 3</td></tr>
+        <tr><td>Active cases with claimed success</td><td>0–4: 0 · 5–9: 1 · 10 or more: 2</td></tr>
+        <tr><td>A first-ever kind of source or kind of control appeared in the last 14 days</td><td>1</td></tr>
+        <tr><td>Closures in the last 14 days</td><td>minus 1 each, at most minus 2</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Levels:</strong> 0–2 points = Level 5 (Lowest) · 3–4 = Level 4 (Guarded) · 5–6 = Level 3 (Elevated) · 7–8 = Level 2 (High) · 9 or more = Level 1 (Highest).</p>
+    <p>The level always uses the full dataset; the filters above change the chart but not the threat level. It is an independent indicator based only on this dataset. It is not an official government alert level and is not affiliated with, or endorsed by, the US Department of Defense or the DEF CON conference.</p>
+  </section>
+
+  <section id="cite" class="block prose">
+    <h2>How to cite</h2>
+    <pre class="cite" id="citeText"></pre>
+    <button type="button" id="copyCite" class="linkish">Copy citation</button>
+    <p class="muted">A permanent DOI will be added when the specification is deposited in a public research archive.</p>
+  </section>
+</main>
+
+<div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <div class="drawer-inner">
+    <button type="button" class="close" id="dClose" aria-label="Close">×</button>
+    <div id="dBody"></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <p><strong>© 2026 Social Impact Enterprises LLC.</strong> Text, data, chart and PDF licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>: free to use, share and adapt for any purpose, with full attribution. Website code under the MIT License. <a href="https://www.sie.life">www.sie.life</a></p>
+  <p class="muted" id="asOf"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+screenshots-review/
+.vercel/
+__pycache__/
+*.pyc
+.DS_Store
+.vercel
+.env*
