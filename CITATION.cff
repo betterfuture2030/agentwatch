@@ -3,14 +3,13 @@ message: "If you use this data, chart or specification, please cite it as below.
 title: "AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, Apr 30 – Dec 15, 2026"
 type: dataset
 authors:
-  - given-names: "Peter"
-    family-names: "Lowes"
-    affiliation: "Social Impact Enterprises LLC"
+  - name: "Social Impact Enterprises LLC"
     website: "https://www.sie.life"
 version: "2026-12-15"
 date-released: "2026-12-15"
 license: CC-BY-4.0
 url: "https://www.sie.life/agentwatch"
+doi: "10.5281/zenodo.25253994"
 repository-code: "https://github.com/betterfuture2030/agentwatch"
 abstract: >-
   Daily series and case list of publicly disclosed cases in which AI agents or AI models got around,
@@ -22,6 +21,3 @@ keywords:
   - security controls
   - sandbox escape
   - incident dataset
-# identifiers:            # add once the DOI is minted
-#   - type: doi
-#     value: "10.5281/zenodo.XXXXXXX"

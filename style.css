@@ -110,3 +110,34 @@ pre.cite{white-space:pre-wrap;background:#f6f1e7;border:1px solid var(--line);bo
  .threat-badge .n{font-size:24px}
  .threat-badge .t{font-size:10px}
 }
+
+/* SIE logo in the header */
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-text{min-width:0}
+.sie-logo{display:block;flex:0 0 auto;line-height:0;border-radius:6px;overflow:hidden}
+.sie-logo img{display:block;height:36px;width:auto;max-width:100%;object-fit:contain;border-radius:6px}
+.sie-logo:focus-visible{outline:2px solid #1d5f8a;outline-offset:2px}
+
+/* Feedback form */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fb{max-width:720px;position:relative}
+.fb-row{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fb-row label{font-weight:600;font-size:14px}
+.fb-row label .muted{font-weight:400}
+.fb input,.fb select,.fb textarea{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%;min-height:42px}
+.fb textarea{resize:vertical;min-height:120px}
+.fb input:focus,.fb select:focus,.fb textarea:focus{outline:2px solid #1d5f8a;outline-offset:1px}
+.fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:4px}
+.fb-submit{font:inherit;font-weight:600;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:9px 18px;min-height:42px;cursor:pointer}
+.fb-note{font-size:12px;margin:10px 0 0}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.thanks{background:#e8f3e3;border:1px solid var(--accent);border-radius:8px;padding:10px 14px;font-weight:600}
+#feedbackForm[hidden]{display:none}
+@media (max-width:600px){
+ .brand{gap:9px}
+ .sie-logo img{height:28px}
+ .fb-grid{grid-template-columns:1fr}
+ .fb-submit{width:100%}
+}
+.fb-row[hidden]{display:none}

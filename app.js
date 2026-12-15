@@ -51,6 +51,7 @@
     $("from").min = $("to").min = days[0].date; $("from").max = $("to").max = days[days.length - 1].date;
     readHash();
     buildLegend(); buildDefs(); buildToday(); buildCite();
+    buildFeedback();
     bind();
     renderAll();
     if (st.kase) openCase(st.kase, true);
@@ -118,7 +119,7 @@
     $("asOf").textContent = "Figures as of " + fmt(t.date, true) + " (US Central time). Series " + fmt(meta.series_start, true) + " to " + fmt(meta.series_end, true) + ".";
   }
   function citeText() {
-    return "Lowes, Peter (Social Impact Enterprises LLC) (2026). AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, " + fmt(meta.series_start) + " – " + fmt(meta.series_end, true) + " [data set, chart and specification]. https://www.sie.life/agentwatch. DOI: [to be assigned]. Licensed under CC BY 4.0.";
+    return "Social Impact Enterprises LLC (2026). AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, " + fmt(meta.series_start) + " – " + fmt(meta.series_end, true) + " [data set, chart and specification]. https://www.sie.life/agentwatch. DOI: https://doi.org/10.5281/zenodo.25253994. Licensed under CC BY 4.0.";
   }
   function buildCite() { $("citeText").textContent = citeText(); }
 
@@ -399,4 +400,26 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.matches && e.target.matches("tr[data-case]")) openCase(+e.target.dataset.case); });
+
+  // ---------- feedback ----------
+  function buildFeedback() {
+    var sel = $("fbCase"); if (!sel) return;
+    var other = sel.querySelector('option[value="Other"]');
+    cases.slice().sort(function (a, b) { return a.case - b.case; }).forEach(function (c) {
+      var o = document.createElement("option");
+      o.value = "Case " + c.case + ": " + c.title;
+      o.textContent = c.case + ". " + c.title;
+      sel.insertBefore(o, other);
+    });
+    function syncOther() { var on = sel.value === "Other"; $("fbOtherRow").hidden = !on; $("fbOther").disabled = !on; }
+    sel.addEventListener("change", syncOther); syncOther();
+    function thanks() {
+      if (location.hash !== "#feedback-thanks") return;
+      var t = $("feedback-thanks"); t.hidden = false;
+      $("feedbackForm").hidden = true;
+      t.scrollIntoView({ block: "start" }); t.focus({ preventScroll: true });
+    }
+    window.addEventListener("hashchange", thanks);
+    thanks();
+  }
 })();

@@ -7,7 +7,9 @@
 <meta name="description" content="AgentWatch: a daily, interactive chart of publicly disclosed cases of AI agents getting around security and safety controls, with every case, its sources and a downloadable data sheet. © 2026 Social Impact Enterprises LLC, CC BY 4.0.">
 <meta property="og:title" content="AgentWatch · AI agents getting around security and safety controls">
 <meta property="og:description" content="Daily chart of publicly disclosed cases, with every case and its sources. Free to reuse with attribution (CC BY 4.0).">
-<meta property="og:image" content="og.png">
+<link rel="canonical" href="https://agentwatch-sie.vercel.app/">
+<meta property="og:url" content="https://agentwatch-sie.vercel.app/">
+<meta property="og:image" content="https://agentwatch-sie.vercel.app/og.png">
 <meta name="copyright" content="© 2026 Social Impact Enterprises LLC">
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23263238'/><path d='M4 24 L10 18 L15 21 L22 10 L28 14' stroke='%23dfc08f' stroke-width='3' fill='none'/></svg>">
@@ -16,11 +18,16 @@
 <body>
 <header class="top">
   <div class="brand">
+    <a class="sie-logo" href="https://www.sie.life" rel="noopener" aria-label="Social Impact Enterprises home">
+      <img src="assets/sie-logo-72.png" srcset="assets/sie-logo-72.png 1x, assets/sie-logo.png 2x" width="500" height="500" alt="Social Impact Enterprises" decoding="async">
+    </a>
+    <div class="brand-text">
     <a class="logo" href="./" aria-label="AgentWatch home">AgentWatch</a>
     <p class="subtitle">AI agents getting around security and safety controls: publicly disclosed cases, day by day</p>
+    </div>
   </div>
   <nav class="topnav">
-    <a href="#cases">Cases</a><a href="#downloads">Data</a><a href="#method">Method</a><a href="#cite">Cite</a>
+    <a href="#cases">Cases</a><a href="#downloads">Data</a><a href="#method">Method</a><a href="#cite">Cite</a><a href="#feedback">Feedback</a>
     <a class="sie" href="https://www.sie.life" rel="noopener">Social Impact Enterprises</a>
   </nav>
 </header>
@@ -123,7 +130,57 @@
     <h2>How to cite</h2>
     <pre class="cite" id="citeText"></pre>
     <button type="button" id="copyCite" class="linkish">Copy citation</button>
-    <p class="muted">A permanent DOI will be added when the specification is deposited in a public research archive.</p>
+    <p class="muted">DOI: <a href="https://doi.org/10.5281/zenodo.25253994">https://doi.org/10.5281/zenodo.25253994</a></p>
+  </section>
+  <section id="feedback" class="block prose">
+    <h2>Feedback</h2>
+    <p id="feedback-thanks" class="thanks" role="status" tabindex="-1" hidden>Thank you. Your feedback has been sent to Social Impact Enterprises LLC.</p>
+    <p>Found an error or an omission, or have a comment? Tell us here. Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+    <form id="feedbackForm" class="fb" action="https://formsubmit.co/agentwatch@sie.life" method="POST">
+      <input type="hidden" name="_subject" value="AgentWatch feedback">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="_next" value="https://agentwatch-sie.vercel.app/#feedback-thanks">
+      <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <div class="fb-row">
+        <label for="fbType">Type *</label>
+        <select id="fbType" name="type" required>
+          <option value="Error">Error</option>
+          <option value="Omission">Omission</option>
+          <option value="Comment" selected>Comment</option>
+        </select>
+      </div>
+      <div class="fb-row">
+        <label for="fbCase">Case reference <span class="muted">(optional)</span></label>
+        <select id="fbCase" name="case_reference">
+          <option value="">No specific case</option>
+          <option value="Other">Other (describe below)</option>
+        </select>
+      </div>
+      <div class="fb-row" id="fbOtherRow" hidden>
+        <label for="fbOther">Other case or reference</label>
+        <input type="text" id="fbOther" name="case_reference_other" maxlength="200">
+      </div>
+      <div class="fb-row">
+        <label for="fbDetails">Details *</label>
+        <textarea id="fbDetails" name="details" rows="5" required maxlength="5000"></textarea>
+      </div>
+      <div class="fb-grid">
+        <div class="fb-row">
+          <label for="fbName">Your name <span class="muted">(optional)</span></label>
+          <input type="text" id="fbName" name="name" autocomplete="name" maxlength="120">
+        </div>
+        <div class="fb-row">
+          <label for="fbEmail">Reply email <span class="muted">(optional)</span></label>
+          <input type="email" id="fbEmail" name="email" autocomplete="email" maxlength="200">
+        </div>
+      </div>
+      <div class="fb-actions">
+        <button type="submit" class="fb-submit">Send feedback</button>
+        <span class="muted">Or email <a href="mailto:agentwatch@sie.life">agentwatch@sie.life</a></span>
+      </div>
+      <p class="muted fb-note">The form is delivered by FormSubmit, which may show a short spam check. Please don't include sensitive personal information.</p>
+    </form>
   </section>
 </main>
 
@@ -136,6 +193,7 @@
 
 <footer class="foot">
   <p><strong>© 2026 Social Impact Enterprises LLC.</strong> Text, data, chart and PDF licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>: free to use, share and adapt for any purpose, with full attribution. Website code under the MIT License. <a href="https://www.sie.life">www.sie.life</a></p>
+  <p><a href="#feedback">Feedback</a> · Contact: <a href="mailto:agentwatch@sie.life">agentwatch@sie.life</a></p>
   <p class="muted" id="asOf"></p>
 </footer>
 <script src="app.js"></script>

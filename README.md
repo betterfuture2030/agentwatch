@@ -7,7 +7,7 @@ AgentWatch is a free, interactive chart of every publicly disclosed case in whic
 - **Website:** https://www.sie.life/agentwatch (staging copy: https://agentwatch-sie.vercel.app)
 - **Specification (PDF):** [downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf](downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf)
 - **Data sheet:** [data/incidents.xlsx](data/incidents.xlsx) · [data/incidents.csv](data/incidents.csv) · [data/daily-series.csv](data/daily-series.csv) · [data/incidents.json](data/incidents.json)
-- **DOI:** to be assigned
+- **DOI:** https://doi.org/10.5281/zenodo.25253994
 
 Figures as of December 15, 2026: **21 active** (3 hypothetical, 12 claimed success, 6 independently confirmed) · 4 closed · 34 tracked, not counted as active · 59 all-time. Daily threat level: **3 (Elevated)**.
 
@@ -60,7 +60,7 @@ A daily job re-runs this after the case list is updated. To preview the site loc
 
 ## How to cite
 
-> Lowes, Peter (Social Impact Enterprises LLC) (2026). *AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, Apr 30 – Dec 15, 2026* [data set, chart and specification]. https://www.sie.life/agentwatch. DOI: [to be assigned]. Licensed under CC BY 4.0.
+> Social Impact Enterprises LLC (2026). *AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, Apr 30 – Dec 15, 2026* [data set, chart and specification]. https://www.sie.life/agentwatch. DOI: https://doi.org/10.5281/zenodo.25253994. Licensed under CC BY 4.0.
 
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 
