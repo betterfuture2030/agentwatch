@@ -12,7 +12,8 @@ AgentWatch is a free, interactive chart of every publicly disclosed case in whic
 - **Website:** https://agentwatch.sie.life
 - **Specification (PDF):** [downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf](downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf)
 - **Data sheet:** [data/incidents.xlsx](data/incidents.xlsx) · [data/incidents.csv](data/incidents.csv) · [data/daily-series.csv](data/daily-series.csv) · [data/incidents.json](data/incidents.json)
-- **DOI:** https://doi.org/10.5281/zenodo.25253994
+- **Release stage:** pre-release (alpha). Definitions, methods and threat criteria may change before the beta. No DOI yet: a citable archived record is planned for the beta release.
+- **Method changelog:** [docs/METHOD_CHANGELOG.md](docs/METHOD_CHANGELOG.md) · **Data changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Figures as of December 15, 2026: **21 active** (3 hypothetical, 12 claimed success, 6 independently confirmed) · 4 closed · 34 tracked, not counted as active · 59 all-time. Daily ATCON (Agentic Threat Readiness Condition): **ATCON 5 · Normal**, on the scale recalibrated twice on December 16, 2026 (it was 3 (Elevated) on the earlier points-based score, then 4 (Heightened watch) after the first recalibration).
 
@@ -72,7 +73,7 @@ A daily job re-runs this after the case list is updated. To preview the site loc
 
 ## How to cite
 
-> Social Impact Enterprises LLC (2026). *AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, Apr 30 – Dec 15, 2026* [data set, chart and specification]. https://agentwatch.sie.life. DOI: https://doi.org/10.5281/zenodo.25253994. Licensed under CC BY 4.0.
+> Social Impact Enterprises LLC (2026). *AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, Apr 30 – Dec 15, 2026* [data set, chart and specification]. https://agentwatch.sie.life. Licensed under CC BY 4.0.
 
 Machine-readable citation metadata is in [CITATION.cff](CITATION.cff).
 

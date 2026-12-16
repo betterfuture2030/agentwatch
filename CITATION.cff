@@ -5,7 +5,7 @@ type: dataset
 authors:
   - name: "Social Impact Enterprises LLC"
     website: "https://www.sie.life"
-version: "2026-12-15"
+version: "2026-12-15 (method 0.4.0, pre-release)"
 date-released: "2026-12-15"
 license: CC-BY-4.0
 url: "https://agentwatch.sie.life"
@@ -14,10 +14,10 @@ abstract: >-
   Daily series and case list of publicly disclosed cases in which AI agents or AI models got around,
   or tried to get around, security and safety controls, with a deterministic daily threat level
   computed only from the dataset. Descriptions are abstract and contain no methods for repeating them.
+  Pre-release (alpha): definitions, methods and threat criteria may change before the beta.
 keywords:
   - AI agents
   - AI safety
   - security controls
   - sandbox escape
   - incident dataset
-doi: "10.5281/zenodo.25253994"

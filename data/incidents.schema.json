@@ -1,0 +1,326 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://agentwatch.sie.life/data/incidents.schema.json",
+ "title": "AgentWatch case list (data/incidents.json)",
+ "description": "Generated from scripts/model.py, method version 0.4.0. © 2026 Social Impact Enterprises LLC, CC BY 4.0.",
+ "type": "object",
+ "required": [
+  "meta",
+  "cases"
+ ],
+ "properties": {
+  "meta": {
+   "type": "object",
+   "required": [
+    "series_start",
+    "series_end",
+    "live_counting_start",
+    "method_version"
+   ],
+   "properties": {
+    "series_start": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "series_end": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "live_counting_start": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "method_version": {
+     "type": "string",
+     "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-z0-9.]+)?$"
+    }
+   }
+  },
+  "cases": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "case",
+     "title",
+     "layer_now",
+     "evidence_note",
+     "first_seen",
+     "first_seen_date",
+     "last_seen_date",
+     "logged_date",
+     "logged_note",
+     "closed_date",
+     "where",
+     "domains",
+     "who",
+     "control",
+     "control_type",
+     "source_type",
+     "what_happened",
+     "outcome",
+     "sources",
+     "layer_history",
+     "harm_rating"
+    ],
+    "properties": {
+     "case": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Case number. Stable; never reused."
+     },
+     "title": {
+      "type": "string",
+      "minLength": 5,
+      "description": "One-line abstract description."
+     },
+     "layer_now": {
+      "type": "string",
+      "enum": [
+       "Hypothetical",
+       "Claimed success",
+       "Independently confirmed",
+       "Closed",
+       "Tracked, not counted as active"
+      ],
+      "description": "Current layer on the legacy stacked chart (Hypothetical, Claimed success, Independently confirmed, Closed, Tracked, not counted as active). Kept unchanged for backward compatibility."
+     },
+     "evidence_note": {
+      "type": "string",
+      "description": "Free-text confidence note for tracked cases."
+     },
+     "first_seen": {
+      "type": "string",
+      "description": "First-seen date as the sources give it, in words."
+     },
+     "first_seen_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Earliest possible first-seen date (ISO). When only the month is known this is the first of the month; see first_seen_precision."
+     },
+     "first_seen_precision": {
+      "type": "string",
+      "enum": [
+       "day",
+       "month",
+       "quarter",
+       "year"
+      ],
+      "description": "How precise first_seen_date is: day, month, quarter or year."
+     },
+     "last_seen_date": {
+      "type": "string",
+      "pattern": "^(\\d{4}-\\d{2}(-\\d{2})?)?$",
+      "description": "Last date a source reported the activity."
+     },
+     "logged_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "The true date AgentWatch logged the case. Before method 0.4.0, cases logged on Sep 10, 2026 carried their reconstructed date here; that date is now in reconstructed_logged_date."
+     },
+     "reconstructed_logged_date": {
+      "type": "string",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+      "description": "For cases logged on Sep 10, 2026 and placed earlier on the reconstructed chart: the date used for that reconstruction. Empty otherwise."
+     },
+     "logged_note": {
+      "type": "string",
+      "description": "When the case was logged, in words."
+     },
+     "date_note": {
+      "type": "string",
+      "description": "Explains any date that looks inconsistent, for example a first-seen date before the series start."
+     },
+     "closed_date": {
+      "type": "string",
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+      "description": "Date the access route was shut, if closed."
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "open",
+       "closed",
+       "unreviewed"
+      ],
+      "description": "open or closed. Uses the existing closure rule (containment, control change, or a credible fix statement followed by 14 days with no new success claims). 'unreviewed' for tracked cases until the owner decides."
+     },
+     "where": {
+      "type": "string",
+      "description": "Site or organisation involved, in words."
+     },
+     "domains": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Web domains of the sites or organisations involved."
+     },
+     "who": {
+      "type": "string",
+      "description": "Which agent or model, in words."
+     },
+     "control": {
+      "type": "string",
+      "description": "The control involved, in words."
+     },
+     "control_type": {
+      "type": "string",
+      "description": "Kind of control (one of a fixed list)."
+     },
+     "source_type": {
+      "type": "string",
+      "description": "Kind of source the case rests on."
+     },
+     "what_happened": {
+      "type": "string",
+      "description": "What happened, abstractly. Never how to repeat it."
+     },
+     "outcome": {
+      "type": "string",
+      "description": "Outcome and status, in words."
+     },
+     "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "url",
+        "label"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "url": {
+         "type": "string",
+         "pattern": "^(https?://\\S+)?$"
+        },
+        "label": {
+         "type": "string"
+        },
+        "archive_url": {
+         "type": "string",
+         "pattern": "^https://web\\.archive\\.org/"
+        },
+        "archived_at": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "Public sources: url and label. archive_url and archived_at are added by the build from data/source-archive.json when a Wayback Machine copy exists."
+     },
+     "layer_history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": [
+        "date",
+        "layer"
+       ],
+       "properties": {
+        "date": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "layer": {
+         "type": "string",
+         "enum": [
+          "Hypothetical",
+          "Claimed success",
+          "Independently confirmed",
+          "Closed",
+          "Tracked, not counted as active"
+         ]
+        }
+       }
+      },
+      "description": "Dated layer changes on the legacy chart."
+     },
+     "harm_rating": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Reviewed ATCON harm rating (5 routine to 1 catastrophic), copied from data/threat-assessments.json."
+     },
+     "harm_rating_basis": {
+      "type": "string",
+      "description": "Basis of the harm rating, copied from data/threat-assessments.json."
+     },
+     "evidence_level": {
+      "type": "string",
+      "enum": [
+       "operator_acknowledged",
+       "third_party_verified",
+       "single_claim",
+       "agent_self_report",
+       "hypothetical",
+       "unreviewed"
+      ],
+      "description": "Strength of evidence: operator_acknowledged, third_party_verified, single_claim, agent_self_report or hypothetical. 'unreviewed' until the owner decides."
+     },
+     "evidence_history": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "date",
+        "evidence_level"
+       ],
+       "properties": {
+        "date": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "evidence_level": {
+         "type": "string",
+         "enum": [
+          "operator_acknowledged",
+          "third_party_verified",
+          "single_claim",
+          "agent_self_report",
+          "hypothetical",
+          "unreviewed"
+         ]
+        },
+        "note": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "Dated evidence_level changes: list of {date, evidence_level, note}."
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "baseline",
+       "low",
+       "medium",
+       "high",
+       "severe",
+       "emergency",
+       "unreviewed"
+      ],
+      "description": "Per-case severity, data only (modelled on CISA NCISS levels): baseline, low, medium, high, severe or emergency. Does not affect ATCON. 'unreviewed' until the owner decides."
+     },
+     "severity_rationale": {
+      "type": "string",
+      "description": "One line explaining the severity."
+     },
+     "setting": {
+      "type": "string",
+      "enum": [
+       "production_in_the_wild",
+       "operator_internal",
+       "lab_evaluation",
+       "controlled_study",
+       "unknown",
+       "unreviewed"
+      ],
+      "description": "Where it happened: production_in_the_wild, operator_internal, lab_evaluation, controlled_study or unknown. 'unreviewed' until the owner decides."
+     }
+    }
+   }
+  }
+ }
+}

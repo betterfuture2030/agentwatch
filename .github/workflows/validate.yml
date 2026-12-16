@@ -1,0 +1,23 @@
+name: Validate data
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl jsonschema
+      - name: Rebuild every output from source (also runs the schema and rule checks)
+        run: python3 scripts/threat_level.py
+        env:
+          AGENTWATCH_OFFLINE: "1"
+      - name: Generated files must match what is committed
+        run: |
+          git diff --exit-code -- . ':(exclude)data/incidents.xlsx' ':(exclude)data/SHA256SUMS' || {
+            echo "::error::Generated files are out of date. Run python3 scripts/threat_level.py and commit the result."; exit 1; }

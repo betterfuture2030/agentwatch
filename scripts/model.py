@@ -79,6 +79,11 @@ SEVERITY = [
 ]
 PRECISIONS = ["day", "month", "quarter", "year"]
 
+CSV_DEPRECATED = {
+    "harm_rating_for_threat_level": "Deprecated in method 0.4.0: an exact copy of harm_rating_for_atcon. It will be "
+                                    "removed in the next release; use harm_rating_for_atcon (or harm_rating in the JSON).",
+}
+
 ACTIVE_LAYERS = ("Independently confirmed", "Claimed success", "Hypothetical")
 
 
@@ -95,10 +100,16 @@ CASE_FIELDS = [
                                "confirmed, Closed, Tracked, not counted as active). Kept unchanged for backward compatibility."),
     ("evidence_note", "editorial", "Free-text confidence note for tracked cases."),
     ("first_seen", "editorial", "First-seen date as the sources give it, in words."),
-    ("first_seen_date", "editorial", "First-seen date (ISO)."),
+    ("first_seen_date", "editorial", "Earliest possible first-seen date (ISO). When only the month is known this is the "
+                                     "first of the month; see first_seen_precision."),
+    ("first_seen_precision", "editorial-new", "How precise first_seen_date is: day, month, quarter or year."),
     ("last_seen_date", "editorial", "Last date a source reported the activity."),
-    ("logged_date", "editorial", "Date the case entered the record."),
+    ("logged_date", "editorial", "The true date AgentWatch logged the case. Before method 0.4.0, cases logged on "
+                                 "Sep 10, 2026 carried their reconstructed date here; that date is now in reconstructed_logged_date."),
+    ("reconstructed_logged_date", "editorial-new", "For cases logged on Sep 10, 2026 and placed earlier on the reconstructed "
+                                                   "chart: the date used for that reconstruction. Empty otherwise."),
     ("logged_note", "editorial", "When the case was logged, in words."),
+    ("date_note", "editorial-new", "Explains any date that looks inconsistent, for example a first-seen date before the series start."),
     ("closed_date", "editorial", "Date the access route was shut, if closed."),
     ("status", "editorial-new", "open or closed. Uses the existing closure rule (containment, control change, or a "
                                 "credible fix statement followed by 14 days with no new success claims). 'unreviewed' "
@@ -111,8 +122,11 @@ CASE_FIELDS = [
     ("source_type", "editorial", "Kind of source the case rests on."),
     ("what_happened", "editorial", "What happened, abstractly. Never how to repeat it."),
     ("outcome", "editorial", "Outcome and status, in words."),
-    ("sources", "editorial", "Public sources: url and label."),
+    ("sources", "editorial", "Public sources: url and label. archive_url and archived_at are added by the build from "
+                             "data/source-archive.json when a Wayback Machine copy exists."),
     ("layer_history", "editorial", "Dated layer changes on the legacy chart."),
+    ("harm_rating", "derived", "Reviewed ATCON harm rating (5 routine to 1 catastrophic), copied from data/threat-assessments.json."),
+    ("harm_rating_basis", "derived", "Basis of the harm rating, copied from data/threat-assessments.json."),
     ("evidence_level", "editorial-new", "Strength of evidence: operator_acknowledged, third_party_verified, single_claim, "
                                         "agent_self_report or hypothetical. 'unreviewed' until the owner decides."),
     ("evidence_history", "editorial-new", "Dated evidence_level changes: list of {date, evidence_level, note}."),
@@ -159,8 +173,33 @@ def infer_precision(c):
     return None
 
 
+def migrate_dates(c):
+    c.setdefault("first_seen_precision", infer_precision(c) or "day")
+    # logged_date must be the true logging date; keep the reconstructed date separately
+    if "reconstructed_logged_date" not in c:
+        true = parse_logged_note(c.get("logged_note"))
+        if true and true != c["logged_date"]:
+            c["reconstructed_logged_date"] = c["logged_date"]
+            c["logged_date"] = true
+        else:
+            c["reconstructed_logged_date"] = ""
+    c.setdefault("date_note", DATE_NOTES.get(c["case"], ""))
+
+
+# Documented reasons for dates that would otherwise look wrong (method 0.4.0 review of the audit findings).
+DATE_NOTES = {
+    20: "The sources give no date for this cluster of incidents; it was placed at May 1, 2026, the first month of the "
+        "series. That is not the earliest possible date.",
+    22: "The activity began in March 2026, before the series starts (Apr 30, 2026). As a tracked case it enters the chart "
+        "on the day it was logged (Oct 7, 2026), so the series start does not need to move.",
+    23: "The activity began in April 2026, before the series starts (Apr 30, 2026). As a tracked case it enters the chart "
+        "on the day it was logged (Oct 9, 2026), so the series start does not need to move.",
+}
+
+
 def migrate_case(c, meta):
     """Additions for method 0.4.0. Idempotent: never overwrites a value that is already set."""
+    migrate_dates(c)
     c.setdefault("status", _default_status(c))
     c.setdefault("evidence_level", UNREVIEWED)
     c.setdefault("evidence_history", [])
@@ -180,6 +219,9 @@ def order_case(c):
 
 
 def derive_case(c, assess, archive):
+    a = assess.get(c["case"])
+    c["harm_rating"] = a["harm_rating"] if a else None
+    c["harm_rating_basis"] = a["basis"] if a else ""
     for s in c["sources"]:
         s.pop("archive_url", None)
         s.pop("archived_at", None)
@@ -208,8 +250,68 @@ def normalise(J, assess, archive):
     meta["method_version"] = METHOD_VERSION
     meta["method_version_date"] = METHOD_DATE
     meta["method_changelog"] = REPO + "/blob/main/docs/METHOD_CHANGELOG.md"
+    meta["schema"] = SITE + "/data/incidents.schema.json"
     ev = meta.setdefault("evidence_model", {})
     ev.setdefault("adopted", False)
     ev.setdefault("status", "Proposed in method 0.4.0; case values are under editorial review (see proposals/).")
     J["cases"] = [order_case(derive_case(migrate_case(c, meta), assess, archive)) for c in J["cases"]]
     return J
+
+
+# ---------- JSON Schema (data/incidents.schema.json is generated from this) ----------
+DATE = {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$"}
+DATE_OR_EMPTY = {"type": "string", "pattern": r"^(\d{4}-\d{2}-\d{2})?$"}
+STR = {"type": "string"}
+LAYER_NAMES = ["Hypothetical", "Claimed success", "Independently confirmed", "Closed", "Tracked, not counted as active"]
+
+
+def _enum(table, extra=(UNREVIEWED,)):
+    return {"type": "string", "enum": keys(table) + list(extra)}
+
+
+def field_schemas():
+    src = {"type": "object", "required": ["url", "label"], "additionalProperties": False, "properties": {
+        "url": {"type": "string", "pattern": r"^(https?://\S+)?$"}, "label": STR,
+        "archive_url": {"type": "string", "pattern": r"^https://web\.archive\.org/"}, "archived_at": STR}}
+    return {
+        "case": {"type": "integer", "minimum": 1}, "title": {"type": "string", "minLength": 5},
+        "layer_now": {"type": "string", "enum": LAYER_NAMES}, "evidence_note": STR, "first_seen": STR,
+        "first_seen_date": DATE, "first_seen_precision": {"type": "string", "enum": PRECISIONS},
+        "last_seen_date": {"type": "string", "pattern": r"^(\d{4}-\d{2}(-\d{2})?)?$",
+                           "description": "Last date a source reported the activity (YYYY-MM when only the month is known)."}, "logged_date": DATE, "reconstructed_logged_date": DATE_OR_EMPTY,
+        "logged_note": STR, "date_note": STR, "closed_date": DATE_OR_EMPTY,
+        "status": {"type": "string", "enum": ["open", "closed", UNREVIEWED]},
+        "where": STR, "domains": {"type": "array", "items": STR}, "who": STR,
+        "control": STR, "control_type": STR, "source_type": STR, "what_happened": STR, "outcome": STR,
+        "sources": {"type": "array", "minItems": 1, "items": src},
+        "layer_history": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["date", "layer"],
+                          "properties": {"date": DATE, "layer": {"type": "string", "enum": LAYER_NAMES}}}},
+        "harm_rating": {"type": "integer", "minimum": 1, "maximum": 5}, "harm_rating_basis": STR,
+        "evidence_level": _enum(EVIDENCE_LEVELS),
+        "evidence_history": {"type": "array", "items": {"type": "object", "required": ["date", "evidence_level"],
+                             "properties": {"date": DATE, "evidence_level": _enum(EVIDENCE_LEVELS), "note": STR}}},
+        "setting": _enum(SETTINGS), "severity": _enum(SEVERITY), "severity_rationale": STR,
+    }
+
+
+def schema():
+    fields = field_schemas()
+    props = {f: dict(fields.get(f, {}), description=desc) for f, _, desc in CASE_FIELDS}
+    required = [f for f, kind, _ in CASE_FIELDS if kind in ("editorial", "derived") and f not in OPTIONAL_FIELDS]
+    return {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": SITE + "/data/incidents.schema.json",
+        "title": "AgentWatch case list (data/incidents.json)",
+        "description": f"Generated from scripts/model.py, method version {METHOD_VERSION}. © 2026 Social Impact "
+                       "Enterprises LLC, CC BY 4.0.",
+        "type": "object", "required": ["meta", "cases"],
+        "properties": {
+            "meta": {"type": "object", "required": ["series_start", "series_end", "live_counting_start", "method_version"],
+                     "properties": {"series_start": DATE, "series_end": DATE, "live_counting_start": DATE,
+                                    "method_version": {"type": "string", "pattern": r"^\d+\.\d+\.\d+(-[a-z0-9.]+)?$"}}},
+            "cases": {"type": "array", "items": {"type": "object", "required": required, "properties": props}},
+        },
+    }
+
+
+OPTIONAL_FIELDS = {"harm_rating_basis"}

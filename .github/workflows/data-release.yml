@@ -1,0 +1,17 @@
+name: Tag data release
+on:
+  push:
+    branches: [main]
+    paths: ["data/**"]
+permissions:
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag data-vYYYY.MM.DD (once per day)
+        run: |
+          TAG="data-v$(date -u +%Y.%m.%d)"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then echo "$TAG exists"; exit 0; fi
+          git tag "$TAG" && git push origin "$TAG"

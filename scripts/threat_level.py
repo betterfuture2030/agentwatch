@@ -79,6 +79,80 @@ def effective_level(level, last_support, day):
     return cur
 
 
+def check_doi(meta):
+    """Record whether the DOI resolves. It is shown only when it resolves AND the owner has set meta.doi.publish
+    (no Zenodo record is published before the beta). Set AGENTWATCH_OFFLINE=1 to skip the network check."""
+    d = meta.setdefault("doi", {})
+    d.update({"id": model.DOI, "url": "https://doi.org/" + model.DOI})
+    d.setdefault("publish", False)
+    d.setdefault("note", "No DOI is published before the beta release; the Zenodo record is planned for the beta.")
+    if os.environ.get("AGENTWATCH_OFFLINE") != "1":
+        import urllib.request, urllib.error
+
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, *a, **k):
+                return None
+        try:
+            r = urllib.request.build_opener(NoRedirect).open(urllib.request.Request(d["url"], method="HEAD"), timeout=15)
+            code = r.status
+        except urllib.error.HTTPError as e:
+            code = e.code
+        except Exception as e:  # network unavailable: keep the last known result
+            code = None
+            print(f"DOI check skipped ({type(e).__name__}); keeping last result")
+        if code is not None:
+            d["resolves"] = code in (200, 301, 302, 303, 307, 308)
+            d["last_status"] = code
+            d["checked"] = dt.date.today().isoformat()
+    d.setdefault("resolves", False)
+    d["show"] = bool(d["resolves"] and d["publish"])
+
+
+def write_citation(meta):
+    """CITATION.cff is generated so that its version, dates and DOI (only when shown) stay in step with the data."""
+    lines = [
+        "cff-version: 1.2.0",
+        'message: "If you use this data, chart or specification, please cite it as below."',
+        f'title: "AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, '
+        f'{_short(meta["series_start"])} – {_short(meta["series_end"], True)}"',
+        "type: dataset",
+        "authors:",
+        '  - name: "Social Impact Enterprises LLC"',
+        '    website: "https://www.sie.life"',
+        f'version: "{meta["series_end"]} (method {model.METHOD_VERSION}, pre-release)"',
+        f'date-released: "{meta["series_end"]}"',
+        "license: CC-BY-4.0",
+        'url: "https://agentwatch.sie.life"',
+        f'repository-code: "{model.REPO}"',
+        "abstract: >-",
+        "  Daily series and case list of publicly disclosed cases in which AI agents or AI models got around,",
+        "  or tried to get around, security and safety controls, with a deterministic daily threat level",
+        "  computed only from the dataset. Descriptions are abstract and contain no methods for repeating them.",
+        "  Pre-release (alpha): definitions, methods and threat criteria may change before the beta.",
+        "keywords:",
+    ] + [f"  - {k}" for k in ("AI agents", "AI safety", "security controls", "sandbox escape", "incident dataset")]
+    if meta["doi"]["show"]:
+        lines.append(f'doi: "{model.DOI}"')
+    with open(os.path.join(DATA, "..", "CITATION.cff"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+def _short(iso, year=False):
+    d = dt.date.fromisoformat(iso)
+    return d.strftime("%b ") + str(d.day) + (", " + str(d.year) if year else "")
+
+
+def write_checksums():
+    import hashlib
+    names = ["daily-series.csv", "daily-series.json", "incidents.csv", "incidents.json", "incidents.schema.json",
+             "incidents.xlsx", "threat-assessments.json"]
+    with open(os.path.join(DATA, "SHA256SUMS"), "w", encoding="utf-8") as f:
+        for n in names:
+            p = os.path.join(DATA, n)
+            if os.path.exists(p):
+                f.write(hashlib.sha256(open(p, "rb").read()).hexdigest() + "  " + n + "\n")
+
+
 def normalise_source():
     """Fill defaults for new fields and recompute derived fields in data/incidents.json (the source file)."""
     path = os.path.join(DATA, "incidents.json")
@@ -86,7 +160,11 @@ def normalise_source():
     A, assess = load_assessments(J["cases"])
     archive = model.load_json(os.path.join(DATA, "source-archive.json"), {}).get("sources", {})
     model.normalise(J, assess, archive)
+    check_doi(J["meta"])
     model.save_source_json(path, J)
+    with open(os.path.join(DATA, "incidents.schema.json"), "w", encoding="utf-8") as f:
+        json.dump(model.schema(), f, indent=1, ensure_ascii=False)
+        f.write("\n")
     return J
 
 
@@ -213,7 +291,8 @@ CASE_COLS = [
 ]
 # Columns added in method 0.4.0. They go after the existing columns so that column positions do not move.
 NEW_COLS = [
-    ("status", "status"), ("evidence_level", "evidence_level"), ("setting", "setting"),
+    ("first_seen_precision", "first_seen_precision"), ("reconstructed_logged_date", "reconstructed_logged_date"),
+    ("date_note", "date_note"), ("status", "status"), ("evidence_level", "evidence_level"), ("setting", "setting"),
     ("evidence_history", "evidence_history"), ("severity", "severity"), ("severity_rationale", "severity_rationale"),
 ]
 
@@ -309,7 +388,7 @@ def write(meta, cases, rows):
     for f, kind, desc in model.CASE_FIELDS:
         if f not in present:
             continue
-        wsf.append([f, col_of.get(f, "(JSON only)"), kind_txt[kind], desc])
+        wsf.append([f, col_of.get(f, "harm_rating_for_atcon" if f == "harm_rating" else "(JSON only)"), kind_txt[kind], desc])
     wsf.append(["", "harm_rating_for_atcon", "Recomputed by the build", "Reviewed ATCON harm rating (5 routine to 1 catastrophic)."])
     for col, note in getattr(model, "CSV_DEPRECATED", {}).items():
         wsf.append(["", col, "Deprecated", note])
@@ -364,6 +443,8 @@ def run(root=None):
     if not validate.report(errors, warnings):
         raise SystemExit("validation failed; outputs not written")
     write(meta, cases, rows)
+    write_citation(meta)
+    write_checksums()
     return meta, cases, rows
 
 

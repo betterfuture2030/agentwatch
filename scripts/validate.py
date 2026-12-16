@@ -39,15 +39,40 @@ def check_independence(c, errors, warnings):
                         "operator itself made the statement")
 
 
+def check_schema(J, root, errors):
+    try:
+        import jsonschema
+    except ImportError:
+        errors.append("jsonschema is not installed (pip install jsonschema); the schema check cannot run")
+        return
+    S = json.load(open(os.path.join(root, "data", "incidents.schema.json"), encoding="utf-8"))
+    v = jsonschema.Draft202012Validator(S)
+    for e in sorted(v.iter_errors(J), key=lambda e: list(e.path)):
+        where = "/".join(str(p) for p in e.path)
+        if len(e.path) >= 2 and e.path[0] == "cases":
+            where = f"case {J['cases'][e.path[1]].get('case')} " + "/".join(str(p) for p in list(e.path)[2:])
+        errors.append(f"schema: {where}: {e.message[:200]}")
+
+
+def check_dates(c, meta, errors, warnings):
+    if c["first_seen_date"] < meta["series_start"] and not c.get("date_note"):
+        errors.append(f"case {c['case']}: first_seen_date {c['first_seen_date']} is before series_start "
+                      f"{meta['series_start']} with no date_note explaining why")
+    if c.get("status") == "closed" and not c.get("closed_date"):
+        warnings.append(f"case {c['case']}: status is closed but closed_date is empty")
+
+
 def validate(root=model.ROOT):
     errors, warnings = [], []
     J = json.load(open(os.path.join(root, "data", "incidents.json"), encoding="utf-8"))
+    check_schema(J, root, errors)
     seen = set()
     for c in J["cases"]:
         if c["case"] in seen:
             errors.append(f"case {c['case']}: duplicate case number")
         seen.add(c["case"])
         check_independence(c, errors, warnings)
+        check_dates(c, J["meta"], errors, warnings)
     return errors, warnings
 
 

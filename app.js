@@ -60,7 +60,8 @@
   var st = { from: null, to: null, hide: {}, ctrl: "", src: "", status: "", ev: "", set: "", day: null, kase: null, q: "", sort: "case", dir: 1 };
 
   function fmt(iso, withYear) {
-    var p = iso.split("-"); var s = MON[+p[1] - 1] + " " + (+p[2]);
+    var p = iso.split("-"); if (p.length === 2) return MON[+p[1] - 1] + " " + p[0]; // month precision
+    var s = MON[+p[1] - 1] + " " + (+p[2]);
     return withYear ? s + ", " + p[0] : s;
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -196,10 +197,14 @@
     if (meta.method_version && $("methodVersion")) $("methodVersion").firstChild.textContent = "Method version " + meta.method_version + " (pre-release) · ";
     $("asOf").textContent = "Figures as of " + fmt(t.date, true) + " (US Central time). Series " + fmt(meta.series_start, true) + " to " + fmt(meta.series_end, true) + ".";
   }
+  function doiShown() { return !!(meta.doi && meta.doi.show); }
   function citeText() {
-    return "Social Impact Enterprises LLC (2026). AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, " + fmt(meta.series_start) + " – " + fmt(meta.series_end, true) + " [data set, chart and specification]. https://agentwatch.sie.life. DOI: https://doi.org/10.5281/zenodo.25253994. Licensed under CC BY 4.0.";
+    return "Social Impact Enterprises LLC (2026). AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases, " + fmt(meta.series_start) + " – " + fmt(meta.series_end, true) + " [data set, chart and specification; method " + (meta.method_version || "") + ", pre-release]. https://agentwatch.sie.life." + (doiShown() ? " DOI: " + meta.doi.url + "." : "") + " Licensed under CC BY 4.0.";
   }
-  function buildCite() { $("citeText").textContent = citeText(); }
+  function buildCite() {
+    $("citeText").textContent = citeText();
+    var dl = $("doiLine"); if (dl && doiShown()) { dl.innerHTML = 'DOI: <a href="' + esc(meta.doi.url) + '">' + esc(meta.doi.url) + "</a>"; dl.hidden = false; }
+  }
 
   function bind() {
     $("from").addEventListener("change", function () { if (this.value in dayIdx) { st.from = this.value; if (st.from > st.to) st.to = st.from; clampDay(); renderAll(); } });
@@ -571,7 +576,7 @@
     h += "<dt>Control involved</dt><dd>" + esc(c.control) + ' <span class="muted">(' + esc(c.control_type) + ")</span></dd>";
     h += "<dt>What happened</dt><dd>" + esc(c.what_happened) + "</dd>";
     h += "<dt>Outcome and status</dt><dd>" + esc(c.outcome) + "</dd>";
-    h += "<dt>Dates</dt><dd>First seen: " + esc(c.first_seen) + "<br>Logged: " + esc(c.logged_note) + "<br>Last seen: " + fmt(c.last_seen_date, true) + (c.closed_date ? "<br>Closed: " + fmt(c.closed_date, true) : "") + "</dd>";
+    h += "<dt>Dates</dt><dd>First seen: " + esc(c.first_seen) + "<br>Logged: " + esc(c.logged_note) + "<br>Last seen: " + (c.last_seen_date ? fmt(c.last_seen_date, true) : "not stated") + (c.date_note ? '<br><span class="muted">Date note: ' + esc(c.date_note) + "</span>" : "") + (c.closed_date ? "<br>Closed: " + fmt(c.closed_date, true) : "") + "</dd>";
     h += '<dt>Category on the chart, by date</dt><dd class="hist">' + c.layer_history.map(function (x) { return '<a href="#" data-goday="' + x.date + '">' + fmt(x.date, true) + "</a>: " + esc(x.layer) + (x.date < meta.live_counting_start ? ' <span class="muted">(reconstructed after the fact)</span>' : ""); }).join("<br>") + "</dd>";
     h += "<dt>Kind of source</dt><dd>" + esc(c.source_type) + "</dd>";
     h += '<dt>Sources</dt><dd><ul class="src">' + c.sources.map(function (s) { return "<li>" + (s.url ? '<a href="' + esc(s.url) + '" rel="noopener nofollow" target="_blank">' + esc(s.url) + "</a>" : "") + (s.label ? " " + esc(s.label) : "") + "</li>"; }).join("") + "</ul></dd>";

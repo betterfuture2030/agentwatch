@@ -1,0 +1,16 @@
+{
+  "title": "AgentWatch: AI agents getting around security and safety controls. Publicly disclosed cases",
+  "upload_type": "dataset",
+  "description": "Daily series and case list of publicly disclosed cases in which AI agents or AI models got around, or tried to get around, security and safety controls, with the ATCON daily indicator computed only from the dataset. Descriptions are abstract and contain no methods for repeating them. Prepared for the beta release; no record has been published yet.",
+  "creators": [
+    { "name": "Social Impact Enterprises LLC" }
+  ],
+  "license": "CC-BY-4.0",
+  "access_right": "open",
+  "keywords": ["AI agents", "AI safety", "security controls", "sandbox escape", "incident dataset"],
+  "related_identifiers": [
+    { "identifier": "https://agentwatch.sie.life", "relation": "isDocumentedBy", "resource_type": "dataset" },
+    { "identifier": "https://github.com/betterfuture2030/agentwatch", "relation": "isSupplementedBy", "resource_type": "software" }
+  ],
+  "notes": "Owner action before publishing: confirm the creators (people and ORCID iDs, if any), the version (method 1.0.0-beta) and the description."
+}

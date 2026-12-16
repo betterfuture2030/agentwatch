@@ -1,0 +1,31 @@
+# Changelog
+
+Data and method changes to AgentWatch, newest first. Method changes are described in detail in
+[docs/METHOD_CHANGELOG.md](docs/METHOD_CHANGELOG.md). Entries tagged **correction** are listed on the
+[/corrections](https://agentwatch.sie.life/corrections) page.
+
+Data releases are tagged `data-vYYYY.MM.DD`; checksums of the data files are in `data/SHA256SUMS`.
+
+## Unreleased (method 0.4.0, pre-release)
+
+- **method** Evidence level, setting and status added to every case as separate fields; values are `unreviewed` until
+  owner review. Proposals: `proposals/reclassification-v2.csv`.
+- **method** Posts by AI agent accounts no longer count towards independence; the build enforces this.
+- **method** `method_version` added to the case file and the daily series; method changelog started.
+- **data** Per-case `severity` field added (data only; does not affect ATCON). Proposals: `proposals/severity-v2.csv`.
+- **correction** 2026-12-16: `logged_date` of cases 1–4 and 6–18 now gives the true logging date (Sep 10, 2026); the
+  reconstructed date they carried before is kept in `reconstructed_logged_date`. The chart is unchanged; the "new cases
+  in the last 7 days" figure for days before Sep 10 changes accordingly.
+- **correction** 2026-12-16: cases 19 and 20 have a month-only `last_seen_date` (2026-09), which the case drawer showed
+  as an invalid date. It now reads "Sep 2026".
+- **data** `first_seen_precision` and `date_note` added; cases 20, 22 and 23 carry a note explaining their first-seen
+  date.
+- **data** Harm rating added to `incidents.json` (`harm_rating`, `harm_rating_basis`). The CSV column
+  `harm_rating_for_threat_level` (a duplicate of `harm_rating_for_atcon`) is deprecated and will be removed in the next
+  release.
+- **data** JSON Schema published at `data/incidents.schema.json` and checked in the build and in CI.
+- **data** The DOI line is hidden: no Zenodo record will be published before the beta.
+
+## 2026-12-16 (method 0.3.0)
+
+- **method** ATCON named, and recalibrated twice in one day (see the method changelog, versions 0.2.0 and 0.3.0).
