@@ -1,0 +1,15 @@
+{
+  "name": "AgentWatch",
+  "short_name": "AgentWatch",
+  "description": "Daily chart of publicly disclosed cases of AI agents getting around security and safety controls.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#00a6dd",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

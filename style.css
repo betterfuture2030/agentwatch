@@ -326,3 +326,13 @@ html[data-theme="dark"] .legend button[aria-pressed=false]{opacity:.55}
 .sh-theme-opts button{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--ink);padding:6px 11px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .sh-theme-opts button[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
 .sh-theme-opts button+button{border-left:1px solid var(--line)}
+
+/* ===== AgentWatch logo (concept A) + SIE logo in the footer ===== */
+.sh-logo img{transform:none}
+.foot-inner{max-width:1100px;margin:0 auto;display:flex;align-items:flex-start;gap:14px}
+.foot-sie{display:block;flex:0 0 auto;line-height:0;border-radius:4px;overflow:hidden;margin-top:2px}
+.foot-sie img{display:block;width:36px;height:36px}
+.foot-sie:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.foot-text{flex:1 1 auto;min-width:0}
+.foot .foot-text p{margin:4px 0;max-width:none}
+@media (max-width:480px){.foot-inner{gap:10px}.foot-sie img{width:32px;height:32px}}

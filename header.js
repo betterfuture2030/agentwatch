@@ -1,4 +1,4 @@
-/* AgentWatch shared site header: SIE logo tile, ATCON tile, title, search overlay, menu drawer.
+/* AgentWatch shared site header: AgentWatch logo tile, ATCON tile, title, search overlay, menu drawer.
    Copyright (c) 2026 Social Impact Enterprises LLC. Code: MIT License. */
 (function () {
   "use strict";
@@ -14,8 +14,8 @@
   mount.className = "site-header";
   mount.innerHTML =
     '<div class="sh-inner">' +
-      '<a class="sh-tile sh-logo" href="https://sie.life" rel="noopener" aria-label="Social Impact Enterprises (sie.life)">' +
-        '<img src="/assets/sie-logo.png" width="500" height="500" alt="Social Impact Enterprises" decoding="async"></a>' +
+      '<a class="sh-tile sh-logo" href="/" aria-label="AgentWatch home">' +
+        '<img src="/assets/agentwatch-mark.svg" width="64" height="64" alt="AgentWatch home" decoding="async"></a>' +
       '<a class="sh-tile sh-atcon" id="shAtcon" href="/atcon" aria-label="ATCON – Agentic Threat Readiness Condition">' +
         '<span class="sh-atcon-k">ATCON</span><span class="sh-atcon-n" id="shAtconN">–</span></a>' +
       '<div class="sh-brand"><a class="sh-title" href="/" aria-label="AgentWatch home">AgentWatch</a>' +

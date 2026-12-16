@@ -1,5 +1,10 @@
 # AgentWatch
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/agentwatch-lockup-dark.svg">
+  <img src="assets/agentwatch-lockup-light.svg" alt="AgentWatch" width="320" height="64">
+</picture>
+
 **AI agents getting around security and safety controls: publicly disclosed cases, day by day.**
 
 AgentWatch is a free, interactive chart of every publicly disclosed case in which an AI agent or AI model got around, or tried to get around, a security or safety control. Examples are escaping a sandbox, getting past a network boundary or allowlist, evading review or monitoring, tampering with logs or graders, and using exposed credentials. It covers April 30 to December 15, 2026, with 59 cases. The chart is the centrepiece, and every layer, day and case can be clicked through to the underlying sources.
