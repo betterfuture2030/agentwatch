@@ -141,3 +141,6 @@ pre.cite{white-space:pre-wrap;background:#f6f1e7;border:1px solid var(--line);bo
  .fb-submit{width:100%}
 }
 .fb-row[hidden]{display:none}
+
+/* ATCON badge is a link to /atcon */
+a.threat-badge{display:block;text-decoration:none}

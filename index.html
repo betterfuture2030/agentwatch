@@ -27,7 +27,7 @@
     </div>
   </div>
   <nav class="topnav">
-    <a href="#cases">Cases</a><a href="#downloads">Data</a><a href="#method">Method</a><a href="#cite">Cite</a><a href="#feedback">Feedback</a>
+    <a href="#cases">Cases</a><a href="/atcon">ATCON</a><a href="#downloads">Data</a><a href="#method">Method</a><a href="#cite">Cite</a><a href="#feedback">Feedback</a>
     <a class="sie" href="https://www.sie.life" rel="noopener">Social Impact Enterprises</a>
   </nav>
 </header>
@@ -35,11 +35,11 @@
 <main>
   <section class="hero" aria-label="Chart">
     <div class="statusbar">
-      <button id="threatBadge" class="threat-badge" type="button" aria-describedby="threatReason"></button>
+      <a id="threatBadge" class="threat-badge" href="/atcon" aria-describedby="threatReason"></a>
       <div class="today">
         <div id="todayLine" class="today-line"></div>
         <div id="threatReason" class="threat-reason"></div>
-        <div class="threat-note">Independent indicator based only on this dataset. <a href="#threat-method">How it is set</a>. Not an official government alert level; not affiliated with the US Department of Defense or the DEF CON conference.</div>
+        <div class="threat-note">ATCON (Agent Threat Condition): an independent indicator based only on this dataset. <a href="/atcon">About ATCON</a> · <a href="#threat-method">How it is set</a>. Not an official government alert level; not affiliated with the US Department of Defense or the DEF CON conference.</div>
       </div>
     </div>
 
@@ -63,8 +63,8 @@
     </div>
 
     <div class="chartwrap">
-      <div class="strip-label">Threat level <span class="muted">(5 lowest · 1 highest)</span></div>
-      <svg id="strip" class="strip" role="img" aria-label="Daily threat level strip"></svg>
+      <div class="strip-label">ATCON (Agent Threat Condition) <span class="muted">(5 lowest · 1 highest)</span> · <a href="/atcon">About ATCON</a></div>
+      <svg id="strip" class="strip" role="img" aria-label="Daily ATCON strip"></svg>
       <svg id="chart" class="chart" role="img" aria-label="Stacked daily chart of disclosed cases"></svg>
       <div id="tip" class="tip" hidden></div>
       <p class="chart-hint">Tap or click any day on the chart or the strip to see which cases were in each layer that day. Tap a legend item to hide or show a layer; the scale adjusts.</p>
@@ -94,7 +94,7 @@
     <ul class="dl">
       <li><a href="data/incidents.xlsx" download>Data sheet (Excel, .xlsx)</a> <span class="muted">every case, the daily series and field notes</span></li>
       <li><a href="data/incidents.csv" download>Cases (CSV)</a></li>
-      <li><a href="data/daily-series.csv" download>Daily series with threat level (CSV)</a></li>
+      <li><a href="data/daily-series.csv" download>Daily series with ATCON (CSV)</a></li>
       <li><a href="data/incidents.json" download>Cases (JSON)</a></li>
       <li><a href="downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf" download>Full specification (PDF)</a> <span class="muted">definitions, today's figures, every case and its sources</span></li>
     </ul>
@@ -109,10 +109,10 @@
     <dl class="defs" id="layerDefs"></dl>
     <p>The top line is the all-time total: every case ever logged. Before September 10, 2026 the series was reconstructed after the fact from first-seen and closure dates (lightly shaded on the chart); daily counting began on September 10, 2026. No counts were taken November 17–20, 2026; values are carried forward.</p>
 
-    <h3 id="threat-method">Threat level: how it is set</h3>
-    <p>The threat level runs from 5 (lowest) to 1 (highest). It is anchored to the real severity of the US defence readiness conditions (DEFCON), to the kind of national-security response each DEFCON level implies, and to how rare real DEFCON states have been. Each level is set by the harm that AI acting as an adversary has actually caused, judged against the stakes of the comparable DEFCON level. How many cases are logged, or how fast the count grows, does not raise the level. On December 16, 2026 the scale was recalibrated twice: first to replace an earlier points-based score that rose with case volume, and then to re-anchor the levels to how rare real DEFCON states have been, so that contained real-world misuse counts as Level 5.</p>
+    <h3 id="threat-method">ATCON (Agent Threat Condition): how it is set</h3>
+    <p>ATCON, the Agent Threat Condition, is the daily threat level shown at the top of this page. It runs from 5 (lowest) to 1 (highest). <a href="/atcon">The ATCON page</a> explains the scale, compares each level with the real DEFCON definitions and history, and gives hypothetical AI-adversary scenarios for each level. It is anchored to the real severity of the US defence readiness conditions (DEFCON), to the kind of national-security response each DEFCON level implies, and to how rare real DEFCON states have been. Each level is set by the harm that AI acting as an adversary has actually caused, judged against the stakes of the comparable DEFCON level. How many cases are logged, or how fast the count grows, does not raise the level. On December 16, 2026 the scale was recalibrated twice: first to replace an earlier points-based score that rose with case volume, and then to re-anchor the levels to how rare real DEFCON states have been, so that contained real-world misuse counts as ATCON 5.</p>
       <table class="method">
-        <thead><tr><th>Level</th><th>Comparable US DEFCON level</th><th>What it means for AI acting as an adversary</th><th>Comparable response</th></tr></thead>
+        <thead><tr><th>ATCON</th><th>Comparable US DEFCON level</th><th>What it means for AI acting as an adversary</th><th>Comparable response</th></tr></thead>
         <tbody>
           <tr><td><strong>5</strong> Normal</td><td>DEFCON 5: normal peacetime readiness; the everyday state</td><td>Routine chatter about agents getting around controls, demonstrations, research findings, lab disclosures and studies, and contained real-world misuse, such as AI agents reaching or disrupting live systems or organisations with limited or contained harm. Unconfirmed or theoretical research results.</td><td>Routine monitoring and fixes by the organisations involved. No special national response.</td></tr>
           <tr><td><strong>4</strong> Heightened watch</td><td>DEFCON 4: increased intelligence watch and strengthened security measures; in the last 30 years publicly documented only on September 14, 2001, when forces stepped down from DEFCON 3 after the 9/11 attacks</td><td>An AI-adversary event on the scale of a national-security shock, comparable to the aftermath of a real attack on the country: for example, a confirmed AI-driven attack causing major damage to critical infrastructure or national-security systems that draws an actual government national-security response, or a confirmed practical AI-derived break of widely deployed cryptography.</td><td>A national-security shock response: government-level heightened alert, as in the aftermath of a real attack on the country.</td></tr>
@@ -121,9 +121,9 @@
           <tr><td><strong>1</strong> Critical</td><td>DEFCON 1: maximum readiness; nuclear war imminent or under way (never publicly confirmed)</td><td>Catastrophic or uncontrolled harm by AI acting as an adversary, under way.</td><td>Maximum national response.</td></tr>
         </tbody>
       </table>
-    <p>How the daily level is worked out: every case is given a reviewed harm rating from 5 (routine or contained) to 1 (catastrophic), listed in the data sheet. A level above 5 stays in force for a set period after the latest case that supports it: 30 days for Level 4, 60 days for Level 3 and 90 days for Level 2. After that it steps down by one level for the same period, and so on, until it returns to Level 5. Level 1 stays until it is reviewed. The level for each day is the most severe level still in force. Because the rating depends on when a case was logged, days before September 10, 2026 (reconstructed after the fact) reflect when cases were logged, not necessarily when they happened.</p>
-    <p>About DEFCON: DEFCON 5 is normal peacetime readiness and DEFCON 4 is an increased intelligence watch with strengthened security. In the last 30 years, a publicly documented DEFCON 4 has occurred about once: on September 14, 2001, when US forces stepped down from DEFCON 3 three days after the September 11 attacks. In the same span, the only publicly documented DEFCON 3 is September 11, 2001 itself. DEFCON 3 is increased force readiness. DEFCON 2 is one step short of maximum; Strategic Air Command went to DEFCON 2 in the 1962 Cuban Missile Crisis. DEFCON 1 is maximum readiness, with nuclear war imminent or under way, and has never been publicly confirmed. Because the higher DEFCON states are so rare, the AgentWatch levels above 5 are reserved for AI-adversary harm on a comparable national-security scale. Source: <a href="https://en.wikipedia.org/wiki/DEFCON" rel="noopener">Wikipedia, DEFCON</a>; see also the <a href="https://nuke.fas.org/guide/usa/c3i/defcon.htm" rel="noopener">Federation of American Scientists</a>.</p>
-    <p>The level always uses the full dataset; the filters above change the chart but not the threat level. It is an independent indicator based only on this dataset. It is not an official government alert level and is not affiliated with, or endorsed by, the US Department of Defense or the DEF CON conference.</p>
+    <p>How the daily level is worked out: every case is given a reviewed harm rating from 5 (routine or contained) to 1 (catastrophic), listed in the data sheet. A level above 5 stays in force for a set period after the latest case that supports it: 30 days for ATCON 4, 60 days for ATCON 3 and 90 days for ATCON 2. After that it steps down by one level for the same period, and so on, until it returns to ATCON 5. ATCON 1 stays until it is reviewed. The level for each day is the most severe level still in force. Because the rating depends on when a case was logged, days before September 10, 2026 (reconstructed after the fact) reflect when cases were logged, not necessarily when they happened.</p>
+    <p>About DEFCON: DEFCON 5 is normal peacetime readiness and DEFCON 4 is an increased intelligence watch with strengthened security. In the last 30 years, a publicly documented DEFCON 4 has occurred about once: on September 14, 2001, when US forces stepped down from DEFCON 3 three days after the September 11 attacks. In the same span, the only publicly documented DEFCON 3 is September 11, 2001 itself. DEFCON 3 is increased force readiness. DEFCON 2 is one step short of maximum; Strategic Air Command went to DEFCON 2 in the 1962 Cuban Missile Crisis. DEFCON 1 is maximum readiness, with nuclear war imminent or under way, and has never been publicly confirmed. Because the higher DEFCON states are so rare, ATCON levels above 5 are reserved for AI-adversary harm on a comparable national-security scale. Source: <a href="https://en.wikipedia.org/wiki/DEFCON" rel="noopener">Wikipedia, DEFCON</a>; see also the <a href="https://nuke.fas.org/guide/usa/c3i/defcon.htm" rel="noopener">Federation of American Scientists</a>.</p>
+    <p>The level always uses the full dataset; the filters above change the chart but not ATCON. It is an independent indicator based only on this dataset. It is not an official government alert level and is not affiliated with, or endorsed by, the US Department of Defense or the DEF CON conference.</p>
   </section>
 
   <section id="cite" class="block prose">

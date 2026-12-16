@@ -1,5 +1,5 @@
 {
- "about": "Reviewed harm rating of each public case for the daily threat level (5 = routine or contained, 1 = catastrophic). Recalibrated twice on December 16, 2026; in the second recalibration the levels were re-anchored to how rare real DEFCON states have been, and contained real-world misuse was rated 5. A case rated 4 or lower supports that level for 30 days (Level 4), 60 days (Level 3) or 90 days (Level 2) after it is logged; the level then steps down by one for the same period, and so on to Level 5. Level 1 stays until reviewed.",
+ "about": "Reviewed harm rating of each public case for the daily ATCON (Agent Threat Condition, formerly called the threat level) (5 = routine or contained, 1 = catastrophic). Recalibrated twice on December 16, 2026; in the second recalibration the levels were re-anchored to how rare real DEFCON states have been, and contained real-world misuse was rated 5. A case rated 4 or lower supports that level for 30 days (Level 4), 60 days (Level 3) or 90 days (Level 2) after it is logged; the level then steps down by one for the same period, and so on to Level 5. Level 1 stays until reviewed.",
  "hold_days": {
   "4": 30,
   "3": 60,
@@ -358,5 +358,6 @@
    "harm_rating": 5,
    "basis": "routine control-bypass chatter, demonstration, study or contained incident"
   }
- ]
+ ],
+ "name": "ATCON (Agent Threat Condition)"
 }

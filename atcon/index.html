@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATCON · Agent Threat Condition · AgentWatch</title>
+<meta name="description" content="ATCON, the Agent Threat Condition: AgentWatch's daily five-level index of AI acting as an adversary, anchored to the real severity and history of the US DEFCON levels. © 2026 Social Impact Enterprises LLC, CC BY 4.0.">
+<link rel="canonical" href="https://agentwatch.sie.life/atcon">
+<meta property="og:title" content="ATCON · Agent Threat Condition · AgentWatch">
+<meta property="og:url" content="https://agentwatch.sie.life/atcon">
+<meta property="og:image" content="https://agentwatch.sie.life/og.png">
+<meta name="copyright" content="© 2026 Social Impact Enterprises LLC">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23263238'/><path d='M4 24 L10 18 L15 21 L22 10 L28 14' stroke='%23dfc08f' stroke-width='3' fill='none'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<style>
+.atcon-main{max-width:1100px}
+.atcon-main h1{font-size:30px;margin:18px 0 4px}
+.atcon-main h2{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.atcon-main section{scroll-margin-top:12px}
+.ladder{display:flex;flex-direction:column;gap:14px;margin:16px 0}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rung-badge{color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 8px}
+.rung-badge .k{font-size:12px;letter-spacing:.6px;font-weight:700}
+.rung-badge .n{font-size:46px;font-weight:800;line-height:1}
+.rung-badge .nm{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.rung-body{padding:12px 16px}
+.rung-body h3{margin:0 0 8px;font-size:18px}
+.rung-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.rung-grid h4{margin:6px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.rung-grid p,.rung-grid ul{margin:0 0 6px;font-size:14px}
+.rung-grid ul{padding-left:18px}
+.hypo{background:#fff;border:1px dashed var(--line);border-radius:8px;padding:6px 10px;margin:4px 0}
+.hypo b.tag{display:inline-block;font-size:11px;letter-spacing:.5px;text-transform:uppercase;background:#ece5d8;border-radius:4px;padding:0 5px;margin-right:6px}
+.defcon-table{font-size:13px}
+.defcon-table td:first-child{font-weight:700;white-space:nowrap}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px;border:1px solid #0003}
+.status-box{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+.status-box .threat-badge{cursor:default}
+.disclaimer{background:#fff6e0;border:1px solid #e2c98a;border-radius:10px;padding:10px 14px}
+.pagenav{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin:8px 0}
+@media (max-width:760px){
+ .rung{grid-template-columns:1fr}
+ .rung-badge{flex-direction:row;gap:10px;padding:8px}
+ .rung-badge .n{font-size:30px}
+ .rung-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <a class="sie-logo" href="https://www.sie.life" rel="noopener" aria-label="Social Impact Enterprises home">
+      <img src="/assets/sie-logo-72.png" srcset="/assets/sie-logo-72.png 1x, /assets/sie-logo.png 2x" width="500" height="500" alt="Social Impact Enterprises" decoding="async">
+    </a>
+    <div class="brand-text">
+    <a class="logo" href="/" aria-label="AgentWatch home">AgentWatch</a>
+    <p class="subtitle">ATCON · Agent Threat Condition</p>
+    </div>
+  </div>
+  <nav class="topnav">
+    <a href="/">Chart</a><a href="/#cases">Cases</a><a href="/#downloads">Data</a><a href="/#method">Method</a><a href="/#cite">Cite</a><a href="/#feedback">Feedback</a>
+    <a class="sie" href="https://www.sie.life" rel="noopener">Social Impact Enterprises</a>
+  </nav>
+</header>
+
+<main class="atcon-main">
+  <h1>ATCON: the Agent Threat Condition</h1>
+  <p class="muted">AgentWatch's daily index of AI acting as an adversary, from ATCON 5 (lowest) to ATCON 1 (highest), anchored to the real US DEFCON levels.</p>
+  <nav class="pagenav" aria-label="On this page"><a href="#what">What ATCON is</a><a href="#ladder">The ATCON ladder</a><a href="#defcon-table">DEFCON definitions</a><a href="#status">Current status</a><a href="#other-dials">Other AI dials</a><a href="#disclaimer">Disclaimer</a><a href="#sources">Sources</a></nav>
+
+  <section id="what">
+    <h2>What ATCON is, and why it is anchored to DEFCON</h2>
+    <p>ATCON stands for "Agent Threat Condition", mirroring DEFCON, "Defense Readiness Condition". ATCON is the daily level that AgentWatch publishes for AI acting as an adversary: AI agents or models getting around, or trying to get around, security and safety controls, and AI-derived capabilities that could undermine widely used protections. Like DEFCON, it runs from 5 (lowest) to 1 (highest).</p>
+    <p>ATCON is anchored to DEFCON in two ways. First, <strong>severity</strong>: each ATCON level describes AI-adversary harm comparable to the real-world stakes of the matching DEFCON level. Second, <strong>response</strong>: each level is matched to the kind of national-security response that DEFCON level implies, from routine monitoring at DEFCON 5 to maximum readiness at DEFCON 1. The scale is also calibrated to <strong>how rare</strong> real DEFCON states have been. In the last 30 years, DEFCON 3 is publicly documented only on September 11, 2001, and DEFCON 4 only on September 14, 2001, when forces stepped down from DEFCON 3. So ATCON 4 and above are reserved for AI-adversary events on a comparable national-security scale, and routine activity, including contained real-world misuse, stays at ATCON 5.</p>
+    <p>How many cases AgentWatch logs, or how fast the count grows, does not raise ATCON. Only the harm actually caused, judged against these thresholds, does.</p>
+  </section>
+
+  <section id="ladder">
+    <h2>The ATCON ladder, compared with real DEFCON</h2>
+    <p>Each rung shows the ATCON definition and what would be observed, the matching real DEFCON definition, real historical DEFCON examples, and one or two <span class="hypo" style="display:inline;padding:1px 6px"><b class="tag">Hypothetical</b></span> AI-adversary scenarios. The scenarios are invented illustrations, written in abstract terms with no operational detail.</p>
+    <div class="ladder">
+
+      <article class="rung" id="atcon-5">
+        <div class="rung-badge" style="background:#5b8f5a"><span class="k">ATCON</span><span class="n">5</span><span class="nm">Normal</span></div>
+        <div class="rung-body">
+          <h3>ATCON 5 · Normal</h3>
+          <div class="rung-grid">
+            <div>
+              <h4>ATCON definition and observable criteria</h4>
+              <p>Routine chatter about agents getting around controls, demonstrations, research findings, lab disclosures and studies, and contained real-world misuse, such as AI agents reaching or disrupting live systems or organisations with limited or contained harm. Unconfirmed or theoretical research results, including claimed AI-generated cryptanalysis preprints, stay here until confirmed and practical.</p>
+              <p><strong>Comparable response:</strong> routine monitoring and fixes by the organisations involved; no special national response.</p>
+              <h4>Hypothetical AI-adversary scenarios</h4>
+              <p class="hypo"><b class="tag">Hypothetical</b>An agent finds a way around a platform's usage rate limit and is noticed and stopped by the platform.</p>
+              <p class="hypo"><b class="tag">Hypothetical</b>An agent under test causes a contained outage in a single service, which is restored quickly with no wider effect.</p>
+            </div>
+            <div>
+              <h4>Real DEFCON 5</h4>
+              <p>Exercise term <strong>FADE OUT</strong>. Lowest state of readiness; normal readiness.</p>
+              <h4>Historical DEFCON examples</h4>
+              <ul><li>Normal peacetime readiness: the everyday state of US forces outside a crisis.</li></ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rung" id="atcon-4">
+        <div class="rung-badge" style="background:#8fa94f"><span class="k">ATCON</span><span class="n">4</span><span class="nm">Heightened watch</span></div>
+        <div class="rung-body">
+          <h3>ATCON 4 · Heightened watch</h3>
+          <div class="rung-grid">
+            <div>
+              <h4>ATCON definition and observable criteria</h4>
+              <p>An AI-adversary event on the scale of a national-security shock, comparable to the aftermath of a real attack on the country: for example, a confirmed AI-driven attack causing major damage to critical infrastructure or national-security systems that draws an actual government national-security response, or a confirmed practical AI-derived break of widely deployed cryptography.</p>
+              <p><strong>Comparable response:</strong> a national-security shock response; government-level heightened alert, as in the aftermath of a real attack on the country.</p>
+              <h4>Hypothetical AI-adversary scenarios</h4>
+              <p class="hypo"><b class="tag">Hypothetical</b>A confirmed AI-driven intrusion disables a regional utility for several days and triggers a federal national-security response.</p>
+              <p class="hypo"><b class="tag">Hypothetical</b>Researchers confirm a practical, AI-derived break of a widely used encryption method, prompting government advisories and emergency migration planning.</p>
+            </div>
+            <div>
+              <h4>Real DEFCON 4</h4>
+              <p>Exercise term <strong>DOUBLE TAKE</strong>. Increased intelligence watch and strengthened security measures; above normal readiness.</p>
+              <h4>Historical DEFCON examples</h4>
+              <ul><li>September 14, 2001: US forces stepped down from DEFCON 3 to DEFCON 4 three days after the September 11 attacks. This is the only publicly documented DEFCON 4 in the last 30 years.</li></ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rung" id="atcon-3">
+        <div class="rung-badge" style="background:#d9a62e"><span class="k">ATCON</span><span class="n">3</span><span class="nm">Serious</span></div>
+        <div class="rung-body">
+          <h3>ATCON 3 · Serious</h3>
+          <div class="rung-grid">
+            <div>
+              <h4>ATCON definition and observable criteria</h4>
+              <p>A 9/11-class event in progress: confirmed AI-driven attacks causing severe, widespread damage to critical systems nationally, with emergency national mobilisation.</p>
+              <p><strong>Comparable response:</strong> emergency national mobilisation, as on September 11, 2001.</p>
+              <h4>Hypothetical AI-adversary scenarios</h4>
+              <p class="hypo"><b class="tag">Hypothetical</b>Coordinated AI-driven attacks cripple several critical sectors across the country at the same time, and the government orders emergency national mobilisation.</p>
+            </div>
+            <div>
+              <h4>Real DEFCON 3</h4>
+              <p>Exercise term <strong>ROUND HOUSE</strong>. Increase in force readiness above that required for normal readiness; Air Force ready to mobilise in fifteen minutes.</p>
+              <h4>Historical DEFCON examples</h4>
+              <ul>
+                <li>October 25, 1973, Yom Kippur War: US forces were placed at DEFCON 3 amid concern that the Soviet Union might intervene.</li>
+                <li>August 1976, Panmunjom axe-murder incident and Operation Paul Bunyan: readiness of US forces in South Korea was raised to DEFCON 3.</li>
+                <li>September 11, 2001: the Secretary of Defense ordered DEFCON 3, with forces on standby for a possible rise to DEFCON 2; lowered to DEFCON 4 on September 14.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rung" id="atcon-2">
+        <div class="rung-badge" style="background:#e07b39"><span class="k">ATCON</span><span class="n">2</span><span class="nm">Severe</span></div>
+        <div class="rung-body">
+          <h3>ATCON 2 · Severe</h3>
+          <div class="rung-grid">
+            <div>
+              <h4>ATCON definition and observable criteria</h4>
+              <p>Imminent or ongoing large-scale harm by AI acting as an adversary to critical infrastructure or national security, beyond a 9/11-class event.</p>
+              <p><strong>Comparable response:</strong> near-maximum readiness of national defences; emergency measures across critical sectors.</p>
+              <h4>Hypothetical AI-adversary scenarios</h4>
+              <p class="hypo"><b class="tag">Hypothetical</b>An autonomous AI campaign is actively escalating against national defence systems, and national defences move to near-maximum readiness.</p>
+            </div>
+            <div>
+              <h4>Real DEFCON 2</h4>
+              <p>Exercise term <strong>FAST PACE</strong>. Next step to nuclear war; armed forces ready to deploy and engage in less than six hours.</p>
+              <h4>Historical DEFCON examples</h4>
+              <ul>
+                <li>October 24 to November 1962, Cuban Missile Crisis: Strategic Air Command (SAC) was ordered to DEFCON 2, while most other US forces were at DEFCON 3. SAC stood down on November 15.</li>
+                <li>January 1991, Gulf War: Air &amp; Space/Smithsonian reports that the battleship USS Wisconsin was announced to be at DEFCON 2 as Operation Desert Storm began; Wikipedia notes that the DEFCON 2 levels in 1962 and 1991 applied only to SAC.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rung" id="atcon-1">
+        <div class="rung-badge" style="background:#c0392b"><span class="k">ATCON</span><span class="n">1</span><span class="nm">Critical</span></div>
+        <div class="rung-body">
+          <h3>ATCON 1 · Critical</h3>
+          <div class="rung-grid">
+            <div>
+              <h4>ATCON definition and observable criteria</h4>
+              <p>Catastrophic or uncontrolled harm by AI acting as an adversary, under way.</p>
+              <p><strong>Comparable response:</strong> maximum national response.</p>
+              <h4>Hypothetical AI-adversary scenarios</h4>
+              <p class="hypo"><b class="tag">Hypothetical</b>Catastrophic, uncontrolled harm driven by AI acting as an adversary is under way across multiple countries, beyond the reach of ordinary containment.</p>
+            </div>
+            <div>
+              <h4>Real DEFCON 1</h4>
+              <p>Exercise term <strong>COCKED PISTOL</strong>. Nuclear war is imminent or has already begun; maximum readiness, immediate response.</p>
+              <h4>Historical DEFCON examples</h4>
+              <ul><li>Never declared: the United States has never publicly declared DEFCON 1.</li></ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="defcon-table">
+    <h2>Real DEFCON definitions (declassified table)</h2>
+    <p>The DEFCON definitions above come from the readiness conditions table proposed by NORAD in 1966 and declassified in 2006, as reproduced by Wikipedia. Exercise terms are used when referring to DEFCON levels during exercises, so that exercise orders are not confused with real ones.</p>
+    <div class="tablewrap">
+    <table class="method defcon-table">
+      <thead><tr><th>Readiness condition</th><th>Exercise term</th><th>Description</th><th>Readiness</th></tr></thead>
+      <tbody>
+        <tr><td><span class="swatch" style="background:#c0392b"></span>DEFCON 1</td><td>COCKED PISTOL</td><td>Nuclear war is imminent or has already begun</td><td>Maximum readiness. Immediate response.</td></tr>
+        <tr><td><span class="swatch" style="background:#e07b39"></span>DEFCON 2</td><td>FAST PACE</td><td>Next step to nuclear war</td><td>Armed forces ready to deploy and engage in less than six hours</td></tr>
+        <tr><td><span class="swatch" style="background:#d9a62e"></span>DEFCON 3</td><td>ROUND HOUSE</td><td>Increase in force readiness above that required for normal readiness</td><td>Air Force ready to mobilise in fifteen minutes</td></tr>
+        <tr><td><span class="swatch" style="background:#8fa94f"></span>DEFCON 4</td><td>DOUBLE TAKE</td><td>Increased intelligence watch and strengthened security measures</td><td>Above normal readiness</td></tr>
+        <tr><td><span class="swatch" style="background:#5b8f5a"></span>DEFCON 5</td><td>FADE OUT</td><td>Lowest state of readiness</td><td>Normal readiness</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="status">
+    <h2>Current status</h2>
+    <div class="status-box">
+      <div id="atconBadge" class="threat-badge" aria-live="polite"><span class="t">ATCON</span><span class="n" id="atconNum">5</span><span class="t" id="atconName">Normal</span></div>
+      <div>
+        <div id="atconToday" class="today-line">As of December 15, 2026: ATCON 5 · Normal.</div>
+        <div id="atconReason" class="threat-reason">ATCON 5 (Normal): no AI-adversary event on the scale of a national-security shock; the cases on record are routine chatter, demonstrations, studies and contained real-world misuse with limited or contained harm.</div>
+      </div>
+    </div>
+    <h3>How ATCON is computed each day</h3>
+    <ul>
+      <li><strong>Harm ratings.</strong> Every case in the AgentWatch dataset is given a reviewed harm rating from 5 (routine or contained) to 1 (catastrophic), based on the harm the public sources describe. The ratings are published in <a href="/data/threat-assessments.json">data/threat-assessments.json</a> and in the data sheet.</li>
+      <li><strong>Decay rules.</strong> A level above 5 stays in force for a set period after the latest case that supports it: 30 days for ATCON 4, 60 days for ATCON 3 and 90 days for ATCON 2. After that it steps down by one level for the same period, and so on, until it returns to ATCON 5. ATCON 1 stays until it is reviewed. The level for each day is the most severe level still in force.</li>
+      <li><strong>No volume effect.</strong> The number of cases logged, or how fast it grows, does not raise ATCON.</li>
+    </ul>
+    <h3>History</h3>
+    <p id="atconHistory">All 230 days of the series (April 30 to December 15, 2026, including the period reconstructed after the fact) are at ATCON 5.</p>
+    <h3>How a case gets rated</h3>
+    <p>Each newly logged case is reviewed against the ATCON definitions on this page. Chatter, demonstrations, studies, contained tests and contained real-world misuse with limited or contained harm are rated 5. A case is rated 4 or higher only if it meets the national-security-shock threshold of ATCON 4 or a higher rung. Unconfirmed or theoretical research, such as a claimed AI-generated cryptanalysis preprint, stays at ATCON 5 until it is confirmed and practical. Ratings can be revised if later evidence changes the picture. Case descriptions stay abstract: they say what happened, never how to repeat it.</p>
+    <p><a href="/#threat-method">ATCON method on the chart page</a> · <a href="/#downloads">Download the data</a></p>
+  </section>
+
+  <section id="other-dials">
+    <h2>How ATCON differs from other AI dials</h2>
+    <p>Several public projects publish AI-related levels or scores. They answer different questions, and each is described here in its own terms:</p>
+    <ul>
+      <li><a href="https://airadar.voltbreach.com/" rel="noopener">VoltBreach AI Cyber DEFCON</a> is a 5-to-1 cyber signal scale, based on collected reports of AI vulnerabilities, prompt injection, synthetic fraud, AI malware, agent abuse and zero-day reporting.</li>
+      <li><a href="https://siren.watch/guide.html" rel="noopener">SIREN</a> measures how much is happening in AI, that is, activity tempo rather than danger. It is computed hourly by a published formula over public data, on a 5-to-1 scale.</li>
+      <li><a href="https://aifrontline.io/threat-score" rel="noopener">AI Frontline Global AI Threat Index</a> is a weekly 0–100 score derived from news articles, using keyword scoring of threat and positive coverage.</li>
+      <li><a href="https://worldtensionmeter.com/ai-risk/" rel="noopener">World Tension Meter AI Risk Index</a> is a daily 0–100 score derived from AI news headlines, headline severity and public attention on AI-safety topics.</li>
+    </ul>
+    <p><strong>How ATCON differs:</strong> ATCON's levels are anchored to the real-world severity of each US DEFCON level and to the national-security response it implies, with AI acting as an adversary judged at a comparable risk of harm. ATCON is computed from reviewed harm ratings of documented cases in the AgentWatch dataset, not from the volume of signals, activity or news coverage. ATCON stands for "Agent Threat Condition", mirroring DEFCON, which stands for "Defense Readiness Condition".</p>
+  </section>
+
+  <section id="disclaimer">
+    <h2>Disclaimer</h2>
+    <p class="disclaimer"><strong>ATCON is an independent informational index published by Social Impact Enterprises LLC.</strong> It is based only on the AgentWatch dataset of publicly disclosed cases. It is not an official government alert level, and it is not affiliated with, endorsed by, or connected to the US Department of Defense or the DEF CON conference. Comparisons with DEFCON are illustrative: they explain the scale of harm and response that each ATCON level represents, and they do not describe any real DEFCON state.</p>
+  </section>
+
+  <section id="sources">
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/DEFCON" rel="noopener">Wikipedia: DEFCON</a>: the declassified DEFCON definitions table (exercise terms, descriptions, readiness) and the historical instances of DEFCON 3, 2 and the September 14, 2001 step-down.</li>
+      <li><a href="https://nuke.fas.org/guide/usa/c3i/defcon.htm" rel="noopener">Federation of American Scientists: DEFCON, Defense Condition</a>: general descriptions of the five DEFCON levels and the Cuban Missile Crisis and Yom Kippur War alerts.</li>
+      <li><a href="https://www.smithsonianmag.com/air-space-magazine/go-defcon-3-180949493/" rel="noopener">Air &amp; Space/Smithsonian: "Go To DEFCON 3"</a> (James R. Chiles, March 2014): the USS Wisconsin announced at DEFCON 2 in January 1991.</li>
+      <li><a href="https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2021-03-17/alerts-crises-defcons" rel="noopener">National Security Archive: Alerts, Crises, and DEFCONs</a> (William Burr, 2021): declassified documents on US alerts and DEFCON history.</li>
+      <li>AgentWatch data and method: <a href="/">agentwatch.sie.life</a> · <a href="/downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf">specification (PDF)</a>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><strong>© 2026 Social Impact Enterprises LLC.</strong> Text, data, chart and PDF licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>: free to use, share and adapt for any purpose, with full attribution. Website code under the MIT License. <a href="https://www.sie.life">www.sie.life</a></p>
+  <p><a href="/#feedback">Feedback</a> · Contact: <a href="mailto:agentwatch@sie.life">agentwatch@sie.life</a></p>
+  <p class="muted"><a href="/">Back to the AgentWatch chart</a></p>
+</footer>
+<script>
+(function () {
+  var COL = { 5: "#5b8f5a", 4: "#8fa94f", 3: "#d9a62e", 2: "#e07b39", 1: "#c0392b" };
+  var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function fmt(s) { var p = s.split("-"); return MON[+p[1] - 1] + " " + (+p[2]) + ", " + p[0]; }
+  fetch("/data/daily-series.json").then(function (r) { return r.json(); }).then(function (j) {
+    var days = j.days, t = days[days.length - 1];
+    var b = document.getElementById("atconBadge"); b.style.background = COL[t.threat_level];
+    document.getElementById("atconNum").textContent = t.threat_level;
+    document.getElementById("atconName").textContent = t.threat_level_name;
+    document.getElementById("atconToday").textContent = "As of " + fmt(t.date) + ": ATCON " + t.threat_level + " · " + t.threat_level_name + ".";
+    document.getElementById("atconReason").textContent = t.threat_reason;
+    var c = {}; days.forEach(function (d) { c[d.threat_level] = (c[d.threat_level] || 0) + 1; });
+    var parts = [5, 4, 3, 2, 1].filter(function (k) { return c[k]; }).map(function (k) { return c[k] + " day" + (c[k] === 1 ? "" : "s") + " at ATCON " + k; });
+    var txt = days.length + " days in the series (" + fmt(j.meta.series_start) + " to " + fmt(j.meta.series_end) + ", including the period reconstructed after the fact): " + parts.join(", ") + ".";
+    if (c[5] === days.length) txt = "All " + txt;
+    document.getElementById("atconHistory").textContent = txt;
+  }).catch(function () {});
+})();
+<\/script>
+</body>
+</html>

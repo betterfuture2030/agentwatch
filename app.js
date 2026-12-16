@@ -111,9 +111,8 @@
   function buildToday() {
     var t = days[days.length - 1];
     var b = $("threatBadge"); b.style.background = TCOL[t.threat_level];
-    b.innerHTML = '<span class="t">Threat level</span><span class="n">' + t.threat_level + '</span><span class="t">' + esc(t.threat_level_name) + "</span>";
-    b.setAttribute("aria-label", "Today's threat level " + t.threat_level + ", " + t.threat_level_name + ". Show details.");
-    b.addEventListener("click", function () { st.day = t.date; renderAll(); $("dayPanel").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+    b.innerHTML = '<span class="t">ATCON</span><span class="n">' + t.threat_level + '</span><span class="t">' + esc(t.threat_level_name) + "</span>";
+    b.setAttribute("aria-label", "Today's ATCON (Agent Threat Condition) " + t.threat_level + ", " + t.threat_level_name + ". About ATCON.");
     $("todayLine").textContent = "As of " + fmt(t.date, true) + ": " + t.active + " active (" + t.hypothetical + " hypothetical, " + t.claimed + " claimed success, " + t.confirmed + " independently confirmed) · " + t.closed + " closed · " + t.tracked + " tracked, not counted as active · " + t.all_time + " all-time";
     $("threatReason").textContent = t.threat_reason;
     $("asOf").textContent = "Figures as of " + fmt(t.date, true) + " (US Central time). Series " + fmt(meta.series_start, true) + " to " + fmt(meta.series_end, true) + ".";
@@ -275,7 +274,7 @@
       if (e.pointerType !== "mouse") return;
       var k = idxFromEvent(e), r = stacks[k], d = days[i0 + k];
       tip.hidden = false;
-      tip.innerHTML = "<b>" + fmt(d.date, true) + "</b> · threat level " + d.threat_level + "<br>" + vis.slice().reverse().map(function (l) { return esc(l.name) + ": " + r.c[l.key]; }).join("<br>") + "<br><b>" + (allShown() ? "All-time total" : "Total shown") + ": " + r.top + "</b>";
+      tip.innerHTML = "<b>" + fmt(d.date, true) + "</b> · ATCON " + d.threat_level + "<br>" + vis.slice().reverse().map(function (l) { return esc(l.name) + ": " + r.c[l.key]; }).join("<br>") + "<br><b>" + (allShown() ? "All-time total" : "Total shown") + ": " + r.top + "</b>";
       var wr = $("chart").parentNode.getBoundingClientRect(), x = e.clientX - wr.left + 14;
       if (x + 220 > wr.width) x = e.clientX - wr.left - 230;
       tip.style.left = x + "px"; tip.style.top = (e.clientY - wr.top + 10) + "px";
@@ -297,7 +296,7 @@
     for (var k = 0; k < n; k++) {
       var d = days[i0 + k];
       var r = el("rect", { x: X(k), y: 4, width: Math.max(0.5, X(k + 1) - X(k) + 0.3), height: 20, fill: TCOL[d.threat_level], opacity: d.reconstructed ? 0.55 : 1 }, svg);
-      r.appendChild(titleEl(fmt(d.date, true) + ": threat level " + d.threat_level + " (" + d.threat_level_name + ")"));
+      r.appendChild(titleEl(fmt(d.date, true) + ": ATCON " + d.threat_level + " (" + d.threat_level_name + ")"));
     }
     var prev = null;
     for (var k2 = 0; k2 < n; k2++) {
@@ -324,11 +323,11 @@
     var i = dayIdx[st.day], d = days[i], c = countsAt(i);
     var h = "<h3>" + fmt(d.date, true) + "</h3>";
     h += '<div class="muted" style="font-size:12px">' + (d.reconstructed ? "Reconstructed after the fact" : d.count_taken ? "Count taken this day" : "No count this day; latest count carried forward") + "</div>";
-    h += '<p style="margin:6px 0"><span class="lv" style="background:' + TCOL[d.threat_level] + '">Threat level ' + d.threat_level + " · " + esc(d.threat_level_name) + "</span></p>";
+    h += '<p style="margin:6px 0"><span class="lv" style="background:' + TCOL[d.threat_level] + '">ATCON ' + d.threat_level + " · " + esc(d.threat_level_name) + "</span></p>";
     h += '<p style="font-size:13px;margin:4px 0">' + esc(d.threat_reason) + "</p>";
     if (d.level_drivers && d.level_drivers.length) h += '<p style="font-size:12px;margin:2px 0">Latest case setting the level: ' + d.level_drivers.map(function (n) { return "#" + n; }).join(", ") + "</p>";
     h += '<p style="font-size:12px;margin:2px 0">Cases rated above Level 5 on record by this day: ' + (d.harm_cases_known ? d.harm_cases_known.length : 0) + " · new cases in the last 7 days: " + d.new_cases_7d + "</p>";
-    h += '<p style="font-size:12px;margin:2px 0 8px"><a href="#threat-method">How the threat level is set</a> · based on harm, not on how many cases are logged · uses the full dataset, not the filters</p>';
+    h += '<p style="font-size:12px;margin:2px 0 8px"><a href="#threat-method">How ATCON is set</a> · <a href="/atcon">About ATCON</a> · based on harm, not on how many cases are logged · uses the full dataset, not the filters</p>';
     if (filtersOn() || Object.keys(st.hide).length) h += '<p class="muted" style="font-size:12px;margin:0">Showing filtered cases only.</p>';
     LAYERS.slice().reverse().forEach(function (l) {
       if (st.hide[l.key]) return;

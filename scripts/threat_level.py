@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""AgentWatch public data builder and daily threat level.
+"""AgentWatch public data builder and daily ATCON (Agent Threat Condition).
 
 Copyright (c) 2026 Social Impact Enterprises LLC. Code: MIT License. Data: CC BY 4.0.
 
 Reads data/incidents.json (the public case list) and data/threat-assessments.json (the reviewed
 harm rating of each case) and rebuilds every public data file:
-  data/daily-series.csv   one row per day: the five layer counts, the all-time total and the threat level
+  data/daily-series.csv   one row per day: the five layer counts, the all-time total and the ATCON (threat level)
   data/daily-series.json  the same, for the web page
   data/incidents.csv      one row per case
-  data/incidents.xlsx     the data sheet (cases, daily series, threat-level scale, field notes, licence)
+  data/incidents.xlsx     the data sheet (cases, daily series, ATCON scale, field notes, licence)
 Re-run it every day after the case list is updated. It uses only the Python standard
 library plus openpyxl (for the .xlsx file).
 
-THREAT LEVEL (5 = lowest, 1 = highest), recalibrated twice on December 16, 2026.
+ATCON, THE AGENT THREAT CONDITION (5 = lowest, 1 = highest), recalibrated twice on December 16, 2026
+and named ATCON on the same day.
 The level is anchored to the real severity of the US defence readiness conditions (DEFCON), to the
 kind of national-security response each DEFCON level implies, and to how rare real DEFCON states have
 been. In the last 30 years, DEFCON 3 is publicly documented only on September 11, 2001, and DEFCON 4
@@ -136,6 +137,8 @@ def build():
             "level_drivers": drivers,
             "threat_level": lvl,
             "threat_level_name": LEVEL_NAMES[lvl],
+            "atcon": lvl,
+            "atcon_name": LEVEL_NAMES[lvl],
             "members": {k: sorted(n for n, v in m.items() if v == k) for k, _ in LAYERS},
             "_title": title,
         })
@@ -151,7 +154,7 @@ def _cases(ns):
 
 def reason(r, assess):
     lvl = r["threat_level"]
-    head = f"Level {lvl} ({LEVEL_NAMES[lvl]})"
+    head = f"ATCON {lvl} ({LEVEL_NAMES[lvl]})"
     if lvl == 5:
         return (head + ": no AI-adversary event on the scale of a national-security shock; the cases on record are "
                 "routine chatter, demonstrations, studies and contained real-world misuse with limited or contained harm.")
@@ -167,14 +170,14 @@ def reason(r, assess):
 
 SERIES_COLS = ["date", "closed", "tracked", "confirmed", "claimed", "hypothetical", "active", "all_time",
                "count_taken", "reconstructed", "new_cases_7d", "active_change_7d", "threat_level",
-               "threat_level_name", "level_drivers", "threat_reason"]
+               "threat_level_name", "atcon", "atcon_name", "level_drivers", "threat_reason"]
 SERIES_HEAD = {
     "date": "date", "closed": "closed", "tracked": "tracked_not_counted_as_active",
     "confirmed": "independently_confirmed", "claimed": "claimed_success", "hypothetical": "hypothetical",
     "active": "active_total", "all_time": "all_time_total", "count_taken": "count_taken_that_day",
     "reconstructed": "reconstructed_after_the_fact", "new_cases_7d": "new_cases_last_7_days",
     "active_change_7d": "active_change_last_7_days", "threat_level": "threat_level",
-    "threat_level_name": "threat_level_name", "level_drivers": "cases_setting_the_level",
+    "threat_level_name": "threat_level_name", "atcon": "atcon", "atcon_name": "atcon_name", "level_drivers": "cases_setting_the_level",
     "threat_reason": "threat_level_reason",
 }
 CASE_COLS = [
@@ -214,13 +217,13 @@ def write(meta, cases, rows):
         w.writerow([]); w.writerow(["# " + NOTICE])
     with open(os.path.join(DATA, "incidents.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow([h for _, h in CASE_COLS] + ["harm_rating_for_threat_level"])
+        w.writerow([h for _, h in CASE_COLS] + ["harm_rating_for_threat_level", "harm_rating_for_atcon"])
         for c in cases:
-            w.writerow([case_cell(c, k) for k, _ in CASE_COLS] + [assess[c["case"]]["harm_rating"]])
+            w.writerow([case_cell(c, k) for k, _ in CASE_COLS] + [assess[c["case"]]["harm_rating"], assess[c["case"]]["harm_rating"]])
         w.writerow([]); w.writerow(["# " + NOTICE])
     slim = [{k: v for k, v in r.items() if k != "members"} for r in rows]
     json.dump({"meta": meta, "layers": [{"key": k, "name": n} for k, n in LAYERS],
-               "threat_scale": A["scale"], "days": slim},
+               "threat_scale": A["scale"], "atcon_scale": A["scale"], "days": slim},
               open(os.path.join(DATA, "daily-series.json"), "w", encoding="utf-8"), ensure_ascii=False,
               separators=(",", ":"))
     try:
@@ -231,9 +234,9 @@ def write(meta, cases, rows):
         return
     wb = Workbook()
     ws = wb.active; ws.title = "Cases"
-    ws.append([h for _, h in CASE_COLS] + ["harm_rating_for_threat_level", "harm_rating_basis"])
+    ws.append([h for _, h in CASE_COLS] + ["harm_rating_for_threat_level", "harm_rating_for_atcon", "harm_rating_basis"])
     for c in cases:
-        ws.append([case_cell(c, k) for k, _ in CASE_COLS] + [assess[c["case"]]["harm_rating"], assess[c["case"]]["basis"]])
+        ws.append([case_cell(c, k) for k, _ in CASE_COLS] + [assess[c["case"]]["harm_rating"], assess[c["case"]]["harm_rating"], assess[c["case"]]["basis"]])
     for cell in ws[1]: cell.font = Font(bold=True)
     ws.freeze_panes = "B2"
     widths = {"A": 8, "B": 60, "C": 26, "L": 50, "P": 70, "Q": 60, "R": 60, "T": 12, "U": 50}
@@ -244,8 +247,8 @@ def write(meta, cases, rows):
         ws2.append([" ".join(map(str, r[c])) if isinstance(r[c], list) else r[c] for c in SERIES_COLS])
     for cell in ws2[1]: cell.font = Font(bold=True)
     ws2.freeze_panes = "B2"
-    ws4 = wb.create_sheet("Threat level scale")
-    ws4.append(["Level", "Name", "Comparable US DEFCON level", "What it means for AI acting as an adversary",
+    ws4 = wb.create_sheet("ATCON scale")
+    ws4.append(["ATCON level", "Name", "Comparable US DEFCON level", "What it means for AI acting as an adversary",
                 "Comparable national-security response"])
     for s in A["scale"]:
         ws4.append([s["level"], s["name"], s["defcon"], s["criteria"], s["response"]])
@@ -261,9 +264,9 @@ def write(meta, cases, rows):
         ["Layers: Hypothetical = described or attempted, no claim it worked; Claimed success = one source says it worked; "
          "Independently confirmed = 3+ unrelated sources; Tracked, not counted as active = lab, press or research disclosure "
          "kept out of the active count; Closed = the access route has been shut."],
-        ["Threat level: independent indicator (5 lowest, 1 highest), anchored to the severity of the US DEFCON levels, the response each "
+        ["ATCON (Agent Threat Condition): independent indicator (5 lowest, 1 highest), anchored to the severity of the US DEFCON levels, the response each "
          "implies and how rare real DEFCON states have been, and rating AI acting as an adversary by comparable harm. "
-         "Recalibrated twice on December 16, 2026; see the 'Threat level scale' "
+         "Recalibrated twice on December 16, 2026; see the 'ATCON scale' "
          "sheet. Not an official government alert level; not affiliated with the US Department of Defense or the DEF CON conference."],
         ["Descriptions are deliberately abstract: they say what kind of control was got around and what happened, never how to repeat it."],
     ]
