@@ -2,7 +2,7 @@
    Copyright (c) 2026 Social Impact Enterprises LLC. Code: MIT License. */
 (function () {
   "use strict";
-  var TCOL = { 5: "#5b8f5a", 4: "#8fa94f", 3: "#d9a62e", 2: "#e07b39", 1: "#c0392b" };
+  var TCOL = { 5: "var(--tt5)", 4: "var(--tt4)", 3: "var(--tt3)", 2: "var(--tt2)", 1: "var(--tt1)" };
   var SUBTITLE = "AI agents getting around security and safety controls: publicly disclosed cases, day by day";
   var GITHUB = "https://github.com/betterfuture2030/agentwatch";
 
@@ -52,9 +52,20 @@
           '<li><a href="' + GITHUB + '" rel="noopener">GitHub repo</a></li>' +
           '<li><a href="/LICENSE">License (CC BY 4.0 / MIT)</a></li>' +
         '</ul>' +
+        '<div class="sh-theme"><span id="shThemeLabel">Theme</span><div class="sh-theme-opts" role="group" aria-labelledby="shThemeLabel">' +
+          '<button type="button" data-theme-set="auto" aria-pressed="true" title="Follow the device setting">Auto</button>' +
+          '<button type="button" data-theme-set="light" aria-pressed="false">Light</button>' +
+          '<button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>' +
+        '</div></div>' +
         '<p class="sh-drawer-foot">© 2026 Social Impact Enterprises LLC · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> content · MIT code</p>' +
       '</nav></div>';
   while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
+
+  // ---------- theme ----------
+  Array.prototype.forEach.call(document.querySelectorAll(".sh-theme-opts button[data-theme-set]"), function (b) {
+    b.addEventListener("click", function () { if (window.AWTheme) window.AWTheme.set(b.getAttribute("data-theme-set")); });
+  });
+  if (window.AWTheme) window.AWTheme.refresh();
 
   // ---------- ATCON tile ----------
   var tile = document.getElementById("shAtcon");
@@ -66,6 +77,7 @@
       document.getElementById("shAtconN").textContent = lvl;
       tile.style.background = TCOL[lvl];
       tile.style.borderColor = TCOL[lvl];
+      tile.setAttribute("data-lvl", lvl);
       tile.classList.add("has-level");
       tile.setAttribute("aria-label", "ATCON " + lvl + " – Agentic Threat Readiness Condition" + (d.threat_level_name ? " (" + d.threat_level_name + ")" : ""));
       tile.title = "ATCON " + lvl + " · " + (d.threat_level_name || "");

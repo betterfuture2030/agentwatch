@@ -239,3 +239,90 @@ section[id],main h2[id],main h3[id],[id].block,.block{scroll-margin-top:76px}
 .hero .tip .tip-pin{display:block;font-size:11px;opacity:.8;margin-top:3px}
 .hero #today{scroll-margin-top:76px}
 @media (max-width:600px){ .hero-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} }
+
+/* ===== Theme tokens ===== */
+:root{color-scheme:light;
+ --link:#1d5f8a;--surface:#fff;--block:#fffdf9;--chartbg:#fff;--headerbg:#fbf7f0ee;--footbg:#fbf7f0;
+ --btn-hover:#f1e9da;--btn-hover-line:#c9bfae;--hover:#efe6d6;--legend-hover:#f6efe3;
+ --th-bg:#f3ece0;--td-line:#eee4d3;--row-hover:#fbf3e4;--pre-bg:#f6f1e7;--drawer-bg:#fffdf9;
+ --tip-bg:#1f2328ee;--tip-ink:#fff;--kind-bg:#1f2328;--kind-sec:#1d5f8a;--kind-ink:#fff;
+ --hypo-bg:#fff;--tag-bg:#ece5d8;--disc-bg:#fff6e0;--disc-line:#e2c98a;--thanks-bg:#e8f3e3;
+ --focus:#1d5f8a;--on-ink:#fff;--logo-ring:transparent;
+ --c-plot:#e8f1f7;--c-text:#444444;--c-axis:#9aa3ab;--c-grid:#c8d6e2;--c-shade:#ffffff;--c-shade-text:#555555;--c-label:#666666;
+ --c-edge:#00000055;--c-total:#4c8a3a;--c-mark:#1f2328;--c-strip-sel:#1f2328;
+ --pat-light:#ffffff40;--pat-dark:#00000030;
+ --tt5:#5b8f5a;--tt4:#8fa94f;--tt3:#d9a62e;--tt2:#e07b39;--tt1:#c0392b;--on-t:#111111;--on-t1:#ffffff}
+html[data-theme="dark"]{color-scheme:dark;
+ --bg:#14171b;--plot:#1a222b;--ink:#e8e3d9;--muted:#aaa498;--line:#363c45;--card:#1c2026;--accent:#7fb86a;
+ --l-closed:#6a6f78;--l-tracked:#7f848c;--l-confirmed:#a39e9a;--l-claimed:#cf9a58;--l-hypothetical:#e6c998;
+ --t5:#5b8f5a;--t4:#9bb35a;--t3:#e2b443;--t2:#e07b39;--t1:#c0392b;
+ --link:#8cc4ea;--surface:#232830;--block:#1a1e23;--chartbg:#1a1e23;--headerbg:#181c21ee;--footbg:#181c21;
+ --btn-hover:#2c323b;--btn-hover-line:#4a515c;--hover:#2c323b;--legend-hover:#2a3039;
+ --th-bg:#262b33;--td-line:#2e343d;--row-hover:#252b33;--pre-bg:#20252c;--drawer-bg:#1a1e23;
+ --tip-bg:#f1ece2f2;--tip-ink:#1b1e22;--kind-bg:#d9d3c7;--kind-sec:#8cc4ea;--kind-ink:#14171b;
+ --hypo-bg:#232830;--tag-bg:#343a44;--disc-bg:#2e2918;--disc-line:#7a6834;--thanks-bg:#1f3320;
+ --focus:#8cc4ea;--on-ink:#14171b;--logo-ring:#ffffff59;
+ --c-plot:#1a222b;--c-text:#c9c4ba;--c-axis:#6d7682;--c-grid:#2f3a46;--c-shade:#0b0e12;--c-shade-text:#c9c4ba;--c-label:#aaa498;
+ --c-edge:#ffffff66;--c-total:#7cc46a;--c-mark:#e8e3d9;--c-strip-sel:#ffffff;
+ --pat-light:#ffffff40;--pat-dark:#00000040}
+
+/* token-driven colours (replace hard-coded light values) */
+a{color:var(--link)}
+.chartwrap{background:var(--chartbg)}
+.legend button{background:var(--surface);color:var(--ink)}
+.filters input,.filters select{background:var(--surface);color:var(--ink)}
+.presets button{background:var(--surface);color:var(--ink)}
+.presets button.on{background:var(--ink);color:var(--on-ink)}
+.linkish{color:var(--link)}
+.chart text,.strip text{fill:var(--c-text)}
+.chart .axis line,.chart .axis path{stroke:var(--c-axis)}
+.chart .grid line{stroke:var(--c-grid)}
+.tip{background:var(--tip-bg);color:var(--tip-ink)}
+.case-link{color:var(--link)}
+.block{background:var(--block)}
+.drawer .close{color:var(--ink)}
+table.cases th{background:var(--th-bg)}
+table.cases td{border-top-color:var(--td-line)}
+table.cases tbody tr:hover{background:var(--row-hover)}
+pre.cite{background:var(--pre-bg)}
+.drawer-inner{background:var(--drawer-bg)}
+.foot{background:var(--footbg)}
+.fb input,.fb select,.fb textarea{background:var(--surface)}
+.fb input:focus,.fb select:focus,.fb textarea:focus{outline-color:var(--focus)}
+.fb-submit{color:var(--on-ink)}
+.thanks{background:var(--thanks-bg)}
+#search{background:var(--surface);color:var(--ink)}
+.site-header{background:var(--headerbg)}
+.sh-btn{background:var(--surface)}
+.sh-btn:hover{background:var(--btn-hover);border-color:var(--btn-hover-line)}
+.sh-btn[aria-expanded=true]{background:var(--ink);color:var(--on-ink)}
+.sh-tile:focus-visible,.sh-btn:focus-visible,.sh-close:focus-visible,.sh-title:focus-visible,.sh-menu-list a:focus-visible,.sh-theme button:focus-visible{outline-color:var(--focus)}
+.sh-logo{box-shadow:0 0 0 1px var(--logo-ring),0 1px 3px #0003}
+.sh-search-box,.sh-drawer{background:var(--card)}
+.sh-close{background:var(--surface)}
+.sh-results li[aria-selected=true] a,.sh-results li a:hover,.sh-menu-list a:hover{background:var(--hover)}
+.sh-kind{background:var(--kind-bg);color:var(--kind-ink)}
+.sh-kind-sec{background:var(--kind-sec);color:var(--kind-ink)}
+.hero .legend button:hover{background:var(--legend-hover)}
+html[data-theme="dark"] .hero .tip .tip-sw{border-color:#0005}
+html[data-theme="dark"] .legend button[aria-pressed=false]{opacity:.55}
+
+/* ATCON tile, badge and ladder: dark text on the lighter levels, white on ATCON 1 */
+.sh-atcon[data-lvl="5"],.sh-atcon[data-lvl="4"],.sh-atcon[data-lvl="3"],.sh-atcon[data-lvl="2"],
+.threat-badge[data-lvl="5"],.threat-badge[data-lvl="4"],.threat-badge[data-lvl="3"],.threat-badge[data-lvl="2"],
+.rung-badge[data-lvl="5"],.rung-badge[data-lvl="4"],.rung-badge[data-lvl="3"],.rung-badge[data-lvl="2"]{color:var(--on-t)}
+.sh-atcon[data-lvl="1"],.threat-badge[data-lvl="1"],.rung-badge[data-lvl="1"]{color:var(--on-t1)}
+.tip-atcon[data-lvl="5"],.tip-atcon[data-lvl="4"],.tip-atcon[data-lvl="3"],.tip-atcon[data-lvl="2"]{color:var(--on-t)!important}
+.panel .lv[data-lvl="5"],.panel .lv[data-lvl="4"],.panel .lv[data-lvl="3"],.panel .lv[data-lvl="2"]{color:var(--on-t)}
+
+/* ATCON page */
+.hypo{background:var(--hypo-bg)}
+.hypo b.tag{background:var(--tag-bg)}
+.disclaimer{background:var(--disc-bg);border-color:var(--disc-line)}
+
+/* Theme control in the menu drawer */
+.sh-theme{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0;padding:10px;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.sh-theme-opts{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.sh-theme-opts button{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--ink);padding:6px 11px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.sh-theme-opts button[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+.sh-theme-opts button+button{border-left:1px solid var(--line)}

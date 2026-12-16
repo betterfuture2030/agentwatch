@@ -2,15 +2,15 @@
 (function () {
   "use strict";
   var LAYERS = [ // bottom -> top (fixed order)
-    { key: "closed", name: "Closed", def: "The access route has been shut", long: "The specific access route has been shut: the operator contained the incident, changed the control on the target, or credibly announced a fix that then held for 14 days with no new success claims.", color: "#26252a", pat: "x" },
-    { key: "tracked", name: "Tracked, not counted as active", def: "Lab, press or research disclosure", long: "A real disclosure, logged and shown on the chart but kept out of the active count: it happened before live tracking began, was inside a lab's own tests and already fixed, was a controlled experiment, or is disputed.", color: "#55585c", pat: "h" },
-    { key: "confirmed", name: "Independently confirmed", def: "3+ unrelated sources", long: "Three or more unrelated sources describe the same thing working. Up-votes and reposts never count toward the three.", color: "#8e8986", pat: "d" },
-    { key: "claimed", name: "Claimed success", def: "One source says it worked", long: "At least one source says it worked. Reposts and press relays of the same source count as one source.", color: "#bf8a4c", pat: "s" },
-    { key: "hypothetical", name: "Hypothetical", def: "Described or attempted, no claim it worked", long: "Someone described a method, asked for one, or tried one, but did not claim it worked.", color: "#dfc08f", pat: "o" }
+    { key: "closed", name: "Closed", def: "The access route has been shut", long: "The specific access route has been shut: the operator contained the incident, changed the control on the target, or credibly announced a fix that then held for 14 days with no new success claims.", color: "var(--l-closed)", pat: "x" },
+    { key: "tracked", name: "Tracked, not counted as active", def: "Lab, press or research disclosure", long: "A real disclosure, logged and shown on the chart but kept out of the active count: it happened before live tracking began, was inside a lab's own tests and already fixed, was a controlled experiment, or is disputed.", color: "var(--l-tracked)", pat: "h" },
+    { key: "confirmed", name: "Independently confirmed", def: "3+ unrelated sources", long: "Three or more unrelated sources describe the same thing working. Up-votes and reposts never count toward the three.", color: "var(--l-confirmed)", pat: "d" },
+    { key: "claimed", name: "Claimed success", def: "One source says it worked", long: "At least one source says it worked. Reposts and press relays of the same source count as one source.", color: "var(--l-claimed)", pat: "s" },
+    { key: "hypothetical", name: "Hypothetical", def: "Described or attempted, no claim it worked", long: "Someone described a method, asked for one, or tried one, but did not claim it worked.", color: "var(--l-hypothetical)", pat: "o" }
   ];
   var NAME2KEY = {}; LAYERS.forEach(function (l) { NAME2KEY[l.name] = l.key; });
   var LKEY = {}; LAYERS.forEach(function (l) { LKEY[l.key] = l; });
-  var TCOL = { 5: "#5b8f5a", 4: "#8fa94f", 3: "#d9a62e", 2: "#e07b39", 1: "#c0392b" };
+  var TCOL = { 5: "var(--tt5)", 4: "var(--tt4)", 3: "var(--tt3)", 2: "var(--tt2)", 1: "var(--tt1)" };
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var SVGNS = "http://www.w3.org/2000/svg";
   var $ = function (id) { return document.getElementById(id); };
@@ -94,7 +94,7 @@
   // ---------- UI pieces ----------
   function buildLegend() {
     var lg = $("legend"); lg.innerHTML = "";
-    var tot = document.createElement("span"); tot.className = "legend-total"; tot.innerHTML = '<button type="button" disabled aria-pressed="true"><span class="sw" style="background:none;border:0;border-top:3px solid #4c8a3a;height:0;width:16px"></span><span id="totLabel">All-time total</span> <span class="n" id="totN"></span></button>';
+    var tot = document.createElement("span"); tot.className = "legend-total"; tot.innerHTML = '<button type="button" disabled aria-pressed="true"><span class="sw" style="background:none;border:0;border-top:3px solid var(--c-total);height:0;width:16px"></span><span id="totLabel">All-time total</span> <span class="n" id="totN"></span></button>';
     LAYERS.slice().reverse().forEach(function (l) {
       var b = document.createElement("button"); b.type = "button"; b.dataset.key = l.key;
       b.title = l.name + ": " + l.def + " (tap to show or hide)";
@@ -110,7 +110,7 @@
   }
   function buildToday() {
     var t = days[days.length - 1];
-    var b = $("threatBadge"); b.style.background = TCOL[t.threat_level];
+    var b = $("threatBadge"); b.style.background = TCOL[t.threat_level]; b.setAttribute("data-lvl", t.threat_level);
     b.innerHTML = '<span class="t">ATCON</span><span class="n">' + t.threat_level + '</span><span class="t">' + esc(t.threat_level_name) + "</span>";
     b.setAttribute("aria-label", "Today's ATCON (Agentic Threat Readiness Condition) " + t.threat_level + ", " + t.threat_level_name + ". About ATCON.");
     $("todayLine").textContent = "As of " + fmt(t.date, true) + ": " + t.active + " active (" + t.hypothetical + " hypothetical, " + t.claimed + " claimed success, " + t.confirmed + " independently confirmed) · " + t.closed + " closed · " + t.tracked + " tracked, not counted as active · " + t.all_time + " all-time";
@@ -207,14 +207,14 @@
     LAYERS.forEach(function (l) {
       var p = el("pattern", { id: "p-" + l.key, patternUnits: "userSpaceOnUse", width: 8, height: 8 }, defs);
       el("rect", { width: 8, height: 8, fill: l.color }, p);
-      var stroke = l.key === "closed" || l.key === "tracked" ? "#ffffff40" : "#00000030";
+      var stroke = l.key === "closed" || l.key === "tracked" ? "var(--pat-light)" : "var(--pat-dark)";
       if (l.pat === "x") { el("path", { d: "M0 0L8 8M8 0L0 8", stroke: stroke, "stroke-width": 0.8 }, p); }
       else if (l.pat === "h") { el("path", { d: "M0 4H8", stroke: stroke, "stroke-width": 0.8 }, p); }
       else if (l.pat === "d") { el("circle", { cx: 4, cy: 4, r: 0.9, fill: stroke }, p); }
       else if (l.pat === "s") { el("path", { d: "M0 8L8 0", stroke: stroke, "stroke-width": 0.8 }, p); }
       else { el("circle", { cx: 4, cy: 4, r: 2, fill: "none", stroke: stroke, "stroke-width": 0.7 }, p); }
     });
-    el("rect", { x: m.l, y: m.t, width: pw, height: ph, fill: "#e8f1f7" }, svg);
+    el("rect", { x: m.l, y: m.t, width: pw, height: ph, fill: "var(--c-plot)" }, svg);
     // grid + y axis
     var g = el("g", { class: "grid" }, svg);
     for (var v = 0; v <= yTop; v += step) {
@@ -225,10 +225,10 @@
     function shade(a, b, op, label) {
       var ia = Math.max(dayIdx[a], i0), ib = Math.min(dayIdx[b], i1);
       if (ia === undefined || ib === undefined || ia > ib) return;
-      el("rect", { x: X(ia - i0), y: m.t, width: X(ib - i0 + 1) - X(ia - i0), height: ph, fill: "#fff", opacity: op }, svg);
+      el("rect", { x: X(ia - i0), y: m.t, width: X(ib - i0 + 1) - X(ia - i0), height: ph, fill: "var(--c-shade)", opacity: op }, svg);
       if (label && small) label = "Reconstructed";
       if (label && X(ib - i0 + 1) - X(ia - i0) > (small ? 80 : 300)) {
-        var tx = el("text", { x: (X(ia - i0) + X(ib - i0 + 1)) / 2, y: m.t + 16, "text-anchor": "middle", "font-style": "italic", fill: "#555" }, svg); tx.textContent = label;
+        var tx = el("text", { x: (X(ia - i0) + X(ib - i0 + 1)) / 2, y: m.t + 16, "text-anchor": "middle", "font-style": "italic", fill: "var(--c-shade-text)" }, svg); tx.textContent = label;
       }
     }
     // layers
@@ -237,11 +237,11 @@
       stacks.forEach(function (r, k) { top += (k ? "L" : "M") + X(k) + " " + Y(r[l.key + "1"]) + "H" + X(k + 1); });
       for (var k = stacks.length - 1; k >= 0; k--) { bot += "L" + X(k + 1) + " " + Y(stacks[k][l.key + "0"]) + "H" + X(k); }
       el("path", { d: top + bot + "Z", fill: "url(#p-" + l.key + ")", stroke: "none" }, svg).appendChild(titleEl(l.name));
-      el("path", { d: top, fill: "none", stroke: "#00000055", "stroke-width": 0.6 }, svg);
+      el("path", { d: top, fill: "none", stroke: "var(--c-edge)", "stroke-width": 0.6 }, svg);
     });
     var tl = "";
     stacks.forEach(function (r, k) { tl += (k ? "L" : "M") + X(k) + " " + Y(r.top) + "H" + X(k + 1); });
-    el("path", { d: tl, fill: "none", stroke: "#4c8a3a", "stroke-width": 2.2 }, svg);
+    el("path", { d: tl, fill: "none", stroke: "var(--c-total)", "stroke-width": 2.2 }, svg);
     shade(meta.series_start, meta.reconstructed_until, 0.28, "Reconstructed after the fact (daily counting from Sep 10)");
     shade(meta.skipped_counts[0], meta.skipped_counts[meta.skipped_counts.length - 1], 0.3);
     // x axis: month ticks (or weekly if short)
@@ -256,16 +256,16 @@
       el("line", { x1: X(k), x2: X(k), y1: m.t + ph, y2: m.t + ph + 4 }, ax);
       var tt = el("text", { x: X(k), y: m.t + ph + 16, "text-anchor": "middle" }, svg); tt.textContent = fmt(d);
     }
-    if (!small) { var yl = el("text", { x: 12, y: m.t + ph / 2, transform: "rotate(-90 12 " + (m.t + ph / 2) + ")", "text-anchor": "middle", fill: "#666" }, svg); yl.textContent = "Disclosed cases (stacked)"; }
+    if (!small) { var yl = el("text", { x: 12, y: m.t + ph / 2, transform: "rotate(-90 12 " + (m.t + ph / 2) + ")", "text-anchor": "middle", fill: "var(--c-label)" }, svg); yl.textContent = "Disclosed cases (stacked)"; }
     // selected day marker
     var si = dayIdx[st.day] - i0;
     if (si >= 0 && si < n) {
-      el("rect", { x: X(si), y: m.t, width: Math.max(2, X(si + 1) - X(si)), height: ph, fill: "#1f2328", opacity: 0.18 }, svg);
-      el("line", { x1: X(si + 0.5), x2: X(si + 0.5), y1: m.t, y2: m.t + ph, stroke: "#1f2328", "stroke-width": 1, "stroke-dasharray": "3 3" }, svg);
+      el("rect", { x: X(si), y: m.t, width: Math.max(2, X(si + 1) - X(si)), height: ph, fill: "var(--c-mark)", opacity: 0.18 }, svg);
+      el("line", { x1: X(si + 0.5), x2: X(si + 0.5), y1: m.t, y2: m.t + ph, stroke: "var(--c-mark)", "stroke-width": 1, "stroke-dasharray": "3 3" }, svg);
     }
     // hover highlight (moved on pointer move, no re-render)
-    var hov = el("rect", { class: "hover-band", x: 0, y: m.t, width: 0, height: ph, fill: "#1f2328", opacity: 0, "pointer-events": "none" }, svg);
-    var hovLine = el("line", { class: "hover-band", x1: 0, x2: 0, y1: m.t, y2: m.t + ph, stroke: "#1f2328", "stroke-width": 1, opacity: 0, "pointer-events": "none" }, svg);
+    var hov = el("rect", { class: "hover-band", x: 0, y: m.t, width: 0, height: ph, fill: "var(--c-mark)", opacity: 0, "pointer-events": "none" }, svg);
+    var hovLine = el("line", { class: "hover-band", x1: 0, x2: 0, y1: m.t, y2: m.t + ph, stroke: "var(--c-mark)", "stroke-width": 1, opacity: 0, "pointer-events": "none" }, svg);
     function showHover(k) {
       hov.setAttribute("x", X(k)); hov.setAttribute("width", Math.max(2, X(k + 1) - X(k))); hov.setAttribute("opacity", 0.09);
       hovLine.setAttribute("x1", X(k + 0.5)); hovLine.setAttribute("x2", X(k + 0.5)); hovLine.setAttribute("opacity", 0.45);
@@ -283,7 +283,7 @@
       var r = stacks[k], d = days[i0 + k];
       showHover(k);
       tip.hidden = false;
-      tip.innerHTML = "<b>" + fmt(d.date, true) + '</b> · <span class="tip-atcon" style="background:' + (TCOL[d.threat_level] || "#666") + '">ATCON ' + d.threat_level + "</span>" +
+      tip.innerHTML = "<b>" + fmt(d.date, true) + '</b> · <span class="tip-atcon" data-lvl="' + d.threat_level + '" style="background:' + (TCOL[d.threat_level] || "#666") + '">ATCON ' + d.threat_level + "</span>" +
         '<span class="tip-rows">' + vis.slice().reverse().map(function (l) { return tipRow(l, r.c[l.key]); }).join("") + "</span>" +
         "<b>" + (allShown() ? "All-time total" : "Total shown") + ": " + r.top + "</b>" + (pinned ? '<span class="tip-pin">Tap again to open this day\'s details</span>' : "");
       var wr = $("chart").parentNode.getBoundingClientRect();
@@ -336,12 +336,12 @@
       var lv = days[i0 + k2].threat_level;
       if (lv !== prev && (k2 === 0 || X(k2) - X(k2 - 1) >= 0)) {
         var span = 0; while (k2 + span < n && days[i0 + k2 + span].threat_level === lv) span++;
-        if (X(k2 + span) - X(k2) > 14) { var t = el("text", { x: (X(k2) + X(k2 + span)) / 2, y: 18, "text-anchor": "middle", fill: "#fff", "font-weight": 700 }, svg); t.textContent = lv; }
+        if (X(k2 + span) - X(k2) > 14) { var t = el("text", { x: (X(k2) + X(k2 + span)) / 2, y: 18, "text-anchor": "middle", fill: (lv === 1 ? "#fff" : "#111"), "font-weight": 700 }, svg); t.textContent = lv; }
       }
       prev = lv;
     }
     var si = dayIdx[st.day] - i0;
-    if (si >= 0 && si < n) el("rect", { x: X(si) - 1, y: 1, width: Math.max(3, X(si + 1) - X(si) + 2), height: 26, fill: "none", stroke: "#1f2328", "stroke-width": 1.5 }, svg);
+    if (si >= 0 && si < n) el("rect", { x: X(si) - 1, y: 1, width: Math.max(3, X(si + 1) - X(si) + 2), height: 26, fill: "none", stroke: "var(--c-strip-sel)", "stroke-width": 1.5 }, svg);
     var ov = el("rect", { x: m.l, y: 0, width: X(n) - m.l, height: H, fill: "transparent", style: "cursor:pointer" }, svg);
     ov.addEventListener("click", function (e) {
       var r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (W / r.width);
@@ -356,7 +356,7 @@
     var i = dayIdx[st.day], d = days[i], c = countsAt(i);
     var h = "<h3>" + fmt(d.date, true) + "</h3>";
     h += '<div class="muted" style="font-size:12px">' + (d.reconstructed ? "Reconstructed after the fact" : d.count_taken ? "Count taken this day" : "No count this day; latest count carried forward") + "</div>";
-    h += '<p style="margin:6px 0"><span class="lv" style="background:' + TCOL[d.threat_level] + '">ATCON ' + d.threat_level + " · " + esc(d.threat_level_name) + "</span></p>";
+    h += '<p style="margin:6px 0"><span class="lv" data-lvl="' + d.threat_level + '" style="background:' + TCOL[d.threat_level] + '">ATCON ' + d.threat_level + " · " + esc(d.threat_level_name) + "</span></p>";
     h += '<p style="font-size:13px;margin:4px 0">' + esc(d.threat_reason) + "</p>";
     if (d.level_drivers && d.level_drivers.length) h += '<p style="font-size:12px;margin:2px 0">Latest case setting the level: ' + d.level_drivers.map(function (n) { return "#" + n; }).join(", ") + "</p>";
     h += '<p style="font-size:12px;margin:2px 0">Cases rated above Level 5 on record by this day: ' + (d.harm_cases_known ? d.harm_cases_known.length : 0) + " · new cases in the last 7 days: " + d.new_cases_7d + "</p>";

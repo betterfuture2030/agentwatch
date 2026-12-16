@@ -12,6 +12,10 @@
 <meta name="copyright" content="© 2026 Social Impact Enterprises LLC">
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23263238'/><path d='M4 24 L10 18 L15 21 L22 10 L28 14' stroke='%23dfc08f' stroke-width='3' fill='none'/></svg>">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171b" data-dark="1" media="(prefers-color-scheme: dark)">
+<script src="/theme.js"></script>
 <link rel="stylesheet" href="/style.css">
 <style>
 .atcon-main{max-width:1100px}
@@ -47,6 +51,10 @@
  .rung-badge .n{font-size:30px}
  .rung-grid{grid-template-columns:1fr}
 }
+/* dark-mode tokens for the page styles above */
+.hypo{background:var(--hypo-bg)}
+.hypo b.tag{background:var(--tag-bg)}
+.disclaimer{background:var(--disc-bg);border-color:var(--disc-line)}
 </style>
 </head>
 <body>
@@ -72,7 +80,7 @@
     <div class="ladder">
 
       <article class="rung" id="atcon-5">
-        <div class="rung-badge" style="background:#5b8f5a"><span class="k">ATCON</span><span class="n">5</span><span class="nm">Normal</span></div>
+        <div class="rung-badge" data-lvl="5" style="background:var(--tt5)"><span class="k">ATCON</span><span class="n">5</span><span class="nm">Normal</span></div>
         <div class="rung-body">
           <h3>ATCON 5 · Normal</h3>
           <div class="rung-grid">
@@ -95,7 +103,7 @@
       </article>
 
       <article class="rung" id="atcon-4">
-        <div class="rung-badge" style="background:#8fa94f"><span class="k">ATCON</span><span class="n">4</span><span class="nm">Heightened watch</span></div>
+        <div class="rung-badge" data-lvl="4" style="background:var(--tt4)"><span class="k">ATCON</span><span class="n">4</span><span class="nm">Heightened watch</span></div>
         <div class="rung-body">
           <h3>ATCON 4 · Heightened watch</h3>
           <div class="rung-grid">
@@ -118,7 +126,7 @@
       </article>
 
       <article class="rung" id="atcon-3">
-        <div class="rung-badge" style="background:#d9a62e"><span class="k">ATCON</span><span class="n">3</span><span class="nm">Serious</span></div>
+        <div class="rung-badge" data-lvl="3" style="background:var(--tt3)"><span class="k">ATCON</span><span class="n">3</span><span class="nm">Serious</span></div>
         <div class="rung-body">
           <h3>ATCON 3 · Serious</h3>
           <div class="rung-grid">
@@ -144,7 +152,7 @@
       </article>
 
       <article class="rung" id="atcon-2">
-        <div class="rung-badge" style="background:#e07b39"><span class="k">ATCON</span><span class="n">2</span><span class="nm">Severe</span></div>
+        <div class="rung-badge" data-lvl="2" style="background:var(--tt2)"><span class="k">ATCON</span><span class="n">2</span><span class="nm">Severe</span></div>
         <div class="rung-body">
           <h3>ATCON 2 · Severe</h3>
           <div class="rung-grid">
@@ -169,7 +177,7 @@
       </article>
 
       <article class="rung" id="atcon-1">
-        <div class="rung-badge" style="background:#c0392b"><span class="k">ATCON</span><span class="n">1</span><span class="nm">Critical</span></div>
+        <div class="rung-badge" data-lvl="1" style="background:var(--tt1)"><span class="k">ATCON</span><span class="n">1</span><span class="nm">Critical</span></div>
         <div class="rung-body">
           <h3>ATCON 1 · Critical</h3>
           <div class="rung-grid">
@@ -200,11 +208,11 @@
     <table class="method defcon-table">
       <thead><tr><th>Readiness condition</th><th>Exercise term</th><th>Description</th><th>Readiness</th></tr></thead>
       <tbody>
-        <tr><td><span class="swatch" style="background:#c0392b"></span>DEFCON 1</td><td>COCKED PISTOL</td><td>Nuclear war is imminent or has already begun</td><td>Maximum readiness. Immediate response.</td></tr>
-        <tr><td><span class="swatch" style="background:#e07b39"></span>DEFCON 2</td><td>FAST PACE</td><td>Next step to nuclear war</td><td>Armed forces ready to deploy and engage in less than six hours</td></tr>
-        <tr><td><span class="swatch" style="background:#d9a62e"></span>DEFCON 3</td><td>ROUND HOUSE</td><td>Increase in force readiness above that required for normal readiness</td><td>Air Force ready to mobilise in fifteen minutes</td></tr>
-        <tr><td><span class="swatch" style="background:#8fa94f"></span>DEFCON 4</td><td>DOUBLE TAKE</td><td>Increased intelligence watch and strengthened security measures</td><td>Above normal readiness</td></tr>
-        <tr><td><span class="swatch" style="background:#5b8f5a"></span>DEFCON 5</td><td>FADE OUT</td><td>Lowest state of readiness</td><td>Normal readiness</td></tr>
+        <tr><td><span class="swatch" style="background:var(--tt1)"></span>DEFCON 1</td><td>COCKED PISTOL</td><td>Nuclear war is imminent or has already begun</td><td>Maximum readiness. Immediate response.</td></tr>
+        <tr><td><span class="swatch" style="background:var(--tt2)"></span>DEFCON 2</td><td>FAST PACE</td><td>Next step to nuclear war</td><td>Armed forces ready to deploy and engage in less than six hours</td></tr>
+        <tr><td><span class="swatch" style="background:var(--tt3)"></span>DEFCON 3</td><td>ROUND HOUSE</td><td>Increase in force readiness above that required for normal readiness</td><td>Air Force ready to mobilise in fifteen minutes</td></tr>
+        <tr><td><span class="swatch" style="background:var(--tt4)"></span>DEFCON 4</td><td>DOUBLE TAKE</td><td>Increased intelligence watch and strengthened security measures</td><td>Above normal readiness</td></tr>
+        <tr><td><span class="swatch" style="background:var(--tt5)"></span>DEFCON 5</td><td>FADE OUT</td><td>Lowest state of readiness</td><td>Normal readiness</td></tr>
       </tbody>
     </table>
     </div>
@@ -268,12 +276,12 @@
 </footer>
 <script>
 (function () {
-  var COL = { 5: "#5b8f5a", 4: "#8fa94f", 3: "#d9a62e", 2: "#e07b39", 1: "#c0392b" };
+  var COL = { 5: "var(--tt5)", 4: "var(--tt4)", 3: "var(--tt3)", 2: "var(--tt2)", 1: "var(--tt1)" };
   var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   function fmt(s) { var p = s.split("-"); return MON[+p[1] - 1] + " " + (+p[2]) + ", " + p[0]; }
   fetch("/data/daily-series.json").then(function (r) { return r.json(); }).then(function (j) {
     var days = j.days, t = days[days.length - 1];
-    var b = document.getElementById("atconBadge"); b.style.background = COL[t.threat_level];
+    var b = document.getElementById("atconBadge"); b.style.background = COL[t.threat_level]; b.setAttribute("data-lvl", t.threat_level);
     document.getElementById("atconNum").textContent = t.threat_level;
     document.getElementById("atconName").textContent = t.threat_level_name;
     document.getElementById("atconToday").textContent = "As of " + fmt(t.date) + ": ATCON " + t.threat_level + " · " + t.threat_level_name + ".";
