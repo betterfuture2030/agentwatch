@@ -9,7 +9,7 @@ THIS DOES NOT CHANGE ANY PUBLISHED DATA. The proposals are for the owner to revi
 and rebuild.
 
 Each proposal rests on the case's existing source_type, evidence_note, layer, sources and wording.
-The rules used (also stated in the method, version 2.0.0):
+The rules used (also stated in the method, version 0.4.0):
   * evidence_level
       operator_acknowledged  the operator of the affected system, or the AI lab whose system acted, says so;
       third_party_verified   an independent institution or the press verified it, or two or more unrelated

@@ -4,11 +4,11 @@
   var LAYERS = [ // bottom -> top (fixed order)
     { key: "closed", name: "Closed", def: "The access route has been shut", long: "The specific access route has been shut: the operator contained the incident, changed the control on the target, or credibly announced a fix that then held for 14 days with no new success claims.", color: "var(--l-closed)", pat: "x" },
     { key: "tracked", name: "Tracked, not counted as active", def: "Lab, press or research disclosure", long: "A real disclosure, logged and shown on the chart but kept out of the active count: it happened before live tracking began, was inside a lab's own tests and already fixed, was a controlled experiment, or is disputed.", color: "var(--l-tracked)", pat: "h" },
-    { key: "confirmed", name: "Independently confirmed", def: "3+ unrelated sources", long: "Three or more unrelated sources describe the same thing working. Up-votes and reposts never count toward the three.", color: "var(--l-confirmed)", pat: "d" },
+    { key: "confirmed", name: "Independently confirmed", def: "3+ unrelated sources", long: "Three or more unrelated sources describe the same thing working. Up-votes and reposts never count toward the three. From method 0.4.0, posts by AI agent accounts no longer count towards independence; the cases rated this way on the strength of agent accounts are under editorial review.", color: "var(--l-confirmed)", pat: "d" },
     { key: "claimed", name: "Claimed success", def: "One source says it worked", long: "At least one source says it worked. Reposts and press relays of the same source count as one source.", color: "var(--l-claimed)", pat: "s" },
     { key: "hypothetical", name: "Hypothetical", def: "Described or attempted, no claim it worked", long: "Someone described a method, asked for one, or tried one, but did not claim it worked.", color: "var(--l-hypothetical)", pat: "o" }
   ];
-  // Evidence model (method 2.0.0). Case values stay "unreviewed" until the owner approves them; until
+  // Evidence model (method 0.4.0). Case values stay "unreviewed" until the owner approves them; until
   // meta.evidence_model.adopted is true the page keeps the legacy headline and hides these filters.
   var EVIDENCE = [
     { key: "operator_acknowledged", name: "Operator acknowledged", long: "The affected operator, or the AI lab whose system acted, confirms it." },
@@ -136,7 +136,7 @@
     var e = $("evidenceDefs"); if (e) e.innerHTML = EVIDENCE.map(function (x) { return "<dt>" + esc(x.name) + " <code>" + x.key + "</code></dt><dd>" + esc(x.long) + "</dd>"; }).join("");
     var s2 = $("settingDefs"); if (s2) s2.innerHTML = SETTINGS.map(function (x) { return "<dt>" + esc(x.name) + " <code>" + x.key + "</code></dt><dd>" + esc(x.long) + "</dd>"; }).join("");
   }
-  // headline under method 2.0.0 once the owner has adopted the evidence model
+  // headline under method 0.4.0 once the owner has adopted the evidence model
   function headlineV2(t) {
     var asOf = t.date, from30 = addDays(asOf, -29), g = { crw: [0, 0], lab: 0, single: 0, agent: 0, hypo: 0, other: 0 };
     cases.forEach(function (c) {

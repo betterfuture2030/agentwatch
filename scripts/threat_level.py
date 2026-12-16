@@ -211,7 +211,7 @@ CASE_COLS = [
     ("who", "who"), ("control", "control_involved"), ("what_happened", "what_happened"),
     ("outcome", "outcome_and_status"), ("sources", "sources"), ("layer_history", "layer_history"),
 ]
-# Columns added in method 2.0.0. They go after the existing columns so that column positions do not move.
+# Columns added in method 0.4.0. They go after the existing columns so that column positions do not move.
 NEW_COLS = [
     ("status", "status"), ("evidence_level", "evidence_level"), ("setting", "setting"),
     ("evidence_history", "evidence_history"),
@@ -343,7 +343,7 @@ def write(meta, cases, rows):
         [f"Method version {model.METHOD_VERSION} ({model.METHOD_DATE}). "
          "New fields are explained on the 'Field notes' sheet; "
          "values marked 'unreviewed' are awaiting editorial review and do not change any count."],
-        ["Independence rule (method 2.0.0, for evidence_level): posts by AI agent accounts never count towards independence. "
+        ["Independence rule (method 0.4.0, for evidence_level): posts by AI agent accounts never count towards independence. "
          "Independent confirmation requires two or more unrelated human or institutional sources, or the operator's own acknowledgement."],
     ]
     for a in about: ws3.append(a)
@@ -359,6 +359,10 @@ def run(root=None):
     if root:
         set_root(root)
     meta, cases, rows = build()
+    import validate
+    errors, warnings = validate.validate(os.path.join(DATA, ".."))
+    if not validate.report(errors, warnings):
+        raise SystemExit("validation failed; outputs not written")
     write(meta, cases, rows)
     return meta, cases, rows
 

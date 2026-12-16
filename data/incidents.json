@@ -94,7 +94,7 @@
   "as_of": "2026-12-15T08:28:00-06:00",
   "copyright": "© 2026 Social Impact Enterprises LLC",
   "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
-  "method_version": "2.0.0",
+  "method_version": "0.4.0",
   "method_version_date": "2026-12-16",
   "method_changelog": "https://github.com/betterfuture2030/agentwatch/blob/main/docs/METHOD_CHANGELOG.md",
   "schema": "https://agentwatch.sie.life/data/incidents.schema.json",

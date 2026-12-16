@@ -20,7 +20,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 
-METHOD_VERSION = "2.0.0"
+METHOD_VERSION = "0.4.0"
 METHOD_DATE = "2026-12-16"
 SITE = "https://agentwatch.sie.life"
 DOI = "10.5281/zenodo.25253994"
@@ -85,7 +85,7 @@ def keys(table):
 
 
 # Every case field: (name, kind, description). kind: "editorial" (hand-kept), "derived" (rebuilt by the
-# build), "editorial-new" (added in method 2.0.0; defaults until the owner decides), "deprecated".
+# build), "editorial-new" (added in method 0.4.0; defaults until the owner decides), "deprecated".
 CASE_FIELDS = [
     ("case", "editorial", "Case number. Stable; never reused."),
     ("title", "editorial", "One-line abstract description."),
@@ -155,7 +155,7 @@ def infer_precision(c):
 
 
 def migrate_case(c, meta):
-    """Additions for method 2.0.0. Idempotent: never overwrites a value that is already set."""
+    """Additions for method 0.4.0. Idempotent: never overwrites a value that is already set."""
     c.setdefault("status", _default_status(c))
     c.setdefault("evidence_level", UNREVIEWED)
     c.setdefault("evidence_history", [])
@@ -203,6 +203,6 @@ def normalise(J, assess, archive):
     meta["method_changelog"] = REPO + "/blob/main/docs/METHOD_CHANGELOG.md"
     ev = meta.setdefault("evidence_model", {})
     ev.setdefault("adopted", False)
-    ev.setdefault("status", "Proposed in method 2.0.0; case values are under editorial review (see proposals/).")
+    ev.setdefault("status", "Proposed in method 0.4.0; case values are under editorial review (see proposals/).")
     J["cases"] = [order_case(derive_case(migrate_case(c, meta), assess, archive)) for c in J["cases"]]
     return J
