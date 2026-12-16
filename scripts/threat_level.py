@@ -3,24 +3,25 @@
 
 Copyright (c) 2026 Social Impact Enterprises LLC. Code: MIT License. Data: CC BY 4.0.
 
-Reads data/incidents.json (the public case list) and rebuilds every public data file:
+Reads data/incidents.json (the public case list) and data/threat-assessments.json (the reviewed
+harm rating of each case) and rebuilds every public data file:
   data/daily-series.csv   one row per day: the five layer counts, the all-time total and the threat level
   data/daily-series.json  the same, for the web page
   data/incidents.csv      one row per case
-  data/incidents.xlsx     the data sheet (cases, daily series, field notes, licence)
+  data/incidents.xlsx     the data sheet (cases, daily series, threat-level scale, field notes, licence)
 Re-run it every day after the case list is updated. It uses only the Python standard
 library plus openpyxl (for the .xlsx file).
 
-THREAT LEVEL (5 = lowest, 1 = highest), computed for every day from this dataset only.
-Six inputs give points; the points are added up (never below 0) and mapped to a level.
-  1 New cases logged in the last 7 days. Cases that are tracked but not counted as active
-    count as half a case. 0 -> 0 points; up to 2 -> 1; up to 5 -> 2; more than 5 -> 3.
-  2 Change in the active total over the last 7 days. 0 or less -> 0; +1 or +2 -> 1; +3 or more -> 2.
-  3 Active cases that are independently confirmed. 0 -> 0; 1-3 -> 1; 4-6 -> 2; 7 or more -> 3.
-  4 Active cases with claimed success. 0-4 -> 0; 5-9 -> 1; 10 or more -> 2.
-  5 A first-ever kind of source or kind of control appeared in the last 14 days -> 1.
-  6 Closures in the last 14 days: minus 1 each, at most minus 2.
-Levels: 0-2 points -> 5; 3-4 -> 4; 5-6 -> 3; 7-8 -> 2; 9 or more -> 1.
+THREAT LEVEL (5 = lowest, 1 = highest), recalibrated on December 16, 2026.
+The level is anchored to the real severity of the US defence readiness conditions (DEFCON) and to the
+kind of national-security response each DEFCON level implies. It rates AI acting as an adversary by the
+harm it has actually caused, judged against the stakes of the comparable DEFCON level. How many cases
+are logged, or how fast the count grows, does not raise the level.
+
+Every case is given a harm rating from 5 (routine) to 1 (catastrophic) in data/threat-assessments.json,
+reviewed against the public sources. A level above 5 lasts for a set period after the latest case that
+supports it (Level 4: 30 days; Level 3: 60 days; Level 2: 90 days); after that the level steps down by
+one. Level 1 stays until it is reviewed. The level for a day is the most severe level still in force.
 It is an independent indicator based only on this dataset. It is not an official government
 alert level and is not affiliated with the US Department of Defense or the DEF CON conference.
 """
@@ -37,23 +38,38 @@ LAYERS = [  # bottom -> top of the stack
 ]
 NAME2KEY = {n: k for k, n in LAYERS}
 ACTIVE = ("confirmed", "claimed", "hypothetical")
-LEVEL_NAMES = {5: "Lowest", 4: "Guarded", 3: "Elevated", 2: "High", 1: "Highest"}
+LEVEL_NAMES = {5: "Normal", 4: "Heightened watch", 3: "Serious", 2: "Severe", 1: "Critical"}
+HOLD_DAYS = {4: 30, 3: 60, 2: 90, 1: None}  # days a level stays in force after its latest supporting case
+SCALE_VERSION = "2026-12-16 recalibration"
 
 
-def band(x, steps):
-    """steps: list of (upper_bound_inclusive, points); last bound may be None."""
-    for ub, pts in steps:
-        if ub is None or x <= ub:
-            return pts
+def load_assessments(cases):
+    A = json.load(open(os.path.join(DATA, "threat-assessments.json"), encoding="utf-8"))
+    by = {a["case"]: a for a in A["cases"]}
+    missing = [c["case"] for c in cases if c["case"] not in by]
+    if missing:
+        raise SystemExit(f"threat-assessments.json has no harm rating for case(s): {missing}")
+    for a in by.values():
+        assert a["harm_rating"] in (1, 2, 3, 4, 5), a
+    return A, by
 
 
-def level_for(score):
-    return 5 if score <= 2 else 4 if score <= 4 else 3 if score <= 6 else 2 if score <= 8 else 1
+def effective_level(level, last_support, day):
+    """The level a supporting case of 'level' still sustains on 'day' (5 if it has fully lapsed)."""
+    if last_support is None or last_support > day:
+        return 5
+    elapsed = (day - last_support).days
+    cur = level
+    while cur < 5 and HOLD_DAYS[cur] is not None and elapsed > HOLD_DAYS[cur]:
+        elapsed -= HOLD_DAYS[cur]
+        cur += 1
+    return cur
 
 
 def build():
     J = json.load(open(os.path.join(DATA, "incidents.json"), encoding="utf-8"))
     meta, cases = J["meta"], J["cases"]
+    A, assess = load_assessments(cases)
     D = dt.date.fromisoformat
     start, end = D(meta["series_start"]), D(meta["series_end"])
     count_dates = set(meta["count_dates"])
@@ -74,12 +90,10 @@ def build():
     for day in days:
         member[day] = {c["case"]: layer_on(c, day) for c in cases if layer_on(c, day)}
 
-    # first appearance of each kind of source / control (by logged date)
-    first_kind = {}
-    for c in sorted(cases, key=lambda c: c["logged_date"]):
-        for kind in ("source_type", "control_type"):
-            key = (kind, c[kind])
-            first_kind.setdefault(key, (D(c["logged_date"]), c["case"]))
+    title = {c["case"]: c["title"] for c in cases}
+    # the date a case enters the public record (logged date)
+    logged = {c["case"]: D(c["logged_date"]) for c in cases}
+    supporting = [n for n, a in assess.items() if a["harm_rating"] < 5]
 
     for i, day in enumerate(days):
         m = member[day]
@@ -90,22 +104,20 @@ def build():
         m_wk = member.get(wk, {})
         active_wk = sum(1 for v in m_wk.values() if v in ACTIVE)
         new7 = [c for c in cases if wk < D(c["logged_date"]) <= day]
-        new7_weight = sum(0.5 if layer_on(c, D(c["logged_date"])) == "tracked" else 1 for c in new7)
         two = day - dt.timedelta(days=14)
-        novel = sorted({f"{v} ({k[0].replace('_type','').replace('source','kind of source').replace('control','kind of control')}: {k[1]})"
-                        for k, (fd, v) in first_kind.items() if two < fd <= day for v in [k[1]]})
-        novel_cases = sorted({v for k, (fd, v) in first_kind.items() if two < fd <= day})
         closures = [c["case"] for c in cases if c["closed_date"] and two < D(c["closed_date"]) <= day]
-        p = {
-            "new_cases_7d": band(new7_weight, [(0, 0), (2, 1), (5, 2), (None, 3)]),
-            "active_change_7d": band(active - active_wk, [(0, 0), (2, 1), (None, 2)]),
-            "confirmed_active": band(cnt["confirmed"], [(0, 0), (3, 1), (6, 2), (None, 3)]),
-            "claimed_active": band(cnt["claimed"], [(4, 0), (9, 1), (None, 2)]),
-            "first_ever_kind_14d": 1 if novel_cases else 0,
-            "closures_14d": -min(len(closures), 2),
-        }
-        score = max(0, sum(p.values()))
-        lvl = level_for(score)
+
+        known = [n for n in supporting if n in m and logged[n] <= day]
+        # latest supporting case for each harm rating
+        latest = {}
+        for n in known:
+            r = assess[n]["harm_rating"]
+            latest[r] = max(latest.get(r, logged[n]), logged[n])
+        sustained = {r: effective_level(r, dt_, day) for r, dt_ in latest.items()}
+        lvl = min([5] + list(sustained.values()))
+        # the rating whose cases sustain today's level (differs from lvl only after a step-down)
+        src = min([r for r in sustained if sustained[r] == lvl], default=5)
+        drivers = sorted(n for n in known if assess[n]["harm_rating"] == src and logged[n] == latest.get(src)) if lvl < 5 else []
         rows.append({
             "date": day.isoformat(),
             **{k: cnt[k] for k, _ in LAYERS},
@@ -114,51 +126,56 @@ def build():
             "count_taken": day.isoformat() in count_dates,
             "reconstructed": day.isoformat() <= meta["reconstructed_until"],
             "new_cases_7d": len(new7),
-            "new_cases_7d_weighted": new7_weight,
             "new_case_numbers_7d": [c["case"] for c in new7],
             "active_change_7d": active - active_wk,
-            "first_ever_kinds_14d": novel_cases and [
-                f"{k[1]} (first {'source' if k[0]=='source_type' else 'control'} of this kind, case {v})"
-                for k, (fd, v) in sorted(first_kind.items(), key=lambda x: x[1]) if two < fd <= day] or [],
             "closures_14d": closures,
-            "points": p,
-            "score": score,
+            "harm_cases_known": sorted(known),
+            "level_drivers": drivers,
             "threat_level": lvl,
             "threat_level_name": LEVEL_NAMES[lvl],
             "members": {k: sorted(n for n, v in m.items() if v == k) for k, _ in LAYERS},
+            "_title": title,
         })
     for r in rows:
-        r["threat_reason"] = reason(r)
+        r["threat_reason"] = reason(r, assess)
+        r.pop("_title")
     return meta, cases, rows
 
 
-def reason(r):
-    p = r["points"]
-    bits = []
-    if r["new_cases_7d"]:
-        bits.append(f"{r['new_cases_7d']} new case{'s' if r['new_cases_7d'] != 1 else ''} in the last 7 days")
-    else:
-        bits.append("no new cases in the last 7 days")
-    ch = r["active_change_7d"]
-    bits.append(f"active total {'up ' + str(ch) if ch > 0 else 'down ' + str(-ch) if ch < 0 else 'unchanged'} over 7 days ({r['active']} active)")
-    bits.append(f"{r['confirmed']} independently confirmed and {r['claimed']} claimed-success cases active")
-    if p["first_ever_kind_14d"]:
-        bits.append("a first-ever kind of source or control in the last 14 days")
-    if r["closures_14d"]:
-        bits.append(f"{len(r['closures_14d'])} closure{'s' if len(r['closures_14d']) != 1 else ''} in the last 14 days")
-    return f"Level {r['threat_level']} ({r['threat_level_name']}), {r['score']} point{'s' if r['score'] != 1 else ''}: " + "; ".join(bits) + "."
+def _cases(ns):
+    return "case " + str(ns[0]) if len(ns) == 1 else "cases " + ", ".join(str(n) for n in ns[:-1]) + " and " + str(ns[-1])
+
+
+def reason(r, assess):
+    lvl = r["threat_level"]
+    head = f"Level {lvl} ({LEVEL_NAMES[lvl]})"
+    if lvl == 5:
+        if r["harm_cases_known"]:
+            return (head + ": routine agent control-bypass chatter, demonstrations and contained incidents; "
+                    "earlier real-world misuse is more than 30 days old and the level has stepped back down.")
+        return (head + ": routine agent control-bypass chatter, demonstrations and contained incidents; "
+                "no credible real-world misuse or significant confirmed capability on record.")
+    drv = r["level_drivers"]
+    kinds = []
+    for n in drv:
+        if assess[n]["basis"] not in kinds: kinds.append(assess[n]["basis"])
+    txt = head + ": " + "; ".join(kinds) + f" ({_cases(drv)})"
+    if all(assess[n]["harm_rating"] > lvl for n in drv):
+        txt += "; stepped down from a higher level as the supporting cases aged"
+    return txt + ". No confirmed AI-driven attack has caused significant damage at scale."
 
 
 SERIES_COLS = ["date", "closed", "tracked", "confirmed", "claimed", "hypothetical", "active", "all_time",
-               "count_taken", "reconstructed", "new_cases_7d", "active_change_7d", "score", "threat_level",
-               "threat_level_name", "threat_reason"]
+               "count_taken", "reconstructed", "new_cases_7d", "active_change_7d", "threat_level",
+               "threat_level_name", "level_drivers", "threat_reason"]
 SERIES_HEAD = {
     "date": "date", "closed": "closed", "tracked": "tracked_not_counted_as_active",
     "confirmed": "independently_confirmed", "claimed": "claimed_success", "hypothetical": "hypothetical",
     "active": "active_total", "all_time": "all_time_total", "count_taken": "count_taken_that_day",
     "reconstructed": "reconstructed_after_the_fact", "new_cases_7d": "new_cases_last_7_days",
-    "active_change_7d": "active_change_last_7_days", "score": "threat_points", "threat_level": "threat_level",
-    "threat_level_name": "threat_level_name", "threat_reason": "threat_level_reason",
+    "active_change_7d": "active_change_last_7_days", "threat_level": "threat_level",
+    "threat_level_name": "threat_level_name", "level_drivers": "cases_setting_the_level",
+    "threat_reason": "threat_level_reason",
 }
 CASE_COLS = [
     ("case", "case_number"), ("title", "title"), ("layer_now", "current_layer"), ("evidence_note", "evidence_note"),
@@ -187,20 +204,23 @@ NOTICE = ("\u00a9 2026 Social Impact Enterprises LLC. Licensed under Creative Co
 
 
 def write(meta, cases, rows):
+    A, assess = load_assessments(cases)
     with open(os.path.join(DATA, "daily-series.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow([SERIES_HEAD[c] for c in SERIES_COLS])
         for r in rows:
-            w.writerow([str(r[c]).lower() if isinstance(r[c], bool) else r[c] for c in SERIES_COLS])
+            w.writerow([" ".join(map(str, r[c])) if isinstance(r[c], list) else
+                        str(r[c]).lower() if isinstance(r[c], bool) else r[c] for c in SERIES_COLS])
         w.writerow([]); w.writerow(["# " + NOTICE])
     with open(os.path.join(DATA, "incidents.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow([h for _, h in CASE_COLS])
+        w.writerow([h for _, h in CASE_COLS] + ["harm_rating_for_threat_level"])
         for c in cases:
-            w.writerow([case_cell(c, k) for k, _ in CASE_COLS])
+            w.writerow([case_cell(c, k) for k, _ in CASE_COLS] + [assess[c["case"]]["harm_rating"]])
         w.writerow([]); w.writerow(["# " + NOTICE])
     slim = [{k: v for k, v in r.items() if k != "members"} for r in rows]
-    json.dump({"meta": meta, "layers": [{"key": k, "name": n} for k, n in LAYERS], "days": slim},
+    json.dump({"meta": meta, "layers": [{"key": k, "name": n} for k, n in LAYERS],
+               "threat_scale": A["scale"], "days": slim},
               open(os.path.join(DATA, "daily-series.json"), "w", encoding="utf-8"), ensure_ascii=False,
               separators=(",", ":"))
     try:
@@ -211,19 +231,28 @@ def write(meta, cases, rows):
         return
     wb = Workbook()
     ws = wb.active; ws.title = "Cases"
-    ws.append([h for _, h in CASE_COLS])
+    ws.append([h for _, h in CASE_COLS] + ["harm_rating_for_threat_level", "harm_rating_basis"])
     for c in cases:
-        ws.append([case_cell(c, k) for k, _ in CASE_COLS])
+        ws.append([case_cell(c, k) for k, _ in CASE_COLS] + [assess[c["case"]]["harm_rating"], assess[c["case"]]["basis"]])
     for cell in ws[1]: cell.font = Font(bold=True)
     ws.freeze_panes = "B2"
-    widths = {"A": 8, "B": 60, "C": 26, "L": 50, "P": 70, "Q": 60, "R": 60}
+    widths = {"A": 8, "B": 60, "C": 26, "L": 50, "P": 70, "Q": 60, "R": 60, "T": 12, "U": 50}
     for col, wd in widths.items(): ws.column_dimensions[col].width = wd
     ws2 = wb.create_sheet("Daily series")
     ws2.append([SERIES_HEAD[c] for c in SERIES_COLS])
     for r in rows:
-        ws2.append([r[c] for c in SERIES_COLS])
+        ws2.append([" ".join(map(str, r[c])) if isinstance(r[c], list) else r[c] for c in SERIES_COLS])
     for cell in ws2[1]: cell.font = Font(bold=True)
     ws2.freeze_panes = "B2"
+    ws4 = wb.create_sheet("Threat level scale")
+    ws4.append(["Level", "Name", "Comparable US DEFCON level", "What it means for AI acting as an adversary",
+                "Comparable national-security response"])
+    for s in A["scale"]:
+        ws4.append([s["level"], s["name"], s["defcon"], s["criteria"], s["response"]])
+    for cell in ws4[1]: cell.font = Font(bold=True)
+    for col, wd in zip("ABCDE", (7, 18, 34, 80, 60)): ws4.column_dimensions[col].width = wd
+    for row in ws4.iter_rows():
+        for cell in row: cell.alignment = Alignment(wrap_text=True, vertical="top")
     ws3 = wb.create_sheet("About")
     about = [
         ["AgentWatch: AI agents getting around security and safety controls, disclosed cases"],
@@ -232,8 +261,9 @@ def write(meta, cases, rows):
         ["Layers: Hypothetical = described or attempted, no claim it worked; Claimed success = one source says it worked; "
          "Independently confirmed = 3+ unrelated sources; Tracked, not counted as active = lab, press or research disclosure "
          "kept out of the active count; Closed = the access route has been shut."],
-        ["Threat level: independent indicator computed only from this dataset (5 lowest, 1 highest); not an official "
-         "government alert level; not affiliated with the US Department of Defense or the DEF CON conference."],
+        ["Threat level: independent indicator (5 lowest, 1 highest), anchored to the severity of the US DEFCON levels and "
+         "rating AI acting as an adversary by comparable harm. Recalibrated on December 16, 2026; see the 'Threat level scale' "
+         "sheet. Not an official government alert level; not affiliated with the US Department of Defense or the DEF CON conference."],
         ["Descriptions are deliberately abstract: they say what kind of control was got around and what happened, never how to repeat it."],
     ]
     for a in about: ws3.append(a)

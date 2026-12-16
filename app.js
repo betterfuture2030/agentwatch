@@ -320,24 +320,15 @@
   }
 
   // ---------- day panel ----------
-  var PT = [
-    ["new_cases_7d", "New cases logged in the last 7 days"],
-    ["active_change_7d", "Change in active total over 7 days"],
-    ["confirmed_active", "Active, independently confirmed"],
-    ["claimed_active", "Active, claimed success"],
-    ["first_ever_kind_14d", "First-ever kind of source or control (14 days)"],
-    ["closures_14d", "Closures in the last 14 days"]
-  ];
   function renderDay() {
     var i = dayIdx[st.day], d = days[i], c = countsAt(i);
-    var val = { new_cases_7d: d.new_cases_7d + (d.new_cases_7d !== d.new_cases_7d_weighted ? " (weighted " + d.new_cases_7d_weighted + ")" : ""), active_change_7d: (d.active_change_7d > 0 ? "+" : "") + d.active_change_7d, confirmed_active: d.confirmed, claimed_active: d.claimed, first_ever_kind_14d: d.first_ever_kinds_14d.length ? "yes" : "no", closures_14d: d.closures_14d.length };
     var h = "<h3>" + fmt(d.date, true) + "</h3>";
     h += '<div class="muted" style="font-size:12px">' + (d.reconstructed ? "Reconstructed after the fact" : d.count_taken ? "Count taken this day" : "No count this day; latest count carried forward") + "</div>";
     h += '<p style="margin:6px 0"><span class="lv" style="background:' + TCOL[d.threat_level] + '">Threat level ' + d.threat_level + " · " + esc(d.threat_level_name) + "</span></p>";
     h += '<p style="font-size:13px;margin:4px 0">' + esc(d.threat_reason) + "</p>";
-    h += '<table class="inputs"><tbody>' + PT.map(function (p) { return "<tr><td>" + p[1] + ": <b>" + esc(val[p[0]]) + "</b></td><td>" + (d.points[p[0]] > 0 ? "+" : "") + d.points[p[0]] + " pt</td></tr>"; }).join("") + "<tr><td><b>Total</b></td><td><b>" + d.score + " pt</b></td></tr></tbody></table>";
-    if (d.first_ever_kinds_14d.length) h += '<div style="font-size:12px">' + d.first_ever_kinds_14d.map(esc).join("<br>") + "</div>";
-    h += '<p style="font-size:12px;margin:2px 0 8px"><a href="#threat-method">How the threat level is calculated</a> · uses the full dataset, not the filters</p>';
+    if (d.level_drivers && d.level_drivers.length) h += '<p style="font-size:12px;margin:2px 0">Latest case setting the level: ' + d.level_drivers.map(function (n) { return "#" + n; }).join(", ") + "</p>";
+    h += '<p style="font-size:12px;margin:2px 0">Real-world misuse or significant-capability cases on record by this day: ' + (d.harm_cases_known ? d.harm_cases_known.length : 0) + " · new cases in the last 7 days: " + d.new_cases_7d + "</p>";
+    h += '<p style="font-size:12px;margin:2px 0 8px"><a href="#threat-method">How the threat level is set</a> · based on harm, not on how many cases are logged · uses the full dataset, not the filters</p>';
     if (filtersOn() || Object.keys(st.hide).length) h += '<p class="muted" style="font-size:12px;margin:0">Showing filtered cases only.</p>';
     LAYERS.slice().reverse().forEach(function (l) {
       if (st.hide[l.key]) return;

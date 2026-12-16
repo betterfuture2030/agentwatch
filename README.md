@@ -9,7 +9,7 @@ AgentWatch is a free, interactive chart of every publicly disclosed case in whic
 - **Data sheet:** [data/incidents.xlsx](data/incidents.xlsx) · [data/incidents.csv](data/incidents.csv) · [data/daily-series.csv](data/daily-series.csv) · [data/incidents.json](data/incidents.json)
 - **DOI:** https://doi.org/10.5281/zenodo.25253994
 
-Figures as of December 15, 2026: **21 active** (3 hypothetical, 12 claimed success, 6 independently confirmed) · 4 closed · 34 tracked, not counted as active · 59 all-time. Daily threat level: **3 (Elevated)**.
+Figures as of December 15, 2026: **21 active** (3 hypothetical, 12 claimed success, 6 independently confirmed) · 4 closed · 34 tracked, not counted as active · 59 all-time. Daily threat level: **4 (Heightened watch)**, on the scale recalibrated on December 16, 2026 (it was 3 (Elevated) on the earlier points-based score).
 
 ## What the chart counts
 
@@ -27,18 +27,19 @@ The active count is the sum of the top three layers. The top line is the all-tim
 
 ## Daily threat level
 
-The threat level runs from 5 (lowest) to 1 (highest) and is modelled loosely on a five-step readiness scale. It is computed for every day from this dataset only. Six inputs give points:
+The threat level runs from 5 (lowest) to 1 (highest). It is anchored to the real severity of the US defence readiness conditions (DEFCON) and to the kind of national-security response each DEFCON level implies. Each level is set by the harm that AI acting as an adversary has actually caused, judged against the stakes of the comparable DEFCON level. How many cases are logged, or how fast the count grows, does not raise the level. The scale was recalibrated on December 16, 2026, replacing an earlier points-based score that rose with case volume.
 
-| Input | Points |
-|---|---|
-| New cases logged in the last 7 days (tracked-but-not-active cases count as half) | none 0 · up to 2: 1 · up to 5: 2 · more than 5: 3 |
-| Change in the active total over 7 days | none or down 0 · +1–2: 1 · +3 or more: 2 |
-| Active independently confirmed cases | 0: 0 · 1–3: 1 · 4–6: 2 · 7+: 3 |
-| Active claimed-success cases | 0–4: 0 · 5–9: 1 · 10+: 2 |
-| A first-ever kind of source or control in the last 14 days | 1 |
-| Closures in the last 14 days | −1 each, at most −2 |
+| Level | Comparable US DEFCON level | What it means for AI acting as an adversary | Comparable response |
+|---|---|---|---|
+| 5 Normal | DEFCON 5: normal peacetime readiness, the everyday state | Routine chatter about agents getting around controls, demonstrations, research findings, lab disclosures of contained tests, and contained incidents with limited, local effects. Theoretical or unconfirmed research results with no practical impact. | Routine monitoring by the organisations involved; no special national response. |
+| 4 Heightened watch | DEFCON 4: increased intelligence watch and strengthened security measures | Credible, repeated real-world misuse: AI agents reaching or disrupting live systems or organisations outside tests, with limited or contained harm. Or a significant confirmed capability, such as a confirmed AI-derived cryptanalytic result with practical relevance. | Heightened watch: closer monitoring, advisories and fixes by operators, labs and security agencies. |
+| 3 Serious | DEFCON 3: increase in force readiness above normal (for example, September 11, 2001) | Confirmed AI-driven attacks causing significant damage to critical systems or to many organisations at scale. | A national-security response: emergency coordination across government and industry, as on a major national incident. |
+| 2 Severe | DEFCON 2: one step short of maximum readiness (Strategic Air Command, Cuban Missile Crisis, 1962) | Imminent or ongoing large-scale harm by AI acting as an adversary to critical infrastructure or national security. | Near-maximum readiness of national defences; emergency measures across critical sectors. |
+| 1 Critical | DEFCON 1: maximum readiness; nuclear war imminent or under way (never publicly confirmed) | Catastrophic or uncontrolled harm by AI acting as an adversary, under way. | Maximum national response. |
 
-Points map to levels as follows: 0–2 is Level 5, 3–4 is Level 4, 5–6 is Level 3, 7–8 is Level 2, and 9 or more is Level 1. The level is an independent indicator based only on this dataset. **It is not an official government alert level and is not affiliated with the US Department of Defense or the DEF CON conference.**
+Every case is given a reviewed harm rating from 5 (routine) to 1 (catastrophic) in [data/threat-assessments.json](data/threat-assessments.json). A level above 5 stays in force for a set period after the latest case that supports it: 30 days for Level 4, 60 days for Level 3 and 90 days for Level 2. After that it steps down by one level for the same period, and so on, until it returns to Level 5. Level 1 stays until it is reviewed. The level for each day is the most severe level still in force.
+
+The level is an independent indicator based only on this dataset. **It is not an official government alert level and is not affiliated with the US Department of Defense or the DEF CON conference.**
 
 ## Files
 
@@ -46,9 +47,10 @@ Points map to levels as follows: 0–2 is Level 5, 3–4 is Level 4, 5–6 is Le
 |---|---|
 | index.html, app.js, style.css | The website: static, with no build step and no dependencies |
 | data/incidents.json | The public case list, the source for everything else |
+| data/threat-assessments.json | The reviewed harm rating of each case, and the threat-level scale |
 | data/incidents.csv / .xlsx | One row per case: title, current layer, dates, site or organisation, domains, control, what happened, outcome, sources and layer history |
-| data/daily-series.csv / .json | One row per day: the five layer counts, the active and all-time totals, the threat level, its inputs and a one-line reason |
-| scripts/threat_level.py | Rebuilds every data file from data/incidents.json and computes the threat level |
+| data/daily-series.csv / .json | One row per day: the five layer counts, the active and all-time totals, the threat level, the cases setting it and a one-line reason |
+| scripts/threat_level.py | Rebuilds every data file from data/incidents.json and data/threat-assessments.json, and computes the threat level |
 | downloads/ | The specification PDF |
 
 ## Rebuilding the data

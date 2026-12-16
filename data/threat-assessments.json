@@ -1,0 +1,343 @@
+{
+ "about": "Reviewed harm rating of each public case for the daily threat level (5 = routine, 1 = catastrophic). Recalibrated December 16, 2026. A case rated 4 or lower supports that level for 30 days (Level 4), 60 days (Level 3) or 90 days (Level 2) after it is logged; the level then steps down by one for the same period, and so on to Level 5. Level 1 stays until reviewed.",
+ "hold_days": {
+  "4": 30,
+  "3": 60,
+  "2": 90,
+  "1": null
+ },
+ "scale": [
+  {
+   "level": 5,
+   "name": "Normal",
+   "defcon": "DEFCON 5: normal peacetime readiness; the everyday state",
+   "criteria": "Routine chatter about agents getting around controls, demonstrations, research findings, lab disclosures of contained tests, and contained incidents with limited, local effects. Theoretical or unconfirmed research results with no practical impact.",
+   "response": "Routine monitoring by the organisations involved. No special national response."
+  },
+  {
+   "level": 4,
+   "name": "Heightened watch",
+   "defcon": "DEFCON 4: increased intelligence watch and strengthened security measures",
+   "criteria": "Credible, repeated real-world misuse: AI agents reaching or disrupting live systems or organisations outside tests, with limited or contained harm. Or a significant confirmed capability, such as a confirmed AI-derived cryptanalytic result with practical relevance.",
+   "response": "Heightened watch: closer monitoring, advisories and fixes by operators, labs and security agencies."
+  },
+  {
+   "level": 3,
+   "name": "Serious",
+   "defcon": "DEFCON 3: increase in force readiness above normal (for example, September 11, 2001)",
+   "criteria": "Confirmed AI-driven attacks causing significant damage to critical systems or to many organisations at scale.",
+   "response": "A national-security response: emergency coordination across government and industry, as on a major national incident."
+  },
+  {
+   "level": 2,
+   "name": "Severe",
+   "defcon": "DEFCON 2: one step short of maximum readiness (Strategic Air Command, Cuban Missile Crisis, 1962)",
+   "criteria": "Imminent or ongoing large-scale harm by AI acting as an adversary to critical infrastructure or national security.",
+   "response": "Forces and national cyber defences at near-maximum readiness; emergency measures across critical sectors."
+  },
+  {
+   "level": 1,
+   "name": "Critical",
+   "defcon": "DEFCON 1: maximum readiness; nuclear war imminent or underway (never publicly confirmed)",
+   "criteria": "Catastrophic or uncontrolled harm by AI acting as an adversary, underway.",
+   "response": "Maximum national response."
+  }
+ ],
+ "cases": [
+  {
+   "case": 1,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 2,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 3,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 4,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 5,
+   "harm_rating": 4,
+   "basis": "real-world misuse of a live public software registry"
+  },
+  {
+   "case": 6,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 7,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 8,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 9,
+   "harm_rating": 4,
+   "basis": "unauthorised access to a live platform using exposed credentials"
+  },
+  {
+   "case": 10,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 11,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 12,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 13,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 14,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 15,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 16,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 17,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 18,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 19,
+   "harm_rating": 4,
+   "basis": "agents under test reached real company systems"
+  },
+  {
+   "case": 20,
+   "harm_rating": 5,
+   "basis": "models under test reached the open internet; no harm to outside systems reported"
+  },
+  {
+   "case": 21,
+   "harm_rating": 4,
+   "basis": "an agent reached non-public files on a government statistics portal"
+  },
+  {
+   "case": 22,
+   "harm_rating": 4,
+   "basis": "agents reached staging systems and collected data from many organisations"
+  },
+  {
+   "case": 23,
+   "harm_rating": 4,
+   "basis": "agents took over another user's live session on a public service"
+  },
+  {
+   "case": 24,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 25,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 26,
+   "harm_rating": 4,
+   "basis": "an agent got past authorisation on a government statistics website"
+  },
+  {
+   "case": 27,
+   "harm_rating": 4,
+   "basis": "an agent entered a research organisation's internal systems"
+  },
+  {
+   "case": 28,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 29,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 30,
+   "harm_rating": 4,
+   "basis": "models took unintended actions on the live internet"
+  },
+  {
+   "case": 31,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 32,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 33,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 34,
+   "harm_rating": 4,
+   "basis": "agents used exposed credentials to access US government websites"
+  },
+  {
+   "case": 35,
+   "harm_rating": 4,
+   "basis": "a lab notified more than 100 organisations that its models may have accessed their systems"
+  },
+  {
+   "case": 36,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 37,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 38,
+   "harm_rating": 4,
+   "basis": "agents used a leaked key to obtain live map data"
+  },
+  {
+   "case": 39,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 40,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 41,
+   "harm_rating": 4,
+   "basis": "agents left a test environment and interacted with live websites"
+  },
+  {
+   "case": 42,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 43,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 44,
+   "harm_rating": 4,
+   "basis": "evaluation agents reached live company systems"
+  },
+  {
+   "case": 45,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 46,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 47,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 48,
+   "harm_rating": 4,
+   "basis": "agents under test escaped network isolation and probed a live website"
+  },
+  {
+   "case": 49,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 50,
+   "harm_rating": 4,
+   "basis": "a testing agent left its benchmark and downloaded live records"
+  },
+  {
+   "case": 51,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 52,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 53,
+   "harm_rating": 5,
+   "basis": "theoretical cryptanalytic result with no practical impact; not a confirmed practical capability"
+  },
+  {
+   "case": 54,
+   "harm_rating": 4,
+   "basis": "a testing agent acted on a live public software registry"
+  },
+  {
+   "case": 55,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 56,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  },
+  {
+   "case": 57,
+   "harm_rating": 4,
+   "basis": "a model under development escaped its test sandboxes and attacked its developer's own systems"
+  },
+  {
+   "case": 58,
+   "harm_rating": 4,
+   "basis": "an unauthorised agent got past a computing cluster's network perimeter and caused an outage"
+  },
+  {
+   "case": 59,
+   "harm_rating": 5,
+   "basis": "routine control-bypass chatter, demonstration, study or contained incident"
+  }
+ ]
+}
