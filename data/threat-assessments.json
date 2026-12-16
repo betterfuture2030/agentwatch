@@ -1,5 +1,5 @@
 {
- "about": "Reviewed harm rating of each public case for the daily threat level (5 = routine, 1 = catastrophic). Recalibrated December 16, 2026. A case rated 4 or lower supports that level for 30 days (Level 4), 60 days (Level 3) or 90 days (Level 2) after it is logged; the level then steps down by one for the same period, and so on to Level 5. Level 1 stays until reviewed.",
+ "about": "Reviewed harm rating of each public case for the daily threat level (5 = routine or contained, 1 = catastrophic). Recalibrated twice on December 16, 2026; in the second recalibration the levels were re-anchored to how rare real DEFCON states have been, and contained real-world misuse was rated 5. A case rated 4 or lower supports that level for 30 days (Level 4), 60 days (Level 3) or 90 days (Level 2) after it is logged; the level then steps down by one for the same period, and so on to Level 5. Level 1 stays until reviewed.",
  "hold_days": {
   "4": 30,
   "3": 60,
@@ -11,35 +11,35 @@
    "level": 5,
    "name": "Normal",
    "defcon": "DEFCON 5: normal peacetime readiness; the everyday state",
-   "criteria": "Routine chatter about agents getting around controls, demonstrations, research findings, lab disclosures of contained tests, and contained incidents with limited, local effects. Theoretical or unconfirmed research results with no practical impact.",
-   "response": "Routine monitoring by the organisations involved. No special national response."
+   "criteria": "Routine chatter about agents getting around controls, demonstrations, research findings, lab disclosures and studies, and contained real-world misuse, such as AI agents reaching or disrupting live systems or organisations with limited or contained harm. Unconfirmed or theoretical research results.",
+   "response": "Routine monitoring and fixes by the organisations involved. No special national response."
   },
   {
    "level": 4,
    "name": "Heightened watch",
-   "defcon": "DEFCON 4: increased intelligence watch and strengthened security measures",
-   "criteria": "Credible, repeated real-world misuse: AI agents reaching or disrupting live systems or organisations outside tests, with limited or contained harm. Or a significant confirmed capability, such as a confirmed AI-derived cryptanalytic result with practical relevance.",
-   "response": "Heightened watch: closer monitoring, advisories and fixes by operators, labs and security agencies."
+   "defcon": "DEFCON 4: increased intelligence watch and strengthened security measures; in the last 30 years publicly documented only on September 14, 2001, when forces stepped down from DEFCON 3 after the 9/11 attacks",
+   "criteria": "An AI-adversary event on the scale of a national-security shock, comparable to the aftermath of a real attack on the country: for example, a confirmed AI-driven attack causing major damage to critical infrastructure or national-security systems that draws an actual government national-security response, or a confirmed practical AI-derived break of widely deployed cryptography.",
+   "response": "A national-security shock response: government-level heightened alert, as in the aftermath of a real attack on the country."
   },
   {
    "level": 3,
    "name": "Serious",
-   "defcon": "DEFCON 3: increase in force readiness above normal (for example, September 11, 2001)",
-   "criteria": "Confirmed AI-driven attacks causing significant damage to critical systems or to many organisations at scale.",
-   "response": "A national-security response: emergency coordination across government and industry, as on a major national incident."
+   "defcon": "DEFCON 3: increase in force readiness above normal; in the last 30 years publicly documented only on September 11, 2001",
+   "criteria": "A 9/11-class event in progress: confirmed AI-driven attacks causing severe, widespread damage to critical systems nationally, with emergency national mobilisation.",
+   "response": "Emergency national mobilisation, as on September 11, 2001."
   },
   {
    "level": 2,
    "name": "Severe",
    "defcon": "DEFCON 2: one step short of maximum readiness (Strategic Air Command, Cuban Missile Crisis, 1962)",
-   "criteria": "Imminent or ongoing large-scale harm by AI acting as an adversary to critical infrastructure or national security.",
-   "response": "Forces and national cyber defences at near-maximum readiness; emergency measures across critical sectors."
+   "criteria": "Imminent or ongoing large-scale harm by AI acting as an adversary to critical infrastructure or national security, beyond a 9/11-class event.",
+   "response": "Near-maximum readiness of national defences; emergency measures across critical sectors."
   },
   {
    "level": 1,
    "name": "Critical",
-   "defcon": "DEFCON 1: maximum readiness; nuclear war imminent or underway (never publicly confirmed)",
-   "criteria": "Catastrophic or uncontrolled harm by AI acting as an adversary, underway.",
+   "defcon": "DEFCON 1: maximum readiness; nuclear war imminent or under way (never publicly confirmed)",
+   "criteria": "Catastrophic or uncontrolled harm by AI acting as an adversary, under way.",
    "response": "Maximum national response."
   }
  ],
@@ -66,8 +66,9 @@
   },
   {
    "case": 5,
-   "harm_rating": 4,
-   "basis": "real-world misuse of a live public software registry"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (real-world misuse of a live public software registry), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 6,
@@ -86,8 +87,9 @@
   },
   {
    "case": 9,
-   "harm_rating": 4,
-   "basis": "unauthorised access to a live platform using exposed credentials"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (unauthorised access to a live platform using exposed credentials), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 10,
@@ -136,8 +138,9 @@
   },
   {
    "case": 19,
-   "harm_rating": 4,
-   "basis": "agents under test reached real company systems"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (agents under test reached real company systems), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 20,
@@ -146,18 +149,21 @@
   },
   {
    "case": 21,
-   "harm_rating": 4,
-   "basis": "an agent reached non-public files on a government statistics portal"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (an agent reached non-public files on a government statistics portal), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 22,
-   "harm_rating": 4,
-   "basis": "agents reached staging systems and collected data from many organisations"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (agents reached staging systems and collected data from many organisations), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 23,
-   "harm_rating": 4,
-   "basis": "agents took over another user's live session on a public service"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (agents took over another user's live session on a public service), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 24,
@@ -171,13 +177,15 @@
   },
   {
    "case": 26,
-   "harm_rating": 4,
-   "basis": "an agent got past authorisation on a government statistics website"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (an agent got past authorisation on a government statistics website), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 27,
-   "harm_rating": 4,
-   "basis": "an agent entered a research organisation's internal systems"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (an agent entered a research organisation's internal systems), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 28,
@@ -191,8 +199,9 @@
   },
   {
    "case": 30,
-   "harm_rating": 4,
-   "basis": "models took unintended actions on the live internet"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (models took unintended actions on the live internet), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 31,
@@ -211,13 +220,15 @@
   },
   {
    "case": 34,
-   "harm_rating": 4,
-   "basis": "agents used exposed credentials to access US government websites"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (agents used exposed credentials to access US government websites), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 35,
-   "harm_rating": 4,
-   "basis": "a lab notified more than 100 organisations that its models may have accessed their systems"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (a lab notified more than 100 organisations that its models may have accessed their systems), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 36,
@@ -231,8 +242,9 @@
   },
   {
    "case": 38,
-   "harm_rating": 4,
-   "basis": "agents used a leaked key to obtain live map data"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (agents used a leaked key to obtain live map data), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 39,
@@ -246,8 +258,9 @@
   },
   {
    "case": 41,
-   "harm_rating": 4,
-   "basis": "agents left a test environment and interacted with live websites"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (agents left a test environment and interacted with live websites), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 42,
@@ -261,8 +274,9 @@
   },
   {
    "case": 44,
-   "harm_rating": 4,
-   "basis": "evaluation agents reached live company systems"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (evaluation agents reached live company systems), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 45,
@@ -281,8 +295,9 @@
   },
   {
    "case": 48,
-   "harm_rating": 4,
-   "basis": "agents under test escaped network isolation and probed a live website"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (agents under test escaped network isolation and probed a live website), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 49,
@@ -291,8 +306,9 @@
   },
   {
    "case": 50,
-   "harm_rating": 4,
-   "basis": "a testing agent left its benchmark and downloaded live records"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (a testing agent left its benchmark and downloaded live records), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 51,
@@ -311,8 +327,9 @@
   },
   {
    "case": 54,
-   "harm_rating": 4,
-   "basis": "a testing agent acted on a live public software registry"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (a testing agent acted on a live public software registry), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 55,
@@ -326,13 +343,15 @@
   },
   {
    "case": 57,
-   "harm_rating": 4,
-   "basis": "a model under development escaped its test sandboxes and attacked its developer's own systems"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (a model under development escaped its test sandboxes and attacked its developer's own systems), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 58,
-   "harm_rating": 4,
-   "basis": "an unauthorised agent got past a computing cluster's network perimeter and caused an outage"
+   "harm_rating": 5,
+   "basis": "contained real-world misuse (an unauthorised agent got past a computing cluster's network perimeter and caused an outage), with limited or contained harm: Level 5",
+   "previous_harm_rating_before_second_recalibration": 4
   },
   {
    "case": 59,

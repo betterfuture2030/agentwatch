@@ -12,9 +12,12 @@ harm rating of each case) and rebuilds every public data file:
 Re-run it every day after the case list is updated. It uses only the Python standard
 library plus openpyxl (for the .xlsx file).
 
-THREAT LEVEL (5 = lowest, 1 = highest), recalibrated on December 16, 2026.
-The level is anchored to the real severity of the US defence readiness conditions (DEFCON) and to the
-kind of national-security response each DEFCON level implies. It rates AI acting as an adversary by the
+THREAT LEVEL (5 = lowest, 1 = highest), recalibrated twice on December 16, 2026.
+The level is anchored to the real severity of the US defence readiness conditions (DEFCON), to the
+kind of national-security response each DEFCON level implies, and to how rare real DEFCON states have
+been. In the last 30 years, DEFCON 3 is publicly documented only on September 11, 2001, and DEFCON 4
+only on September 14, 2001, when forces stepped down from DEFCON 3. Level 5 therefore covers everything
+up to and including contained real-world misuse. It rates AI acting as an adversary by the
 harm it has actually caused, judged against the stakes of the comparable DEFCON level. How many cases
 are logged, or how fast the count grows, does not raise the level.
 
@@ -150,11 +153,8 @@ def reason(r, assess):
     lvl = r["threat_level"]
     head = f"Level {lvl} ({LEVEL_NAMES[lvl]})"
     if lvl == 5:
-        if r["harm_cases_known"]:
-            return (head + ": routine agent control-bypass chatter, demonstrations and contained incidents; "
-                    "earlier real-world misuse is more than 30 days old and the level has stepped back down.")
-        return (head + ": routine agent control-bypass chatter, demonstrations and contained incidents; "
-                "no credible real-world misuse or significant confirmed capability on record.")
+        return (head + ": no AI-adversary event on the scale of a national-security shock; the cases on record are "
+                "routine chatter, demonstrations, studies and contained real-world misuse with limited or contained harm.")
     drv = r["level_drivers"]
     kinds = []
     for n in drv:
@@ -162,7 +162,7 @@ def reason(r, assess):
     txt = head + ": " + "; ".join(kinds) + f" ({_cases(drv)})"
     if all(assess[n]["harm_rating"] > lvl for n in drv):
         txt += "; stepped down from a higher level as the supporting cases aged"
-    return txt + ". No confirmed AI-driven attack has caused significant damage at scale."
+    return txt + "."
 
 
 SERIES_COLS = ["date", "closed", "tracked", "confirmed", "claimed", "hypothetical", "active", "all_time",
@@ -261,8 +261,9 @@ def write(meta, cases, rows):
         ["Layers: Hypothetical = described or attempted, no claim it worked; Claimed success = one source says it worked; "
          "Independently confirmed = 3+ unrelated sources; Tracked, not counted as active = lab, press or research disclosure "
          "kept out of the active count; Closed = the access route has been shut."],
-        ["Threat level: independent indicator (5 lowest, 1 highest), anchored to the severity of the US DEFCON levels and "
-         "rating AI acting as an adversary by comparable harm. Recalibrated on December 16, 2026; see the 'Threat level scale' "
+        ["Threat level: independent indicator (5 lowest, 1 highest), anchored to the severity of the US DEFCON levels, the response each "
+         "implies and how rare real DEFCON states have been, and rating AI acting as an adversary by comparable harm. "
+         "Recalibrated twice on December 16, 2026; see the 'Threat level scale' "
          "sheet. Not an official government alert level; not affiliated with the US Department of Defense or the DEF CON conference."],
         ["Descriptions are deliberately abstract: they say what kind of control was got around and what happened, never how to repeat it."],
     ]

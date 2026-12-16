@@ -327,7 +327,7 @@
     h += '<p style="margin:6px 0"><span class="lv" style="background:' + TCOL[d.threat_level] + '">Threat level ' + d.threat_level + " · " + esc(d.threat_level_name) + "</span></p>";
     h += '<p style="font-size:13px;margin:4px 0">' + esc(d.threat_reason) + "</p>";
     if (d.level_drivers && d.level_drivers.length) h += '<p style="font-size:12px;margin:2px 0">Latest case setting the level: ' + d.level_drivers.map(function (n) { return "#" + n; }).join(", ") + "</p>";
-    h += '<p style="font-size:12px;margin:2px 0">Real-world misuse or significant-capability cases on record by this day: ' + (d.harm_cases_known ? d.harm_cases_known.length : 0) + " · new cases in the last 7 days: " + d.new_cases_7d + "</p>";
+    h += '<p style="font-size:12px;margin:2px 0">Cases rated above Level 5 on record by this day: ' + (d.harm_cases_known ? d.harm_cases_known.length : 0) + " · new cases in the last 7 days: " + d.new_cases_7d + "</p>";
     h += '<p style="font-size:12px;margin:2px 0 8px"><a href="#threat-method">How the threat level is set</a> · based on harm, not on how many cases are logged · uses the full dataset, not the filters</p>';
     if (filtersOn() || Object.keys(st.hide).length) h += '<p class="muted" style="font-size:12px;margin:0">Showing filtered cases only.</p>';
     LAYERS.slice().reverse().forEach(function (l) {
