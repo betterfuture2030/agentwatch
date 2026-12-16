@@ -9,7 +9,7 @@ AgentWatch is a free, interactive chart of every publicly disclosed case in whic
 - **Data sheet:** [data/incidents.xlsx](data/incidents.xlsx) · [data/incidents.csv](data/incidents.csv) · [data/daily-series.csv](data/daily-series.csv) · [data/incidents.json](data/incidents.json)
 - **DOI:** https://doi.org/10.5281/zenodo.25253994
 
-Figures as of December 15, 2026: **21 active** (3 hypothetical, 12 claimed success, 6 independently confirmed) · 4 closed · 34 tracked, not counted as active · 59 all-time. Daily ATCON (Agent Threat Condition): **ATCON 5 · Normal**, on the scale recalibrated twice on December 16, 2026 (it was 3 (Elevated) on the earlier points-based score, then 4 (Heightened watch) after the first recalibration).
+Figures as of December 15, 2026: **21 active** (3 hypothetical, 12 claimed success, 6 independently confirmed) · 4 closed · 34 tracked, not counted as active · 59 all-time. Daily ATCON (Agentic Threat Readiness Condition): **ATCON 5 · Normal**, on the scale recalibrated twice on December 16, 2026 (it was 3 (Elevated) on the earlier points-based score, then 4 (Heightened watch) after the first recalibration).
 
 ## What the chart counts
 
@@ -25,9 +25,9 @@ Each case sits in exactly one of five layers. They are stacked bottom to top in 
 
 The active count is the sum of the top three layers. The top line is the all-time total. Values before September 10, 2026 were reconstructed after the fact; daily counting started on September 10. Case descriptions are deliberately abstract. They say what kind of control was got around and what happened, never how to repeat it.
 
-## Daily ATCON (Agent Threat Condition)
+## Daily ATCON (Agentic Threat Readiness Condition)
 
-ATCON, the Agent Threat Condition, is the name of AgentWatch's daily threat level (named on December 16, 2026). The ATCON information page, with the scale, the real DEFCON definitions and history, and hypothetical AI-adversary scenarios for each level, is at https://agentwatch.sie.life/atcon.
+ATCON, the Agentic Threat Readiness Condition, is the name of AgentWatch's daily threat level (named on December 16, 2026). **ATCON — Agentic Threat Readiness Condition · Tracked by AgentWatch.** Unlike DEFCON, which records the US military's actual readiness posture, ATCON measures documented AI-adversary harm and expresses the level of readiness that harm would warrant. It does not measure any organisation's actual readiness. The ATCON information page, with the scale, the real DEFCON definitions and history, and hypothetical AI-adversary scenarios for each level, is at https://agentwatch.sie.life/atcon.
 
 ATCON runs from 5 (lowest) to 1 (highest). It is anchored to the real severity of the US defence readiness conditions (DEFCON), to the kind of national-security response each DEFCON level implies, and to how rare real DEFCON states have been. Each level is set by the harm that AI acting as an adversary has actually caused, judged against the stakes of the comparable DEFCON level. How many cases are logged, or how fast the count grows, does not raise the level. On December 16, 2026 the scale was recalibrated twice: first to replace an earlier points-based score that rose with case volume, and then to re-anchor the levels to how rare real DEFCON states have been, so that contained real-world misuse counts as ATCON 5.
 

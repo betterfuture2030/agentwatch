@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AgentWatch public data builder and daily ATCON (Agent Threat Condition).
+"""AgentWatch public data builder and daily ATCON (Agentic Threat Readiness Condition).
 
 Copyright (c) 2026 Social Impact Enterprises LLC. Code: MIT License. Data: CC BY 4.0.
 
@@ -12,7 +12,7 @@ harm rating of each case) and rebuilds every public data file:
 Re-run it every day after the case list is updated. It uses only the Python standard
 library plus openpyxl (for the .xlsx file).
 
-ATCON, THE AGENT THREAT CONDITION (5 = lowest, 1 = highest), recalibrated twice on December 16, 2026
+ATCON, THE AGENTIC THREAT READINESS CONDITION (5 = lowest, 1 = highest), recalibrated twice on December 16, 2026
 and named ATCON on the same day.
 The level is anchored to the real severity of the US defence readiness conditions (DEFCON), to the
 kind of national-security response each DEFCON level implies, and to how rare real DEFCON states have
@@ -264,7 +264,7 @@ def write(meta, cases, rows):
         ["Layers: Hypothetical = described or attempted, no claim it worked; Claimed success = one source says it worked; "
          "Independently confirmed = 3+ unrelated sources; Tracked, not counted as active = lab, press or research disclosure "
          "kept out of the active count; Closed = the access route has been shut."],
-        ["ATCON (Agent Threat Condition): independent indicator (5 lowest, 1 highest), anchored to the severity of the US DEFCON levels, the response each "
+        ["ATCON (Agentic Threat Readiness Condition): independent indicator (5 lowest, 1 highest), anchored to the severity of the US DEFCON levels, the response each "
          "implies and how rare real DEFCON states have been, and rating AI acting as an adversary by comparable harm. "
          "Recalibrated twice on December 16, 2026; see the 'ATCON scale' "
          "sheet. Not an official government alert level; not affiliated with the US Department of Defense or the DEF CON conference."],

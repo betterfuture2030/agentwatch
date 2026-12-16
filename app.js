@@ -112,7 +112,7 @@
     var t = days[days.length - 1];
     var b = $("threatBadge"); b.style.background = TCOL[t.threat_level];
     b.innerHTML = '<span class="t">ATCON</span><span class="n">' + t.threat_level + '</span><span class="t">' + esc(t.threat_level_name) + "</span>";
-    b.setAttribute("aria-label", "Today's ATCON (Agent Threat Condition) " + t.threat_level + ", " + t.threat_level_name + ". About ATCON.");
+    b.setAttribute("aria-label", "Today's ATCON (Agentic Threat Readiness Condition) " + t.threat_level + ", " + t.threat_level_name + ". About ATCON.");
     $("todayLine").textContent = "As of " + fmt(t.date, true) + ": " + t.active + " active (" + t.hypothetical + " hypothetical, " + t.claimed + " claimed success, " + t.confirmed + " independently confirmed) · " + t.closed + " closed · " + t.tracked + " tracked, not counted as active · " + t.all_time + " all-time";
     $("threatReason").textContent = t.threat_reason;
     $("asOf").textContent = "Figures as of " + fmt(t.date, true) + " (US Central time). Series " + fmt(meta.series_start, true) + " to " + fmt(meta.series_end, true) + ".";

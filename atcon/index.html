@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ATCON · Agent Threat Condition · AgentWatch</title>
-<meta name="description" content="ATCON, the Agent Threat Condition: AgentWatch's daily five-level index of AI acting as an adversary, anchored to the real severity and history of the US DEFCON levels. © 2026 Social Impact Enterprises LLC, CC BY 4.0.">
+<title>ATCON · Agentic Threat Readiness Condition · AgentWatch</title>
+<meta name="description" content="ATCON, the Agentic Threat Readiness Condition: AgentWatch's daily five-level index of AI acting as an adversary, anchored to the real severity and history of the US DEFCON levels. © 2026 Social Impact Enterprises LLC, CC BY 4.0.">
 <link rel="canonical" href="https://agentwatch.sie.life/atcon">
-<meta property="og:title" content="ATCON · Agent Threat Condition · AgentWatch">
+<meta property="og:title" content="ATCON · Agentic Threat Readiness Condition · AgentWatch">
 <meta property="og:url" content="https://agentwatch.sie.life/atcon">
 <meta property="og:image" content="https://agentwatch.sie.life/og.png">
 <meta name="copyright" content="© 2026 Social Impact Enterprises LLC">
@@ -18,6 +18,8 @@
 .atcon-main h1{font-size:30px;margin:18px 0 4px}
 .atcon-main h2{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
 .atcon-main section{scroll-margin-top:12px}
+.atcon-tagline{margin:-2px 0 6px;font-weight:600;color:var(--ink)}
+.atcon-framing{border-left:3px solid var(--line);padding-left:12px}
 .ladder{display:flex;flex-direction:column;gap:14px;margin:16px 0}
 .rung{display:grid;grid-template-columns:120px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .rung-badge{color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 8px}
@@ -55,7 +57,7 @@
     </a>
     <div class="brand-text">
     <a class="logo" href="/" aria-label="AgentWatch home">AgentWatch</a>
-    <p class="subtitle">ATCON · Agent Threat Condition</p>
+    <p class="subtitle">ATCON · Agentic Threat Readiness Condition</p>
     </div>
   </div>
   <nav class="topnav">
@@ -65,13 +67,15 @@
 </header>
 
 <main class="atcon-main">
-  <h1>ATCON: the Agent Threat Condition</h1>
+  <h1>ATCON: the Agentic Threat Readiness Condition</h1>
+  <p class="atcon-tagline">ATCON — Agentic Threat Readiness Condition · Tracked by AgentWatch</p>
   <p class="muted">AgentWatch's daily index of AI acting as an adversary, from ATCON 5 (lowest) to ATCON 1 (highest), anchored to the real US DEFCON levels.</p>
   <nav class="pagenav" aria-label="On this page"><a href="#what">What ATCON is</a><a href="#ladder">The ATCON ladder</a><a href="#defcon-table">DEFCON definitions</a><a href="#status">Current status</a><a href="#other-dials">Other AI dials</a><a href="#disclaimer">Disclaimer</a><a href="#sources">Sources</a></nav>
 
   <section id="what">
     <h2>What ATCON is, and why it is anchored to DEFCON</h2>
-    <p>ATCON stands for "Agent Threat Condition", mirroring DEFCON, "Defense Readiness Condition". ATCON is the daily level that AgentWatch publishes for AI acting as an adversary: AI agents or models getting around, or trying to get around, security and safety controls, and AI-derived capabilities that could undermine widely used protections. Like DEFCON, it runs from 5 (lowest) to 1 (highest).</p>
+    <p>ATCON stands for "Agentic Threat Readiness Condition", mirroring DEFCON, "Defense Readiness Condition". ATCON is the daily level that AgentWatch publishes for AI acting as an adversary: AI agents or models getting around, or trying to get around, security and safety controls, and AI-derived capabilities that could undermine widely used protections. Like DEFCON, it runs from 5 (lowest) to 1 (highest).</p>
+    <p class="atcon-framing">Unlike DEFCON, which records the US military's actual readiness posture, ATCON measures documented AI-adversary harm and expresses the level of readiness that harm would warrant. It does not measure any organisation's actual readiness.</p>
     <p>ATCON is anchored to DEFCON in two ways. First, <strong>severity</strong>: each ATCON level describes AI-adversary harm comparable to the real-world stakes of the matching DEFCON level. Second, <strong>response</strong>: each level is matched to the kind of national-security response that DEFCON level implies, from routine monitoring at DEFCON 5 to maximum readiness at DEFCON 1. The scale is also calibrated to <strong>how rare</strong> real DEFCON states have been. In the last 30 years, DEFCON 3 is publicly documented only on September 11, 2001, and DEFCON 4 only on September 14, 2001, when forces stepped down from DEFCON 3. So ATCON 4 and above are reserved for AI-adversary events on a comparable national-security scale, and routine activity, including contained real-world misuse, stays at ATCON 5.</p>
     <p>How many cases AgentWatch logs, or how fast the count grows, does not raise ATCON. Only the harm actually caused, judged against these thresholds, does.</p>
   </section>
@@ -251,7 +255,7 @@
       <li><a href="https://aifrontline.io/threat-score" rel="noopener">AI Frontline Global AI Threat Index</a> is a weekly 0–100 score derived from news articles, using keyword scoring of threat and positive coverage.</li>
       <li><a href="https://worldtensionmeter.com/ai-risk/" rel="noopener">World Tension Meter AI Risk Index</a> is a daily 0–100 score derived from AI news headlines, headline severity and public attention on AI-safety topics.</li>
     </ul>
-    <p><strong>How ATCON differs:</strong> ATCON's levels are anchored to the real-world severity of each US DEFCON level and to the national-security response it implies, with AI acting as an adversary judged at a comparable risk of harm. ATCON is computed from reviewed harm ratings of documented cases in the AgentWatch dataset, not from the volume of signals, activity or news coverage. ATCON stands for "Agent Threat Condition", mirroring DEFCON, which stands for "Defense Readiness Condition".</p>
+    <p><strong>How ATCON differs:</strong> ATCON's levels are anchored to the real-world severity of each US DEFCON level and to the national-security response it implies, with AI acting as an adversary judged at a comparable risk of harm. ATCON is computed from reviewed harm ratings of documented cases in the AgentWatch dataset, not from the volume of signals, activity or news coverage. ATCON stands for "Agentic Threat Readiness Condition", mirroring DEFCON, which stands for "Defense Readiness Condition".</p>
   </section>
 
   <section id="disclaimer">
