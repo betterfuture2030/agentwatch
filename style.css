@@ -339,3 +339,4 @@ html[data-theme="dark"] .legend button[aria-pressed=false]{opacity:.55}
 /* method 2.0.0 additions */
 .ev-line{font-size:14px;margin:8px 0 0}
 .defs code{font-size:12px;font-weight:400;color:var(--muted)}
+.prerelease{margin:4px 0 10px;padding:8px 12px;border:1px solid var(--disc-line,#e2c98a);background:var(--disc-bg,#fff6e0);border-radius:8px;font-size:14px}

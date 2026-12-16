@@ -65,7 +65,9 @@ ATTRIBUTION = [
     ("possible", "Possible", "Sources say it is possible or suspected."),
     ("unknown", "Unknown", "No attribution is made."),
 ]
-# Severity scale proposed for method branch A (modelled on CISA's NCISS). Not adopted yet.
+# Finer-grained per-case severity, modelled on the levels of CISA's NCISS. DATA ONLY: it does not feed
+# ATCON and no published number uses it. It is a candidate input to a separate indicator
+# (docs/RISK_TRAJECTORY_INDEX.md).
 SEVERITY = [
     ("baseline", "Baseline", "No real-world harm reported: claims, attempts, studies, or effects confined to a test environment."),
     ("low", "Low", "Contact with real outside systems or organisations, contained, with no non-public data or service affected."),
@@ -114,6 +116,9 @@ CASE_FIELDS = [
     ("evidence_level", "editorial-new", "Strength of evidence: operator_acknowledged, third_party_verified, single_claim, "
                                         "agent_self_report or hypothetical. 'unreviewed' until the owner decides."),
     ("evidence_history", "editorial-new", "Dated evidence_level changes: list of {date, evidence_level, note}."),
+    ("severity", "editorial-new", "Per-case severity, data only (modelled on CISA NCISS levels): baseline, low, medium, high, "
+                                  "severe or emergency. Does not affect ATCON. 'unreviewed' until the owner decides."),
+    ("severity_rationale", "editorial-new", "One line explaining the severity."),
     ("setting", "editorial-new", "Where it happened: production_in_the_wild, operator_internal, lab_evaluation, "
                                  "controlled_study or unknown. 'unreviewed' until the owner decides."),
 ]
@@ -160,6 +165,8 @@ def migrate_case(c, meta):
     c.setdefault("evidence_level", UNREVIEWED)
     c.setdefault("evidence_history", [])
     c.setdefault("setting", UNREVIEWED)
+    c.setdefault("severity", UNREVIEWED)
+    c.setdefault("severity_rationale", "")
     return c
 
 

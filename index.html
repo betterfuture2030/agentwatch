@@ -26,6 +26,7 @@
 <header id="siteHeader"></header>
 
 <main>
+  <p class="prerelease" role="note"><strong>Pre-release (alpha):</strong> definitions, methods and threat criteria may change before the beta. Method version <span class="mv">0.4.0</span>; see the <a href="https://github.com/betterfuture2030/agentwatch/blob/main/docs/METHOD_CHANGELOG.md">method changelog</a>.</p>
   <section class="hero" aria-label="Chart">
     <p class="hero-line"><b>Daily stacked chart</b> · hover or tap a day for details</p>
 
@@ -128,6 +129,7 @@
       </table>
     <p>How the daily level is worked out: every case is given a reviewed harm rating from 5 (routine or contained) to 1 (catastrophic), listed in the data sheet. A level above 5 stays in force for a set period after the latest case that supports it: 30 days for ATCON 4, 60 days for ATCON 3 and 90 days for ATCON 2. After that it steps down by one level for the same period, and so on, until it returns to ATCON 5. ATCON 1 stays until it is reviewed. The level for each day is the most severe level still in force. Because the rating depends on when a case was logged, days before September 10, 2026 (reconstructed after the fact) reflect when cases were logged, not necessarily when they happened.</p>
     <p>About DEFCON: DEFCON 5 is normal peacetime readiness and DEFCON 4 is an increased intelligence watch with strengthened security. In the last 30 years, a publicly documented DEFCON 4 has occurred about once: on September 14, 2001, when US forces stepped down from DEFCON 3 three days after the September 11 attacks. In the same span, the only publicly documented DEFCON 3 is September 11, 2001 itself. DEFCON 3 is increased force readiness. DEFCON 2 is one step short of maximum; Strategic Air Command went to DEFCON 2 in the 1962 Cuban Missile Crisis. DEFCON 1 is maximum readiness, with nuclear war imminent or under way, and has never been publicly confirmed. Because the higher DEFCON states are so rare, ATCON levels above 5 are reserved for AI-adversary harm on a comparable national-security scale. Source: <a href="https://en.wikipedia.org/wiki/DEFCON" rel="noopener">Wikipedia, DEFCON</a>; see also the <a href="https://nuke.fas.org/guide/usa/c3i/defcon.htm" rel="noopener">Federation of American Scientists</a>.</p>
+    <p><b>Why ATCON stays at 5.</b> ATCON is designed to put claims about AI danger in perspective. Seen through a US national-security lens, everything documented so far, taken together, is at level 5: a reading of 5 is a finding about the record, not a gauge that has stopped working. Rising risk awareness and estimated risk are a separate question, which ATCON does not try to answer.</p>
     <p>The level always uses the full dataset; the filters above change the chart but not ATCON. It is an independent indicator based only on this dataset. It is not an official government alert level and is not affiliated with, or endorsed by, the US Department of Defense or the DEF CON conference.</p>
   </section>
 
@@ -203,6 +205,7 @@
   <p><strong>© 2026 Social Impact Enterprises LLC.</strong> Text, data, chart and PDF licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>: free to use, share and adapt for any purpose, with full attribution. Website code under the MIT License. <a href="https://www.sie.life">www.sie.life</a></p>
   <p><a href="#feedback">Feedback</a> · Contact: <a href="mailto:agentwatch@sie.life">agentwatch@sie.life</a></p>
   <p class="muted" id="asOf"></p>
+  <p class="muted" id="methodVersion">Method version 0.4.0 (pre-release) · <a href="https://github.com/betterfuture2030/agentwatch/blob/main/docs/METHOD_CHANGELOG.md">Method changelog</a></p>
   </div>
 </div>
 </footer>

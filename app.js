@@ -159,6 +159,8 @@
     b.setAttribute("aria-label", "Today's ATCON (Agentic Threat Readiness Condition) " + t.threat_level + ", " + t.threat_level_name + ". About ATCON.");
     $("todayLine").textContent = v2() ? headlineV2(t) : "As of " + fmt(t.date, true) + ": " + t.active + " active (" + t.hypothetical + " hypothetical, " + t.claimed + " claimed success, " + t.confirmed + " independently confirmed) · " + t.closed + " closed · " + t.tracked + " tracked, not counted as active · " + t.all_time + " all-time";
     $("threatReason").textContent = t.threat_reason;
+    if (meta.method_version) Array.prototype.forEach.call(document.querySelectorAll(".mv"), function (e) { e.textContent = meta.method_version; });
+    if (meta.method_version && $("methodVersion")) $("methodVersion").firstChild.textContent = "Method version " + meta.method_version + " (pre-release) · ";
     $("asOf").textContent = "Figures as of " + fmt(t.date, true) + " (US Central time). Series " + fmt(meta.series_start, true) + " to " + fmt(meta.series_end, true) + ".";
   }
   function citeText() {

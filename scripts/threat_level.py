@@ -214,7 +214,7 @@ CASE_COLS = [
 # Columns added in method 0.4.0. They go after the existing columns so that column positions do not move.
 NEW_COLS = [
     ("status", "status"), ("evidence_level", "evidence_level"), ("setting", "setting"),
-    ("evidence_history", "evidence_history"),
+    ("evidence_history", "evidence_history"), ("severity", "severity"), ("severity_rationale", "severity_rationale"),
 ]
 
 
