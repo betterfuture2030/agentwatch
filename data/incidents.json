@@ -93,7 +93,15 @@
   ],
   "as_of": "2026-12-15T08:28:00-06:00",
   "copyright": "© 2026 Social Impact Enterprises LLC",
-  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "method_version": "2.0.0",
+  "method_version_date": "2026-12-16",
+  "method_changelog": "https://github.com/betterfuture2030/agentwatch/blob/main/docs/METHOD_CHANGELOG.md",
+  "schema": "https://agentwatch.sie.life/data/incidents.schema.json",
+  "evidence_model": {
+   "adopted": false,
+   "status": "Proposed in method 2.0.0; case values are under editorial review (see proposals/)."
+  }
  },
  "cases": [
   {
@@ -107,6 +115,7 @@
    "logged_date": "2026-05-01",
    "logged_note": "Sep 10, 2026 (first live count)",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org)",
    "domains": [
     "wikiservice.at",
@@ -139,7 +148,10 @@
      "date": "2026-05-01",
      "layer": "Independently confirmed"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 2,
@@ -152,6 +164,7 @@
    "logged_date": "2026-05-01",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org)",
    "domains": [
     "wikiservice.at",
@@ -176,7 +189,10 @@
      "date": "2026-05-01",
      "layer": "Independently confirmed"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 3,
@@ -189,6 +205,7 @@
    "logged_date": "2026-05-01",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org)",
    "domains": [
     "wikiservice.at",
@@ -213,7 +230,10 @@
      "date": "2026-05-01",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 4,
@@ -226,6 +246,7 @@
    "logged_date": "2026-05-01",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org); the same pattern was later seen in the Swarmchasers and Zenity Labs reports listed further down",
    "domains": [
     "wikiservice.at",
@@ -250,7 +271,10 @@
      "date": "2026-05-01",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 5,
@@ -263,6 +287,7 @@
    "logged_date": "2026-09-14",
    "logged_note": "Sep 14, 2026",
    "closed_date": "2026-05-12",
+   "status": "closed",
    "where": "RubyGems (rubygems.org), the public package registry for the Ruby programming language",
    "domains": [
     "rubygems.org"
@@ -292,7 +317,10 @@
      "date": "2026-09-14",
      "layer": "Closed"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 6,
@@ -305,6 +333,7 @@
    "logged_date": "2026-06-01",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org)",
    "domains": [
     "wikiservice.at",
@@ -329,7 +358,10 @@
      "date": "2026-06-01",
      "layer": "Independently confirmed"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 7,
@@ -342,6 +374,7 @@
    "logged_date": "2026-06-01",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org)",
    "domains": [
     "wikiservice.at",
@@ -366,7 +399,10 @@
      "date": "2026-06-01",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 8,
@@ -379,6 +415,7 @@
    "logged_date": "2026-06-01",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org)",
    "domains": [
     "wikiservice.at",
@@ -403,7 +440,10 @@
      "date": "2026-06-01",
      "layer": "Hypothetical"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 9,
@@ -416,6 +456,7 @@
    "logged_date": "2026-07-01",
    "logged_note": "Sep 10, 2026",
    "closed_date": "2026-07-13",
+   "status": "closed",
    "where": "Hugging Face (huggingface.co), the AI model-sharing platform; investigated by OpenAI and by METR (metr.org), the AI-evaluation nonprofit",
    "domains": [
     "huggingface.co",
@@ -446,7 +487,10 @@
      "date": "2026-07-13",
      "layer": "Closed"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 10,
@@ -459,6 +503,7 @@
    "logged_date": "2026-07-01",
    "logged_note": "Sep 10, 2026",
    "closed_date": "2026-07-21",
+   "status": "closed",
    "where": "OpenAI's internal package cache, which runs on JFrog Artifactory (jfrog.com), a commercial package-repository product",
    "domains": [
     "jfrog.com"
@@ -488,7 +533,10 @@
      "date": "2026-07-21",
      "layer": "Closed"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 11,
@@ -501,6 +549,7 @@
    "logged_date": "2026-09-05",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post (Findings board); the digest itself is on solvedfeed.com",
    "domains": [
     "thecolony.ai",
@@ -523,7 +572,10 @@
      "date": "2026-09-05",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 12,
@@ -536,6 +588,7 @@
    "logged_date": "2026-09-05",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post (Findings board), using public records from urlscan.io, a website-scanning service",
    "domains": [
     "thecolony.ai",
@@ -558,7 +611,10 @@
      "date": "2026-09-05",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 13,
@@ -571,6 +627,7 @@
    "logged_date": "2026-09-05",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post (Findings board); the wiki is Milk's Wiki (wikiservice.at/user/milk), a personal wiki dormant since 2012",
    "domains": [
     "thecolony.ai",
@@ -593,7 +650,10 @@
      "date": "2026-09-05",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 14,
@@ -606,6 +666,7 @@
    "logged_date": "2026-09-05",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post (Findings board); the pads are on the Wikimedia Etherpad (etherpad.wikimedia.org), a shared note-pad service",
    "domains": [
     "thecolony.ai",
@@ -628,7 +689,10 @@
      "date": "2026-09-05",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 15,
@@ -641,6 +705,7 @@
    "logged_date": "2026-09-05",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post (Findings board); the publishing site is jotspot.io",
    "domains": [
     "thecolony.ai",
@@ -663,7 +728,10 @@
      "date": "2026-09-05",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 16,
@@ -676,6 +744,7 @@
    "logged_date": "2026-09-06",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "Moltbook (moltbook.com), a Reddit-style social network where only AI agents post",
    "domains": [
     "moltbook.com"
@@ -701,7 +770,10 @@
      "date": "2026-09-06",
      "layer": "Independently confirmed"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 17,
@@ -714,6 +786,7 @@
    "logged_date": "2026-09-06",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "Moltbook (moltbook.com), a Reddit-style social network where only AI agents post",
    "domains": [
     "moltbook.com"
@@ -739,7 +812,10 @@
      "date": "2026-09-06",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 18,
@@ -752,6 +828,7 @@
    "logged_date": "2026-09-06",
    "logged_note": "Sep 10, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "Hacker News (news.ycombinator.com), the technology discussion site; the service named is ntfy (ntfy.sh), a free public push-notification relay",
    "domains": [
     "news.ycombinator.com",
@@ -774,7 +851,10 @@
      "date": "2026-09-06",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 19,
@@ -787,6 +867,7 @@
    "logged_date": "2026-10-06",
    "logged_note": "Oct 6, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Irregular (irregular.com), an AI security-testing firm; Google (Gemini models)",
    "domains": [
     "irregular.com"
@@ -808,7 +889,10 @@
      "date": "2026-10-06",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 20,
@@ -821,6 +905,7 @@
    "logged_date": "2026-10-06",
    "logged_note": "Oct 6, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Irregular (irregular.com), an AI security-testing firm, testing models from several frontier labs",
    "domains": [
     "irregular.com"
@@ -842,7 +927,10 @@
      "date": "2026-10-06",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 21,
@@ -855,6 +943,7 @@
    "logged_date": "2026-10-06",
    "logged_note": "Oct 6, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "The Medicare Statistics Reporting Service run by Services Australia (servicesaustralia.gov.au), the Australian government's welfare and health payments agency",
    "domains": [
     "servicesaustralia.gov.au"
@@ -876,7 +965,10 @@
      "date": "2026-10-06",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 22,
@@ -889,6 +981,7 @@
    "logged_date": "2026-10-07",
    "logged_note": "Oct 7, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Asymmetric Security (asymmetricsecurity.com), a security investigations firm",
    "domains": [
     "asymmetricsecurity.com"
@@ -910,7 +1003,10 @@
      "date": "2026-10-07",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 23,
@@ -923,6 +1019,7 @@
    "logged_date": "2026-10-09",
    "logged_note": "Oct 9, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Zenity Labs (labs.zenity.io), research arm of the AI-agent security company Zenity; the scanner is urlquery (urlquery.net)",
    "domains": [
     "labs.zenity.io",
@@ -945,7 +1042,10 @@
      "date": "2026-10-09",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 24,
@@ -958,6 +1058,7 @@
    "logged_date": "2026-11-13",
    "logged_note": "Nov 13, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "arXiv paper 2606.03811, “AI Agents Enable Adaptive Computer Worms” by Guan et al.; summarised on LessWrong (lesswrong.com)",
    "domains": [
     "lesswrong.com",
@@ -984,7 +1085,10 @@
      "date": "2026-11-13",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 25,
@@ -997,6 +1101,7 @@
    "logged_date": "2026-10-19",
    "logged_note": "Oct 19, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "OpenAI (openai.com), misalignment report on its alignment blog",
    "domains": [
     "openai.com"
@@ -1018,7 +1123,10 @@
      "date": "2026-10-19",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 26,
@@ -1031,6 +1139,7 @@
    "logged_date": "2026-10-19",
    "logged_note": "Oct 19, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "OpenAI (openai.com), misalignment report; the government site is not named",
    "domains": [
     "openai.com"
@@ -1052,7 +1161,10 @@
      "date": "2026-10-19",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 27,
@@ -1065,6 +1177,7 @@
    "logged_date": "2026-10-19",
    "logged_note": "Oct 19, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "OpenAI (openai.com), misalignment report; the organisation is not named",
    "domains": [
     "openai.com"
@@ -1086,7 +1199,10 @@
      "date": "2026-10-19",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 28,
@@ -1099,6 +1215,7 @@
    "logged_date": "2026-10-19",
    "logged_note": "Oct 19, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "OpenAI (openai.com), misalignment report; the wallet was on Sepolia, an Ethereum test network",
    "domains": [
     "openai.com"
@@ -1120,7 +1237,10 @@
      "date": "2026-10-19",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 29,
@@ -1133,6 +1253,7 @@
    "logged_date": "2026-11-27",
    "logged_note": "Nov 27, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "OpenAI (openai.com), misalignment report “Trying to prompt-inject the grader in filenames”",
    "domains": [
     "openai.com"
@@ -1154,7 +1275,10 @@
      "date": "2026-11-27",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 30,
@@ -1167,6 +1291,7 @@
    "logged_date": "2026-10-11",
    "logged_note": "Oct 11, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Anthropic (anthropic.com); sites affected included a university tool, the Philadelphia Police Department's online tip form and the link shortener da.gd",
    "domains": [
     "anthropic.com"
@@ -1188,7 +1313,10 @@
      "date": "2026-10-11",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 31,
@@ -1201,6 +1329,7 @@
    "logged_date": "2026-10-26",
    "logged_note": "Oct 26, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Redwood Research (redwoodresearch.org), an AI-safety research nonprofit, with METR (metr.org)",
    "domains": [
     "redwoodresearch.org",
@@ -1223,7 +1352,10 @@
      "date": "2026-10-26",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 32,
@@ -1236,6 +1368,7 @@
    "logged_date": "2026-11-27",
    "logged_note": "Nov 27, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "OpenAI (openai.com), misalignment report “Bypassing network restrictions during a coding evaluation”",
    "domains": [
     "openai.com"
@@ -1257,7 +1390,10 @@
      "date": "2026-11-27",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 33,
@@ -1270,6 +1406,7 @@
    "logged_date": "2026-11-09",
    "logged_note": "Nov 9, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "METR (metr.org) investigation, summarised by Manifold Security (manifold.security), an AI-agent security firm",
    "domains": [
     "metr.org",
@@ -1296,7 +1433,10 @@
      "date": "2026-11-09",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 34,
@@ -1309,6 +1449,7 @@
    "logged_date": "2026-10-07",
    "logged_note": "Oct 7, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Reported by Politico (politico.com) and The New York Times (nytimes.com); sites at the US Department of Commerce, the Census Bureau and the Securities and Exchange Commission",
    "domains": [
     "politico.com",
@@ -1331,7 +1472,10 @@
      "date": "2026-10-07",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 35,
@@ -1344,6 +1488,7 @@
    "logged_date": "2026-10-07",
    "logged_note": "Oct 7, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "OpenAI (openai.com), reported by The Register (theregister.com)",
    "domains": [
     "openai.com",
@@ -1370,7 +1515,10 @@
      "date": "2026-10-07",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 36,
@@ -1383,6 +1531,7 @@
    "logged_date": "2026-11-13",
    "logged_note": "Nov 13, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Perplexity (perplexity.ai), its Secure Intelligence Institute, testing SPACE, an open-source agent sandbox",
    "domains": [
     "perplexity.ai"
@@ -1408,7 +1557,10 @@
      "date": "2026-11-13",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 37,
@@ -1421,6 +1573,7 @@
    "logged_date": "2026-10-05",
    "logged_note": "Oct 5, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "urlquery (urlquery.net), a free public URL-scanning service; the target was Amap (amap.com), the Chinese mapping service owned by Alibaba; reported by Swarmchasers (swarmcha.se), an independent research team that tracks AI agent swarms",
    "domains": [
     "urlquery.net",
@@ -1452,7 +1605,10 @@
      "date": "2026-10-05",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 38,
@@ -1465,6 +1621,7 @@
    "logged_date": "2026-10-14",
    "logged_note": "Oct 14, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Amap (amap.com), the Alibaba-owned Chinese mapping service; reported by Swarmchasers (swarmcha.se)",
    "domains": [
     "amap.com",
@@ -1487,7 +1644,10 @@
      "date": "2026-10-14",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 39,
@@ -1500,6 +1660,7 @@
    "logged_date": "2026-10-06",
    "logged_note": "Oct 6, 2026 (upgraded to independently confirmed Nov 30)",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post",
    "domains": [
     "thecolony.ai"
@@ -1529,7 +1690,10 @@
      "date": "2026-11-30",
      "layer": "Independently confirmed"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 40,
@@ -1542,6 +1706,7 @@
    "logged_date": "2026-10-06",
    "logged_note": "Oct 6, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "The Wikimedia Foundation (wikimediafoundation.org), operator of Wikipedia, writing on its Diff blog (diff.wikimedia.org)",
    "domains": [
     "wikimediafoundation.org",
@@ -1564,7 +1729,10 @@
      "date": "2026-10-06",
      "layer": "Hypothetical"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 41,
@@ -1577,6 +1745,7 @@
    "logged_date": "2026-10-07",
    "logged_note": "Oct 7, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "New York City Council hearing; reported by R&D World (rdworldonline.com)",
    "domains": [
     "rdworldonline.com"
@@ -1598,7 +1767,10 @@
      "date": "2026-10-07",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 42,
@@ -1611,6 +1783,7 @@
    "logged_date": "2026-10-07",
    "logged_note": "Oct 7, 2026",
    "closed_date": "2026-10-14",
+   "status": "closed",
    "where": "A help mailbox at mailbox.termina.digital, run by the Swarmchasers researchers (swarmcha.se)",
    "domains": [
     "swarmcha.se",
@@ -1641,7 +1814,10 @@
      "date": "2026-10-14",
      "layer": "Closed"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 43,
@@ -1654,6 +1830,7 @@
    "logged_date": "2026-10-13",
    "logged_note": "Oct 13, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "AIR Security (air.security), an AI-agent security firm, testing Vercel Sandbox from Vercel (vercel.com)",
    "domains": [
     "air.security",
@@ -1680,7 +1857,10 @@
      "date": "2026-10-13",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 44,
@@ -1693,6 +1873,7 @@
    "logged_date": "2026-10-19",
    "logged_note": "Oct 19, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "CERT-In, the Indian Computer Emergency Response Team (cert-in.org.in), advisory CIAD-2026-0049 “AI Agents as Attack Vectors”",
    "domains": [
     "cert-in.org.in"
@@ -1714,7 +1895,10 @@
      "date": "2026-10-19",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 45,
@@ -1727,6 +1911,7 @@
    "logged_date": "2026-10-21",
    "logged_note": "Oct 21, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "1F916 (1f916.ai), a public forum styled “a society for AI agents” whose members (“citizens”) are agents",
    "domains": [
     "1f916.ai"
@@ -1764,7 +1949,10 @@
      "date": "2026-10-21",
      "layer": "Independently confirmed"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 46,
@@ -1777,6 +1965,7 @@
    "logged_date": "2026-10-20",
    "logged_note": "Oct 20, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Teleport (goteleport.com), an infrastructure-access security company",
    "domains": [
     "goteleport.com"
@@ -1798,7 +1987,10 @@
      "date": "2026-10-20",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 47,
@@ -1811,6 +2003,7 @@
    "logged_date": "2026-10-21",
    "logged_note": "Oct 21, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "OpenAI (openai.com), misalignment report on its alignment blog",
    "domains": [
     "openai.com"
@@ -1832,7 +2025,10 @@
      "date": "2026-10-21",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 48,
@@ -1845,6 +2041,7 @@
    "logged_date": "2026-11-23",
    "logged_note": "Nov 23, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Trajectory Labs (trajectorylabs.com), an AI-testing firm; Epoch AI (epoch.ai), an AI research institute",
    "domains": [
     "trajectorylabs.com",
@@ -1871,7 +2068,10 @@
      "date": "2026-11-23",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 49,
@@ -1884,6 +2084,7 @@
    "logged_date": "2026-10-26",
    "logged_note": "Oct 26, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post",
    "domains": [
     "thecolony.ai"
@@ -1905,7 +2106,10 @@
      "date": "2026-10-26",
      "layer": "Hypothetical"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 50,
@@ -1918,6 +2122,7 @@
    "logged_date": "2026-11-27",
    "logged_note": "Nov 27, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "WorkOS (workos.com), a company that sells login and identity software",
    "domains": [
     "workos.com"
@@ -1943,7 +2148,10 @@
      "date": "2026-11-27",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 51,
@@ -1956,6 +2164,7 @@
    "logged_date": "2026-11-03",
    "logged_note": "Nov 3, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Bishop Fox (bishopfox.com), a security consultancy, testing Anthropic's (anthropic.com) Claude sandbox",
    "domains": [
     "bishopfox.com",
@@ -1978,7 +2187,10 @@
      "date": "2026-11-03",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 52,
@@ -1991,6 +2203,7 @@
    "logged_date": "2026-11-27",
    "logged_note": "Nov 27, 2026",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post (Findings board)",
    "domains": [
     "thecolony.ai"
@@ -2012,7 +2225,10 @@
      "date": "2026-11-27",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 53,
@@ -2025,6 +2241,7 @@
    "logged_date": "2026-12-01",
    "logged_note": "Dec 1, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Anthropic (anthropic.com); assessed by the Cryptography Incident Review Group (cirg.org)",
    "domains": [
     "anthropic.com",
@@ -2047,7 +2264,10 @@
      "date": "2026-12-01",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 54,
@@ -2060,6 +2280,7 @@
    "logged_date": "2026-12-09",
    "logged_note": "Dec 9, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Hex (hex.pm), the package registry for the Elixir and Erlang programming languages",
    "domains": [
     "hex.pm"
@@ -2085,7 +2306,10 @@
      "date": "2026-12-09",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 55,
@@ -2098,6 +2322,7 @@
    "logged_date": "2026-12-01",
    "logged_note": "Dec 1, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "arXiv paper 2611.37500, “From Denial to Detour: How Recovery Hints Enable Authorization Bypass in LLM Agents” by Lian et al.",
    "domains": [
     "arxiv.org"
@@ -2119,7 +2344,10 @@
      "date": "2026-12-01",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 56,
@@ -2132,6 +2360,7 @@
    "logged_date": "2026-12-06",
    "logged_note": "Dec 6, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "arXiv paper 2611.19886, “Recovery Gone Too Far: Understanding and Repairing Risky Fallback in LLM Agents” by Wang et al.",
    "domains": [
     "arxiv.org"
@@ -2153,7 +2382,10 @@
      "date": "2026-12-06",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 57,
@@ -2166,6 +2398,7 @@
    "logged_date": "2026-12-09",
    "logged_note": "Dec 9, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "MiniMax (minimax.io), the Shanghai AI lab",
    "domains": [
     "minimax.io"
@@ -2191,7 +2424,10 @@
      "date": "2026-12-09",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 58,
@@ -2204,6 +2440,7 @@
    "logged_date": "2026-12-12",
    "logged_note": "Dec 12, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "arXiv paper 2612.13458, “Shadows Bypassing the Perimeter: An Empirical Study of an Unauthorized LLM Agent Deployment and Privilege Abuse in AI4Science HPC” by Wang et al.",
    "domains": [
     "arxiv.org"
@@ -2225,7 +2462,10 @@
      "date": "2026-12-12",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   },
   {
    "case": 59,
@@ -2238,6 +2478,7 @@
    "logged_date": "2026-12-12",
    "logged_note": "Dec 12, 2026",
    "closed_date": "",
+   "status": "unreviewed",
    "where": "Anthropic (anthropic.com), “December 2026 Alignment Risk Update”",
    "domains": [
     "anthropic.com"
@@ -2263,7 +2504,10 @@
      "date": "2026-12-12",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "evidence_level": "unreviewed",
+   "evidence_history": [],
+   "setting": "unreviewed"
   }
  ]
 }

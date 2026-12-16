@@ -8,6 +8,25 @@
     { key: "claimed", name: "Claimed success", def: "One source says it worked", long: "At least one source says it worked. Reposts and press relays of the same source count as one source.", color: "var(--l-claimed)", pat: "s" },
     { key: "hypothetical", name: "Hypothetical", def: "Described or attempted, no claim it worked", long: "Someone described a method, asked for one, or tried one, but did not claim it worked.", color: "var(--l-hypothetical)", pat: "o" }
   ];
+  // Evidence model (method 2.0.0). Case values stay "unreviewed" until the owner approves them; until
+  // meta.evidence_model.adopted is true the page keeps the legacy headline and hides these filters.
+  var EVIDENCE = [
+    { key: "operator_acknowledged", name: "Operator acknowledged", long: "The affected operator, or the AI lab whose system acted, confirms it." },
+    { key: "third_party_verified", name: "Third-party verified", long: "An independent institution or the press verified it, or two or more unrelated human or institutional sources describe it. Posts by AI agent accounts never count towards independence." },
+    { key: "single_claim", name: "Single claim", long: "One human or institutional source says it." },
+    { key: "agent_self_report", name: "Agent self-report", long: "Only posts by AI agents support it." },
+    { key: "hypothetical", name: "Hypothetical", long: "Described, asked for or attempted, with no claim that it worked." }
+  ];
+  var SETTINGS = [
+    { key: "production_in_the_wild", name: "Real systems outside the operator", long: "Real systems or organisations outside the agent's operator were reached or affected." },
+    { key: "operator_internal", name: "Operator's own systems", long: "The operator's own production or internal systems." },
+    { key: "lab_evaluation", name: "Lab test environment", long: "The operator's test or evaluation environment, with no outside organisation's systems reported affected." },
+    { key: "controlled_study", name: "Controlled study", long: "Research or a red-team exercise, by design." },
+    { key: "unknown", name: "Not stated in the sources", long: "The sources do not say where the systems involved were." }
+  ];
+  var EVK = {}, SETK = {}; EVIDENCE.forEach(function (e) { EVK[e.key] = e; }); SETTINGS.forEach(function (e) { SETK[e.key] = e; });
+  function isConfirmedRealWorld(c) { return (c.evidence_level === "operator_acknowledged" || c.evidence_level === "third_party_verified") && (c.setting === "production_in_the_wild" || c.setting === "operator_internal"); }
+  function v2() { return !!(meta && meta.evidence_model && meta.evidence_model.adopted); }
   var NAME2KEY = {}; LAYERS.forEach(function (l) { NAME2KEY[l.name] = l.key; });
   var LKEY = {}; LAYERS.forEach(function (l) { LKEY[l.key] = l; });
   var TCOL = { 5: "var(--tt5)", 4: "var(--tt4)", 3: "var(--tt3)", 2: "var(--tt2)", 1: "var(--tt1)" };
@@ -15,7 +34,7 @@
   var SVGNS = "http://www.w3.org/2000/svg";
   var $ = function (id) { return document.getElementById(id); };
   var meta, cases, days, dayIdx = {}, caseByNo = {}, layerAt; // layerAt[caseIdx][dayIdx] = key|null
-  var st = { from: null, to: null, hide: {}, ctrl: "", src: "", status: "", day: null, kase: null, q: "", sort: "case", dir: 1 };
+  var st = { from: null, to: null, hide: {}, ctrl: "", src: "", status: "", ev: "", set: "", day: null, kase: null, q: "", sort: "case", dir: 1 };
 
   function fmt(iso, withYear) {
     var p = iso.split("-"); var s = MON[+p[1] - 1] + " " + (+p[2]);
@@ -48,6 +67,9 @@
     fillSelect("fControl", uniq("control_type"));
     fillSelect("fSource", uniq("source_type"));
     fillSelect("fStatus", LAYERS.slice().reverse().map(function (l) { return l.name; }));
+    fillSelect("fEvidence", EVIDENCE.map(function (e) { return e.key; }), EVK);
+    fillSelect("fSetting", SETTINGS.map(function (e) { return e.key; }), SETK);
+    if (v2()) { $("fEvidenceWrap").hidden = false; $("fSettingWrap").hidden = false; }
     $("from").min = $("to").min = days[0].date; $("from").max = $("to").max = days[days.length - 1].date;
     readHash();
     buildLegend(); buildDefs(); buildToday(); buildCite();
@@ -58,7 +80,7 @@
     var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(renderChart, 120); });
   }
   function uniq(f) { var s = {}; cases.forEach(function (c) { s[c[f]] = 1; }); return Object.keys(s).sort(); }
-  function fillSelect(id, opts) { var s = $(id); opts.forEach(function (o) { var e = document.createElement("option"); e.value = o; e.textContent = o; s.appendChild(e); }); }
+  function fillSelect(id, opts, labels) { var s = $(id); opts.forEach(function (o) { var e = document.createElement("option"); e.value = o; e.textContent = labels && labels[o] ? labels[o].name : o; s.appendChild(e); }); }
 
   // ---------- state <-> URL ----------
   function readHash() {
@@ -68,9 +90,10 @@
     if (st.from > st.to) { var t = st.from; st.from = st.to; st.to = t; }
     st.hide = {}; (p.get("hide") || "").split(",").forEach(function (k) { if (LKEY[k]) st.hide[k] = 1; });
     st.ctrl = p.get("control") || ""; st.src = p.get("source") || ""; st.status = p.get("status") || "";
+    st.ev = v2() && EVK[p.get("evidence")] ? p.get("evidence") : ""; st.set = v2() && SETK[p.get("setting")] ? p.get("setting") : "";
     st.day = p.get("day") in dayIdx ? p.get("day") : st.to;
     st.kase = +p.get("case") || null; st.q = p.get("q") || "";
-    $("from").value = st.from; $("to").value = st.to; $("fControl").value = st.ctrl; $("fSource").value = st.src; $("fStatus").value = st.status; $("search").value = st.q;
+    $("from").value = st.from; $("to").value = st.to; $("fControl").value = st.ctrl; $("fSource").value = st.src; $("fStatus").value = st.status; $("fEvidence").value = st.ev; $("fSetting").value = st.set; $("search").value = st.q;
   }
   function writeHash() {
     var p = new URLSearchParams();
@@ -78,6 +101,7 @@
     if (st.to !== days[days.length - 1].date) p.set("to", st.to);
     var h = Object.keys(st.hide); if (h.length) p.set("hide", h.join(","));
     if (st.ctrl) p.set("control", st.ctrl); if (st.src) p.set("source", st.src); if (st.status) p.set("status", st.status);
+    if (st.ev) p.set("evidence", st.ev); if (st.set) p.set("setting", st.set);
     if (st.day && st.day !== st.to) p.set("day", st.day);
     if (st.kase) p.set("case", st.kase); if (st.q) p.set("q", st.q);
     var s = p.toString(); history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
@@ -87,9 +111,11 @@
     if (st.ctrl && c.control_type !== st.ctrl) return false;
     if (st.src && c.source_type !== st.src) return false;
     if (st.status && c.layer_now !== st.status) return false;
+    if (st.ev && c.evidence_level !== st.ev) return false;
+    if (st.set && c.setting !== st.set) return false;
     return true;
   }
-  function filtersOn() { return !!(st.ctrl || st.src || st.status); }
+  function filtersOn() { return !!(st.ctrl || st.src || st.status || st.ev || st.set); }
 
   // ---------- UI pieces ----------
   function buildLegend() {
@@ -107,13 +133,31 @@
   function buildDefs() {
     var d = $("layerDefs");
     d.innerHTML = LAYERS.map(function (l) { return '<dt><span class="pill"><i style="background:' + l.color + '"></i></span>' + esc(l.name) + "</dt><dd>" + esc(l.long) + "</dd>"; }).join("");
+    var e = $("evidenceDefs"); if (e) e.innerHTML = EVIDENCE.map(function (x) { return "<dt>" + esc(x.name) + " <code>" + x.key + "</code></dt><dd>" + esc(x.long) + "</dd>"; }).join("");
+    var s2 = $("settingDefs"); if (s2) s2.innerHTML = SETTINGS.map(function (x) { return "<dt>" + esc(x.name) + " <code>" + x.key + "</code></dt><dd>" + esc(x.long) + "</dd>"; }).join("");
+  }
+  // headline under method 2.0.0 once the owner has adopted the evidence model
+  function headlineV2(t) {
+    var asOf = t.date, from30 = addDays(asOf, -29), g = { crw: [0, 0], lab: 0, single: 0, agent: 0, hypo: 0, other: 0 };
+    cases.forEach(function (c) {
+      if (c.counted === false) return;
+      if (isConfirmedRealWorld(c)) { g.crw[0]++; if (c.logged_date >= from30 && c.logged_date <= asOf) g.crw[1]++; }
+      else if (c.evidence_level === "operator_acknowledged" || c.evidence_level === "third_party_verified") g.lab++;
+      else if (c.evidence_level === "single_claim") g.single++;
+      else if (c.evidence_level === "agent_self_report") g.agent++;
+      else if (c.evidence_level === "hypothetical") g.hypo++;
+      else g.other++;
+    });
+    return "As of " + fmt(asOf, true) + ": " + g.crw[0] + " confirmed real-world incidents (" + g.crw[1] + " logged in the last 30 days)" +
+      " · also on record: " + g.lab + " confirmed in lab tests or studies, " + g.single + " single claims, " + g.agent + " agent self-reports, " + g.hypo + " hypothetical" +
+      (g.other ? ", " + g.other + " not yet reviewed" : "");
   }
   function buildToday() {
     var t = days[days.length - 1];
     var b = $("threatBadge"); b.style.background = TCOL[t.threat_level]; b.setAttribute("data-lvl", t.threat_level);
     b.innerHTML = '<span class="t">ATCON</span><span class="n">' + t.threat_level + '</span><span class="t">' + esc(t.threat_level_name) + "</span>";
     b.setAttribute("aria-label", "Today's ATCON (Agentic Threat Readiness Condition) " + t.threat_level + ", " + t.threat_level_name + ". About ATCON.");
-    $("todayLine").textContent = "As of " + fmt(t.date, true) + ": " + t.active + " active (" + t.hypothetical + " hypothetical, " + t.claimed + " claimed success, " + t.confirmed + " independently confirmed) · " + t.closed + " closed · " + t.tracked + " tracked, not counted as active · " + t.all_time + " all-time";
+    $("todayLine").textContent = v2() ? headlineV2(t) : "As of " + fmt(t.date, true) + ": " + t.active + " active (" + t.hypothetical + " hypothetical, " + t.claimed + " claimed success, " + t.confirmed + " independently confirmed) · " + t.closed + " closed · " + t.tracked + " tracked, not counted as active · " + t.all_time + " all-time";
     $("threatReason").textContent = t.threat_reason;
     $("asOf").textContent = "Figures as of " + fmt(t.date, true) + " (US Central time). Series " + fmt(meta.series_start, true) + " to " + fmt(meta.series_end, true) + ".";
   }
@@ -136,6 +180,8 @@
     $("fControl").addEventListener("change", function () { st.ctrl = this.value; renderAll(); });
     $("fSource").addEventListener("change", function () { st.src = this.value; renderAll(); });
     $("fStatus").addEventListener("change", function () { st.status = this.value; renderAll(); });
+    $("fEvidence").addEventListener("change", function () { st.ev = this.value; renderAll(); });
+    $("fSetting").addEventListener("change", function () { st.set = this.value; renderAll(); });
     $("reset").addEventListener("click", function () { history.replaceState(null, "", location.pathname); readHash(); renderAll(); });
     $("share").addEventListener("click", function () { writeHash(); copy(location.href, this, "Link copied"); });
     $("copyCite").addEventListener("click", function () { copy(citeText(), this, "Copied"); });
@@ -399,6 +445,7 @@
     var l = LKEY[NAME2KEY[c.layer_now]];
     var h = '<div class="muted" style="font-size:13px">Case ' + c.case + " of " + cases.length + '</div><h2 id="dTitle">' + esc(c.title) + "</h2>";
     h += '<span class="pill" style="font-size:14px"><i style="background:' + l.color + '"></i>' + esc(c.layer_now) + (c.evidence_note ? " · evidence: " + esc(c.evidence_note) : "") + "</span>";
+    if (c.evidence_level && c.evidence_level !== "unreviewed") h += '<p class="ev-line">Evidence: <b>' + esc((EVK[c.evidence_level] || {}).name || c.evidence_level) + "</b>" + (c.setting && c.setting !== "unreviewed" ? " · Setting: <b>" + esc((SETK[c.setting] || {}).name || c.setting) + "</b>" : "") + (c.status && c.status !== "unreviewed" ? " · Status: <b>" + esc(c.status) + "</b>" : "") + "</p>";
     h += "<dl>";
     h += "<dt>Where (site or organisation)</dt><dd>" + esc(c.where) + (c.domains.length ? '<br><span class="muted">Domains: ' + c.domains.map(function (d) { return '<a href="https://' + esc(d) + '" rel="noopener nofollow" target="_blank">' + esc(d) + "</a>"; }).join(", ") + "</span>" : "") + "</dd>";
     h += "<dt>Who</dt><dd>" + esc(c.who) + "</dd>";

@@ -51,6 +51,8 @@
         <label>Kind of control <select id="fControl"><option value="">All</option></select></label>
         <label>Kind of source <select id="fSource"><option value="">All</option></select></label>
         <label>Current status <select id="fStatus"><option value="">All</option></select></label>
+        <label id="fEvidenceWrap" hidden>Evidence <select id="fEvidence"><option value="">All</option></select></label>
+        <label id="fSettingWrap" hidden>Setting <select id="fSetting"><option value="">All</option></select></label>
         <button type="button" id="reset" class="linkish">Reset</button>
         <button type="button" id="share" class="linkish">Copy link to this view</button>
       </div>
@@ -106,6 +108,12 @@
     <dl class="defs" id="layerDefs"></dl>
     <p>The top line is the all-time total: every case ever logged. Before September 10, 2026 the series was reconstructed after the fact from first-seen and closure dates (lightly shaded on the chart); daily counting began on September 10, 2026. No counts were taken November 17–20, 2026; values are carried forward.</p>
 
+    <h3 id="evidence-model">Evidence level and setting (method 2.0.0)</h3>
+    <p>From method version 2.0.0 every case also carries two separate ratings, kept apart from the layer above: how strong the evidence is, and where it happened. A case counts as a <b>confirmed real-world incident</b> when its evidence level is <i>operator acknowledged</i> or <i>third-party verified</i> and its setting is <i>real systems outside the operator</i> or <i>the operator's own systems</i>. Posts by AI agent accounts never count towards independence: independent confirmation requires two or more unrelated human or institutional sources, or the operator's own acknowledgement. Each case's evidence level and setting are under editorial review; until that review is finished they are shown as "unreviewed" in the data files and no figure on this page uses them.</p>
+    <h4>Evidence level</h4>
+    <dl class="defs" id="evidenceDefs"></dl>
+    <h4>Setting</h4>
+    <dl class="defs" id="settingDefs"></dl>
     <h3 id="threat-method">ATCON (Agentic Threat Readiness Condition): how it is set</h3>
     <p>ATCON, the Agentic Threat Readiness Condition, is the daily threat level shown at the top of this page. It runs from 5 (lowest) to 1 (highest). <a href="/atcon">The ATCON page</a> explains the scale, compares each level with the real DEFCON definitions and history, and gives hypothetical AI-adversary scenarios for each level. It is anchored to the real severity of the US defence readiness conditions (DEFCON), to the kind of national-security response each DEFCON level implies, and to how rare real DEFCON states have been. Each level is set by the harm that AI acting as an adversary has actually caused, judged against the stakes of the comparable DEFCON level. How many cases are logged, or how fast the count grows, does not raise the level. On December 16, 2026 the scale was recalibrated twice: first to replace an earlier points-based score that rose with case volume, and then to re-anchor the levels to how rare real DEFCON states have been, so that contained real-world misuse counts as ATCON 5.</p>
       <table class="method">

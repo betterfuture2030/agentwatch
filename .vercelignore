@@ -2,3 +2,4 @@ screenshots-review/
 scripts/
 __pycache__/
 .env*
+proposals/

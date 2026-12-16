@@ -336,3 +336,6 @@ html[data-theme="dark"] .legend button[aria-pressed=false]{opacity:.55}
 .foot-text{flex:1 1 auto;min-width:0}
 .foot .foot-text p{margin:4px 0;max-width:none}
 @media (max-width:480px){.foot-inner{gap:10px}.foot-sie img{width:32px;height:32px}}
+/* method 2.0.0 additions */
+.ev-line{font-size:14px;margin:8px 0 0}
+.defs code{font-size:12px;font-weight:400;color:var(--muted)}
