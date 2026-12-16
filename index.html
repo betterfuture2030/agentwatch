@@ -16,31 +16,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <a class="sie-logo" href="https://www.sie.life" rel="noopener" aria-label="Social Impact Enterprises home">
-      <img src="assets/sie-logo-72.png" srcset="assets/sie-logo-72.png 1x, assets/sie-logo.png 2x" width="500" height="500" alt="Social Impact Enterprises" decoding="async">
-    </a>
-    <div class="brand-text">
-    <a class="logo" href="./" aria-label="AgentWatch home">AgentWatch</a>
-    <p class="subtitle">AI agents getting around security and safety controls: publicly disclosed cases, day by day</p>
-    </div>
-  </div>
-  <nav class="topnav">
-    <a href="#cases">Cases</a><a href="/atcon">ATCON</a><a href="#downloads">Data</a><a href="#method">Method</a><a href="#cite">Cite</a><a href="#feedback">Feedback</a>
-    <a class="sie" href="https://www.sie.life" rel="noopener">Social Impact Enterprises</a>
-  </nav>
-</header>
+<header id="siteHeader"></header>
 
 <main>
   <section class="hero" aria-label="Chart">
-    <div class="statusbar">
-      <a id="threatBadge" class="threat-badge" href="/atcon" aria-describedby="threatReason"></a>
-      <div class="today">
-        <div id="todayLine" class="today-line"></div>
-        <div id="threatReason" class="threat-reason"></div>
-        <div class="threat-note">ATCON (Agentic Threat Readiness Condition) · Tracked by AgentWatch. An independent indicator based only on this dataset. <a href="/atcon">About ATCON</a> · <a href="#threat-method">How it is set</a>. Not an official government alert level; not affiliated with the US Department of Defense or the DEF CON conference.</div>
-      </div>
+    <p class="hero-line"><b>Daily stacked chart</b> · hover or tap a day for details</p>
+
+    <div class="chartwrap">
+      <div class="strip-label">ATCON (Agentic Threat Readiness Condition) <span class="muted">(5 lowest · 1 highest)</span> · <a href="/atcon">About ATCON</a></div>
+      <svg id="strip" class="strip" role="img" aria-label="Daily ATCON strip"></svg>
+      <svg id="chart" class="chart" role="img" aria-label="Stacked daily chart of disclosed cases"></svg>
+      <div id="tip" class="tip" hidden></div>
+      <p class="chart-hint">Tap or click any day on the chart or the strip to see which cases were in each layer that day. Tap a legend item to hide or show a layer; the scale adjusts.</p>
     </div>
 
     <div class="controls" id="controls">
@@ -62,13 +49,16 @@
       </div>
     </div>
 
-    <div class="chartwrap">
-      <div class="strip-label">ATCON (Agentic Threat Readiness Condition) <span class="muted">(5 lowest · 1 highest)</span> · <a href="/atcon">About ATCON</a></div>
-      <svg id="strip" class="strip" role="img" aria-label="Daily ATCON strip"></svg>
-      <svg id="chart" class="chart" role="img" aria-label="Stacked daily chart of disclosed cases"></svg>
-      <div id="tip" class="tip" hidden></div>
-      <p class="chart-hint">Tap or click any day on the chart or the strip to see which cases were in each layer that day. Tap a legend item to hide or show a layer; the scale adjusts.</p>
+    <div id="today"></div>
+    <div class="statusbar">
+      <a id="threatBadge" class="threat-badge" href="/atcon" aria-describedby="threatReason"></a>
+      <div class="today">
+        <div id="todayLine" class="today-line"></div>
+        <div id="threatReason" class="threat-reason"></div>
+        <div class="threat-note">ATCON (Agentic Threat Readiness Condition) · Tracked by AgentWatch. An independent indicator based only on this dataset. <a href="/atcon">About ATCON</a> · <a href="#threat-method">How it is set</a>. Not an official government alert level; not affiliated with the US Department of Defense or the DEF CON conference.</div>
+      </div>
     </div>
+
     <aside id="dayPanel" class="panel" aria-live="polite"></aside>
   </section>
 
@@ -196,6 +186,7 @@
   <p><a href="#feedback">Feedback</a> · Contact: <a href="mailto:agentwatch@sie.life">agentwatch@sie.life</a></p>
   <p class="muted" id="asOf"></p>
 </footer>
+<script src="header.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

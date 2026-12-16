@@ -187,7 +187,7 @@
   function renderChart() {
     var svg = $("chart"), strip = $("strip");
     var W = svg.clientWidth || 800, H = svg.clientHeight || 420, small = W < 560;
-    var m = { l: small ? 30 : 44, r: small ? 8 : 14, t: 10, b: small ? 26 : 30 };
+    var m = { l: small ? 34 : 52, r: small ? 8 : 16, t: 12, b: small ? 30 : 36 };
     svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.innerHTML = "";
     var i0 = dayIdx[st.from], i1 = dayIdx[st.to], n = i1 - i0 + 1;
     var vis = LAYERS.filter(function (l) { return !st.hide[l.key]; });
@@ -263,6 +263,14 @@
       el("rect", { x: X(si), y: m.t, width: Math.max(2, X(si + 1) - X(si)), height: ph, fill: "#1f2328", opacity: 0.18 }, svg);
       el("line", { x1: X(si + 0.5), x2: X(si + 0.5), y1: m.t, y2: m.t + ph, stroke: "#1f2328", "stroke-width": 1, "stroke-dasharray": "3 3" }, svg);
     }
+    // hover highlight (moved on pointer move, no re-render)
+    var hov = el("rect", { class: "hover-band", x: 0, y: m.t, width: 0, height: ph, fill: "#1f2328", opacity: 0, "pointer-events": "none" }, svg);
+    var hovLine = el("line", { class: "hover-band", x1: 0, x2: 0, y1: m.t, y2: m.t + ph, stroke: "#1f2328", "stroke-width": 1, opacity: 0, "pointer-events": "none" }, svg);
+    function showHover(k) {
+      hov.setAttribute("x", X(k)); hov.setAttribute("width", Math.max(2, X(k + 1) - X(k))); hov.setAttribute("opacity", 0.09);
+      hovLine.setAttribute("x1", X(k + 0.5)); hovLine.setAttribute("x2", X(k + 0.5)); hovLine.setAttribute("opacity", 0.45);
+    }
+    function hideHover() { hov.setAttribute("opacity", 0); hovLine.setAttribute("opacity", 0); }
     // overlay for interaction
     var ov = el("rect", { x: m.l, y: 0, width: pw, height: H, fill: "transparent", style: "cursor:crosshair" }, svg);
     var tip = $("tip");
@@ -270,17 +278,42 @@
       var r = svg.getBoundingClientRect(); var px = (e.clientX - r.left) * (W / r.width);
       var k = Math.floor(((px - m.l) / pw) * n); return Math.max(0, Math.min(n - 1, k));
     }
+    var tipRow = function (l, v) { return '<span class="tip-row"><i class="tip-sw" style="background:' + l.color + '"></i>' + esc(l.name) + ': <b>' + v + '</b></span>'; };
+    function showTip(k, cx, cy, pinned) {
+      var r = stacks[k], d = days[i0 + k];
+      showHover(k);
+      tip.hidden = false;
+      tip.innerHTML = "<b>" + fmt(d.date, true) + '</b> · <span class="tip-atcon" style="background:' + (TCOL[d.threat_level] || "#666") + '">ATCON ' + d.threat_level + "</span>" +
+        '<span class="tip-rows">' + vis.slice().reverse().map(function (l) { return tipRow(l, r.c[l.key]); }).join("") + "</span>" +
+        "<b>" + (allShown() ? "All-time total" : "Total shown") + ": " + r.top + "</b>" + (pinned ? '<span class="tip-pin">Tap again to open this day\'s details</span>' : "");
+      var wr = $("chart").parentNode.getBoundingClientRect();
+      var tw = tip.offsetWidth || 220, th = tip.offsetHeight || 120;
+      var x = cx - wr.left + 16;
+      if (x + tw + 8 > wr.width) x = cx - wr.left - tw - 16;
+      if (x < 4) x = 4;
+      var y = cy - wr.top + 12;
+      if (y + th + 4 > wr.height) y = Math.max(4, cy - wr.top - th - 12);
+      tip.style.left = x + "px"; tip.style.top = y + "px";
+    }
     ov.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse") return;
-      var k = idxFromEvent(e), r = stacks[k], d = days[i0 + k];
-      tip.hidden = false;
-      tip.innerHTML = "<b>" + fmt(d.date, true) + "</b> · ATCON " + d.threat_level + "<br>" + vis.slice().reverse().map(function (l) { return esc(l.name) + ": " + r.c[l.key]; }).join("<br>") + "<br><b>" + (allShown() ? "All-time total" : "Total shown") + ": " + r.top + "</b>";
-      var wr = $("chart").parentNode.getBoundingClientRect(), x = e.clientX - wr.left + 14;
-      if (x + 220 > wr.width) x = e.clientX - wr.left - 230;
-      tip.style.left = x + "px"; tip.style.top = (e.clientY - wr.top + 10) + "px";
+      showTip(idxFromEvent(e), e.clientX, e.clientY, false);
     });
-    ov.addEventListener("pointerleave", function () { tip.hidden = true; });
-    ov.addEventListener("click", function (e) { st.day = days[i0 + idxFromEvent(e)].date; tip.hidden = true; renderChart(); renderDay(); writeHash(); if (window.innerWidth <= 900) $("dayPanel").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    ov.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { tip.hidden = true; hideHover(); } });
+    var touchStart = null;
+    ov.addEventListener("pointerdown", function (e) { touchStart = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY }; });
+    ov.addEventListener("click", function (e) {
+      var k = idxFromEvent(e), d = days[i0 + idxFromEvent(e)].date;
+      var touch = e.pointerType === "touch" || e.pointerType === "pen" || (touchStart !== null);
+      if (touch && st.day !== d && st.preview !== d) {
+        // first tap previews the day in a tooltip; a second tap on the same day opens its details
+        st.preview = d; showTip(k, e.clientX || 0, e.clientY || 0, true);
+        return;
+      }
+      st.preview = null;
+      st.day = d; tip.hidden = true; hideHover(); renderChart(); renderDay(); writeHash();
+      if (window.innerWidth <= 900) $("dayPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     // legend counts (latest day in range)
     var lastC = stacks[stacks.length - 1].c;
     LAYERS.forEach(function (l) { var s = document.querySelector('[data-n="' + l.key + '"]'); if (s) s.textContent = lastC[l.key]; });
