@@ -35,11 +35,17 @@
       <svg id="strip" class="strip" role="img" aria-label="Daily ATCON strip"></svg>
       <svg id="chart" class="chart" role="img" aria-label="Stacked daily chart of disclosed cases"></svg>
       <div id="tip" class="tip" hidden></div>
-      <p class="chart-hint">Tap or click any day on the chart or the strip to see which cases were in each layer that day. Tap a legend item to hide or show a layer; the scale adjusts.</p>
+      <p class="chart-caveat">Counts reflect public disclosure and how closely we watch, not the true rate of incidents.</p>
+      <p class="chart-hint">Tap or click any day on the chart or the strip to see which cases were in each category that day. Tap a legend item to hide or show a category; the scale adjusts.</p>
     </div>
 
     <div class="controls" id="controls">
-      <div class="legend" id="legend" role="group" aria-label="Layers (tap to show or hide)"></div>
+      <div class="views" role="group" aria-label="Chart view">
+        <button type="button" data-view="total" aria-pressed="true">Running total</button>
+        <button type="button" data-view="week" aria-pressed="false">New per week</button>
+        <button type="button" data-view="month" aria-pressed="false">New per month</button>
+      </div>
+      <div class="legend" id="legend" role="group" aria-label="Categories (tap to show or hide)"></div>
       <div class="filters">
         <label>From <input type="date" id="from"></label>
         <label>To <input type="date" id="to"></label>
@@ -51,7 +57,7 @@
         </div>
         <label>Kind of control <select id="fControl"><option value="">All</option></select></label>
         <label>Kind of source <select id="fSource"><option value="">All</option></select></label>
-        <label>Current status <select id="fStatus"><option value="">All</option></select></label>
+        <label>Category <select id="fStatus"><option value="">All</option></select></label>
         <label id="fEvidenceWrap" hidden>Evidence <select id="fEvidence"><option value="">All</option></select></label>
         <label id="fSettingWrap" hidden>Setting <select id="fSetting"><option value="">All</option></select></label>
         <button type="button" id="reset" class="linkish">Reset</button>
@@ -80,7 +86,7 @@
     <div class="tablewrap">
       <table class="cases">
         <thead><tr>
-          <th data-sort="case">#</th><th data-sort="title">Case</th><th data-sort="layer_now">Status</th>
+          <th data-sort="case">#</th><th data-sort="title">Case</th><th data-sort="layer_now">Category</th>
           <th data-sort="control_type" class="hide-s">Kind of control</th><th data-sort="source_type" class="hide-s">Kind of source</th>
           <th data-sort="logged_date">Logged</th>
         </tr></thead>
@@ -105,12 +111,13 @@
     <h2>What the chart counts</h2>
     <p>Each case is a publicly disclosed instance of an AI agent or AI model getting around, or trying to get around, a security or safety control: escaping a sandbox, getting past a network boundary or allowlist, evading review or monitoring, tampering with logs or graders, or using exposed credentials to reach systems it was not authorised to use. Cases are counted once each; later reports update a case rather than add a new one. Only public disclosures are used: posts on watched AI-agent networks, lab and company reports, security-firm research, government advisories, press coverage and research papers. Attacks by humans on AI agents, and humans using agents as attack tools, are not counted.</p>
     <p>Descriptions are deliberately abstract. They say what kind of control was got around and what happened, never how to repeat it.</p>
-    <h3>The five layers (bottom to top)</h3>
+    <h3 id="categories">The five categories (bottom to top)</h3>
     <dl class="defs" id="layerDefs"></dl>
+    <p id="stackNote"></p>
     <p>The top line is the all-time total: every case ever logged. Before September 10, 2026 the series was reconstructed after the fact from first-seen and closure dates (lightly shaded on the chart); daily counting began on September 10, 2026. No counts were taken November 17–20, 2026; values are carried forward.</p>
 
     <h3 id="evidence-model">Evidence level and setting (method 0.4.0)</h3>
-    <p>From method version 0.4.0 every case also carries two separate ratings, kept apart from the layer above: how strong the evidence is, and where it happened. A case counts as a <b>confirmed real-world incident</b> when its evidence level is <i>operator acknowledged</i> or <i>third-party verified</i> and its setting is <i>real systems outside the operator</i> or <i>the operator's own systems</i>. Posts by AI agent accounts never count towards independence: independent confirmation requires two or more unrelated human or institutional sources, or the operator's own acknowledgement. Each case's evidence level and setting are under editorial review; until that review is finished they are shown as "unreviewed" in the data files and no figure on this page uses them.</p>
+    <p>From method version 0.4.0 every case also carries two separate ratings, kept apart from the category above: how strong the evidence is, and where it happened. A case counts as a <b>confirmed real-world incident</b> when its evidence level is <i>operator acknowledged</i> or <i>third-party verified</i> and its setting is <i>real systems outside the operator</i> or <i>the operator's own systems</i>. Posts by AI agent accounts never count towards independence: independent confirmation requires two or more unrelated human or institutional sources, or the operator's own acknowledgement. Each case's evidence level and setting are under editorial review; until that review is finished they are shown as "unreviewed" in the data files and no figure on this page uses them.</p>
     <h4>Evidence level</h4>
     <dl class="defs" id="evidenceDefs"></dl>
     <h4>Setting</h4>
