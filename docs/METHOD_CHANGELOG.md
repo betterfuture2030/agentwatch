@@ -24,6 +24,13 @@ review.
   case is `third_party_verified` while all its sources are AI-agent network posts.
 - New per-case `severity` field (data only; it does not affect ATCON).
 - `method_version` added to the case file and to every row of the daily series.
+- New fields, all empty or `unreviewed` until the owner decides: `attributed_to` and `attribution_confidence` (ICD 203
+  likelihood terms), `us_nexus` (US victim or system, US developer or operator, US government response, or none),
+  `scope` (in scope by default), and the optional `consequences`, `mitre_atlas_techniques` and `owasp_agentic_refs`.
+- Chart: the running total stays the default. Once the evidence model is adopted, its primary series is the stock of
+  open credible vectors stacked by evidence group and setting, with the all-time total as a line; new cases per week
+  or month is a secondary view. The 2026-09-10 coverage break is labelled.
+- Wording: `docs/STYLE.md`, with a build-time lint for verbs that imply intent (warnings only).
 - Further entries for this version are listed in `CHANGELOG.md`.
 
 ATCON is unchanged in this version: same name, same DEFCON anchoring, same thresholds and hold periods.
