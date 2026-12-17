@@ -192,6 +192,43 @@
       },
       "description": "How the case connects to the United States: one or more of us_victim_system, us_developer_operator, us_government_response, or none. ['unreviewed'] until the owner decides. Non-US cases are kept; this field only lets readers filter."
      },
+     "consequences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "data_exposed": {
+        "type": "string"
+       },
+       "systems_reached": {
+        "type": "string"
+       },
+       "financial_impact": {
+        "type": "string"
+       },
+       "real_world": {
+        "type": "boolean"
+       }
+      },
+      "description": "Optional. What the case led to, as sources report it: data_exposed (text), systems_reached (text), financial_impact (text) and real_world (true if real systems or people outside a test were affected). Omit what is not reported."
+     },
+     "mitre_atlas_techniques": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+       "type": "string",
+       "pattern": "^AML\\.T\\d{4}(\\.\\d{3})?$"
+      },
+      "description": "Optional. MITRE ATLAS technique IDs (for example AML.T0051) that describe the case, assigned by a reviewer."
+     },
+     "owasp_agentic_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+       "type": "string",
+       "minLength": 2
+      },
+      "description": "Optional. References to the OWASP GenAI Security Project's agentic threat and risk lists, assigned by a reviewer."
+     },
      "control": {
       "type": "string",
       "description": "The control involved, in words."

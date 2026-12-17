@@ -111,7 +111,7 @@
     buildLegend(); buildDefs(); buildToday(); buildCite();
     buildFeedback();
     bind();
-    renderAll(); renderRelated();
+    renderAll(); renderRelated(); renderControls();
     if (st.kase) openCase(st.kase, true);
     var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(renderChart, 120); });
   }
@@ -559,6 +559,32 @@
     $("relatedCount").textContent = "(" + rel.length + ")";
     $("relatedList").innerHTML = rel.map(function (c) { return '<li><button type="button" class="case-link" data-case="' + c.case + '">' + c.case + ". " + esc(c.title) + "</button></li>"; }).join("");
   }
+  function renderControls() {
+    var end = days[days.length - 1].date, months = [];
+    for (var m = meta.series_start.slice(0, 7); m <= end.slice(0, 7);) {
+      months.push(m); var y = +m.slice(0, 4), mo = +m.slice(5, 7) + 1; if (mo > 12) { mo = 1; y++; } m = y + "-" + (mo < 10 ? "0" : "") + mo;
+    }
+    function shift(iso, n) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+    var d90 = shift(end, -90), d180 = shift(end, -180), lessons = meta.control_lessons || {}, by = {};
+    cases.forEach(function (c) { if (c.counted !== false) (by[c.control_type] = by[c.control_type] || []).push(c); });
+    var types = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length || (a < b ? -1 : 1); });
+    $("controlList").innerHTML = types.map(function (t) {
+      var cs = by[t], recent = 0, before = 0, per = months.map(function () { return 0; });
+      cs.forEach(function (c) {
+        var e = entered(c); if (e > d90) recent++; else if (e > d180) before++;
+        var i = months.indexOf(e.slice(0, 7)); if (i >= 0) per[i]++;
+      });
+      var mx = Math.max.apply(null, per) || 1, bw = 10;
+      var spark = '<svg class="spark" width="' + (per.length * (bw + 2)) + '" height="28" aria-hidden="true" focusable="false">' + per.map(function (v, i) {
+        var h = Math.round(24 * v / mx); return '<rect x="' + i * (bw + 2) + '" y="' + (26 - h) + '" width="' + bw + '" height="' + Math.max(h, v ? 2 : 1) + '"></rect>';
+      }).join("") + "</svg>";
+      var perText = months.map(function (m, i) { return fmtMonth(m) + ": " + per[i]; }).join(", ");
+      var txt = lessons[t] ? "<p>" + esc(lessons[t]) + "</p>" : '<p class="muted"><em>Lessons and mitigations: not yet written. The editors will add this text.</em></p>';
+      return '<div class="control-item"><h3>' + esc(t) + ' <span class="muted">(' + cs.length + ")</span></h3>" +
+        "<p>" + recent + " logged in the last 90 days; " + before + " in the 90 days before. " + spark + ' <span class="muted spark-range" aria-hidden="true">' + fmtMonth(months[0]) + "–" + fmtMonth(months[months.length - 1]) + "</span>" + '<span class="sr-only">Cases logged per month: ' + esc(perText) + ".</span></p>" + txt + "</div>";
+    }).join("");
+  }
+  function fmtMonth(m) { return new Date(m + "-15T12:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }); }
   function renderTable() {
     var q = st.q.toLowerCase();
     var rows = cases.filter(caseVisible).filter(function (c) {

@@ -354,3 +354,10 @@ html[data-theme="dark"] .legend button[aria-pressed=false]{opacity:.55}
 .attr{font-size:12px;font-weight:600}
 .page-title{font-size:1.45rem;line-height:1.25;margin:.6rem 0 .3rem}
 .intro{max-width:70ch;margin:0 0 .6rem}
+.control-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.8rem 1.2rem}
+.control-item h3{font-size:1rem;margin:.4rem 0 .2rem}
+.control-item p{margin:.2rem 0}
+.spark{vertical-align:middle;margin-left:.4rem}
+.spark rect{fill:currentColor;opacity:.65}
+.brief-list li{margin:.2rem 0}
+.spark-range{font-size:11px;margin-left:.3rem}

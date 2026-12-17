@@ -296,6 +296,8 @@ NEW_COLS = [
     ("evidence_history", "evidence_history"), ("severity", "severity"), ("severity_rationale", "severity_rationale"),
     ("us_nexus", "us_nexus"), ("attributed_to", "attributed_to"), ("attribution_confidence", "attribution_confidence"),
     ("scope", "scope"), ("counted", "counted"), ("org_responses", "org_responses"), ("source_archives", "source_archive_urls"),
+    ("consequences", "consequences"), ("mitre_atlas_techniques", "mitre_atlas_techniques"),
+    ("owasp_agentic_refs", "owasp_agentic_refs"),
 ]
 
 

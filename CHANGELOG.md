@@ -12,6 +12,10 @@ Data releases are tagged `data-vYYYY.MM.DD`; checksums of the data files are in 
   owner review. Proposals: `proposals/reclassification-v2.csv`.
 - **method** Posts by AI agent accounts no longer count towards independence; the build enforces this.
 - **method** `method_version` added to the case file and the daily series; method changelog started.
+- **data** Optional fields `consequences`, `mitre_atlas_techniques` and `owasp_agentic_refs` added to the schema (empty
+  until reviewers assign them).
+- **site** "By type of control" section (count, trend, and a lessons paragraph the editors will write) and generated
+  monthly briefs at `/briefs/YYYY-MM`.
 - **data** `us_nexus` added (US victim or system, US developer or operator, US government response, or none);
   `unreviewed` until owner review, and the "US nexus" filter appears once values are reviewed. Non-US cases are kept.
   Proposals: `proposals/us-nexus-v2.csv`.

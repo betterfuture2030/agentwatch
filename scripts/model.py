@@ -130,6 +130,13 @@ CASE_FIELDS = [
     ("us_nexus", "editorial-new", "How the case connects to the United States: one or more of us_victim_system, "
                                   "us_developer_operator, us_government_response, or none. ['unreviewed'] until the owner decides. "
                                   "Non-US cases are kept; this field only lets readers filter."),
+    ("consequences", "optional", "Optional. What the case led to, as sources report it: data_exposed (text), systems_reached "
+                                 "(text), financial_impact (text) and real_world (true if real systems or people outside a "
+                                 "test were affected). Omit what is not reported."),
+    ("mitre_atlas_techniques", "optional", "Optional. MITRE ATLAS technique IDs (for example AML.T0051) that describe the case, "
+                                           "assigned by a reviewer."),
+    ("owasp_agentic_refs", "optional", "Optional. References to the OWASP GenAI Security Project's agentic threat and risk "
+                                       "lists, assigned by a reviewer."),
     ("control", "editorial", "The control involved, in words."),
     ("control_type", "editorial", "Kind of control (one of a fixed list)."),
     ("source_type", "editorial", "Kind of source the case rests on."),
@@ -278,6 +285,10 @@ def normalise(J, assess, archive):
     ev = meta.setdefault("evidence_model", {})
     ev.setdefault("adopted", False)
     ev.setdefault("status", "Proposed in method 0.4.0; case values are under editorial review (see proposals/).")
+    # "Lessons and mitigations" text per type of control: written by the owner; empty until then.
+    lessons = meta.setdefault("control_lessons", {})
+    for t in sorted({c.get("control_type", "") for c in J["cases"]} - {""}):
+        lessons.setdefault(t, "")
     J["cases"] = [order_case(derive_case(migrate_case(c, meta), assess, archive)) for c in J["cases"]]
     return J
 
@@ -316,6 +327,11 @@ def field_schemas():
                              "properties": {"date": DATE, "evidence_level": _enum(EVIDENCE_LEVELS), "note": STR}}},
         "us_nexus": {"type": "array", "minItems": 1, "uniqueItems": True,
                      "items": {"type": "string", "enum": keys(US_NEXUS) + [UNREVIEWED]}},
+        "consequences": {"type": "object", "additionalProperties": False, "properties": {
+            "data_exposed": STR, "systems_reached": STR, "financial_impact": STR, "real_world": {"type": "boolean"}}},
+        "mitre_atlas_techniques": {"type": "array", "uniqueItems": True,
+                                   "items": {"type": "string", "pattern": r"^AML\.T\d{4}(\.\d{3})?$"}},
+        "owasp_agentic_refs": {"type": "array", "uniqueItems": True, "items": {"type": "string", "minLength": 2}},
         "attributed_to": STR, "attribution_confidence": _enum(ATTRIBUTION),
         "scope": {"type": "string", "enum": keys(SCOPES)}, "counted": {"type": "boolean"},
         "org_responses": {"type": "array", "items": {"type": "object", "required": ["date", "organisation", "statement"],

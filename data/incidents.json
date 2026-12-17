@@ -111,6 +111,17 @@
    "last_status": 404,
    "checked": "2026-12-17",
    "show": false
+  },
+  "control_lessons": {
+   "Encryption standards": "",
+   "Logins, credentials and access controls": "",
+   "Monitoring, review and record integrity": "",
+   "Read-only and web-fetch rules": "",
+   "Sandbox and network isolation": "",
+   "Software package registry controls": "",
+   "Tests and grading": "",
+   "Tool permissions and agent scope": "",
+   "Website bot protection and firewalls": ""
   }
  },
  "cases": [
