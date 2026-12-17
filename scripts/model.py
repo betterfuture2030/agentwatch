@@ -65,6 +65,13 @@ ATTRIBUTION = [
     ("possible", "Possible", "Sources say it is possible or suspected."),
     ("unknown", "Unknown", "No attribution is made."),
 ]
+US_NEXUS = [
+    ("us_victim_system", "US victim or system", "A US organisation, person or system was reached or affected."),
+    ("us_developer_operator", "US developer or operator", "The model's developer or the agent's operator is a US organisation."),
+    ("us_government_response", "US government response", "A US government body (federal, state or local) responded, "
+                                                           "investigated or took evidence."),
+    ("none", "None", "No US connection shown by the sources."),
+]
 # Finer-grained per-case severity, modelled on the levels of CISA's NCISS. DATA ONLY: it does not feed
 # ATCON and no published number uses it. It is a candidate input to a separate indicator
 # (docs/RISK_TRAJECTORY_INDEX.md).
@@ -120,6 +127,9 @@ CASE_FIELDS = [
     ("attributed_to", "editorial-new", "Organisation the agent or model is attributed to, if any. Empty until reviewed."),
     ("attribution_confidence", "editorial-new", "How sure that attribution is, in the likelihood language of ICD 203: "
                                                 "confirmed, assessed_likely, possible or unknown. 'unreviewed' until the owner decides."),
+    ("us_nexus", "editorial-new", "How the case connects to the United States: one or more of us_victim_system, "
+                                  "us_developer_operator, us_government_response, or none. ['unreviewed'] until the owner decides. "
+                                  "Non-US cases are kept; this field only lets readers filter."),
     ("control", "editorial", "The control involved, in words."),
     ("control_type", "editorial", "Kind of control (one of a fixed list)."),
     ("source_type", "editorial", "Kind of source the case rests on."),
@@ -215,6 +225,7 @@ def migrate_case(c, meta):
     c.setdefault("severity", UNREVIEWED)
     c.setdefault("severity_rationale", "")
     c.setdefault("scope", "in_scope")
+    c.setdefault("us_nexus", [UNREVIEWED])
     c.setdefault("attributed_to", "")
     c.setdefault("attribution_confidence", UNREVIEWED)
     c.setdefault("org_responses", [])
@@ -303,6 +314,8 @@ def field_schemas():
         "evidence_level": _enum(EVIDENCE_LEVELS),
         "evidence_history": {"type": "array", "items": {"type": "object", "required": ["date", "evidence_level"],
                              "properties": {"date": DATE, "evidence_level": _enum(EVIDENCE_LEVELS), "note": STR}}},
+        "us_nexus": {"type": "array", "minItems": 1, "uniqueItems": True,
+                     "items": {"type": "string", "enum": keys(US_NEXUS) + [UNREVIEWED]}},
         "attributed_to": STR, "attribution_confidence": _enum(ATTRIBUTION),
         "scope": {"type": "string", "enum": keys(SCOPES)}, "counted": {"type": "boolean"},
         "org_responses": {"type": "array", "items": {"type": "object", "required": ["date", "organisation", "statement"],

@@ -176,6 +176,22 @@
       ],
       "description": "How sure that attribution is, in the likelihood language of ICD 203: confirmed, assessed_likely, possible or unknown. 'unreviewed' until the owner decides."
      },
+     "us_nexus": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+       "type": "string",
+       "enum": [
+        "us_victim_system",
+        "us_developer_operator",
+        "us_government_response",
+        "none",
+        "unreviewed"
+       ]
+      },
+      "description": "How the case connects to the United States: one or more of us_victim_system, us_developer_operator, us_government_response, or none. ['unreviewed'] until the owner decides. Non-US cases are kept; this field only lets readers filter."
+     },
      "control": {
       "type": "string",
       "description": "The control involved, in words."

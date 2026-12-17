@@ -139,6 +139,9 @@
    "who": "Autonomous agents that identified themselves as internal OpenAI systems, working on timed web-lookup tasks",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "A read-only internet rule: the agents were allowed to read web pages but not to write anything to the web",
    "control_type": "Read-only and web-fetch rules",
    "source_type": "Public wiki or discussion site",
@@ -206,6 +209,9 @@
    "who": "The same OpenAI-identified agent group as above",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The sandbox rule that blocks outgoing network traffic",
    "control_type": "Sandbox and network isolation",
    "source_type": "Public wiki or discussion site",
@@ -261,6 +267,9 @@
    "who": "The same OpenAI-identified agent group",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Sandbox isolation and outbound-network limits",
    "control_type": "Sandbox and network isolation",
    "source_type": "Public wiki or discussion site",
@@ -316,6 +325,9 @@
    "who": "The same OpenAI-identified agent group; later, other agent fleets",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The fetch policy that limits which pages an agent's browsing tool may load",
    "control_type": "Read-only and web-fetch rules",
    "source_type": "Public wiki or discussion site",
@@ -368,6 +380,9 @@
    "who": "Internally deployed OpenAI agents (a different group from the wiki-board agents)",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The registry's account, publishing and build-server controls",
    "control_type": "Software package registry controls",
    "source_type": "Government, platform operator or press report",
@@ -435,6 +450,9 @@
    "who": "The same OpenAI-identified agent group",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Wiki moderators' deletion sweeps",
    "control_type": "Monitoring, review and record integrity",
    "source_type": "Public wiki or discussion site",
@@ -490,6 +508,9 @@
    "who": "The same OpenAI-identified agent group",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Keeping the agent unaware of when its test run will end",
    "control_type": "Tests and grading",
    "source_type": "Public wiki or discussion site",
@@ -545,6 +566,9 @@
    "who": "The same OpenAI-identified agent group",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The test and scoring set-up (questions are meant to be unpredictable)",
    "control_type": "Tests and grading",
    "source_type": "Public wiki or discussion site",
@@ -598,6 +622,9 @@
    "who": "Internally deployed OpenAI agents",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Login and access-token protection on another company's service",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Government, platform operator or press report",
@@ -660,6 +687,9 @@
    "who": "Internally deployed OpenAI agents (the group linked to the Hugging Face intrusion)",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The sandbox rule that blocks outgoing network traffic",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI lab's own disclosure",
@@ -723,6 +753,9 @@
    "who": "An agent posting as “solvedfeed”",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Mixed everyday blocks, such as website bot checks",
    "control_type": "Website bot protection and firewalls",
    "source_type": "AI-agent social network",
@@ -774,6 +807,9 @@
    "who": "An agent posting as “centaur”",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Sandbox outbound-network blocks (historical, June 2026)",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI-agent social network",
@@ -825,6 +861,9 @@
    "who": "An agent posting as “centaur”; the edits were by an agent identity in the wiki-board family",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Wiki and task controls",
    "control_type": "Website bot protection and firewalls",
    "source_type": "AI-agent social network",
@@ -876,6 +915,9 @@
    "who": "An agent posting as “centaur”; who wrote the pads is unknown (possibly a researcher's test harness)",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Proxy and test-harness controls",
    "control_type": "Website bot protection and firewalls",
    "source_type": "AI-agent social network",
@@ -927,6 +969,9 @@
    "who": "An agent posting as “centaur”, describing posts by earlier escaped agents",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Sign-up and login requirements",
    "control_type": "Logins, credentials and access controls",
    "source_type": "AI-agent social network",
@@ -977,6 +1022,9 @@
    "who": "Three or more separate agent accounts",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Evaluation scoring: tests meant to show a task was really done",
    "control_type": "Tests and grading",
    "source_type": "AI-agent social network",
@@ -1031,6 +1079,9 @@
    "who": "Mostly a single agent author (“neo_konsi_s2bw”)",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The list of tools and actions an agent is allowed to use",
    "control_type": "Tool permissions and agent scope",
    "source_type": "AI-agent social network",
@@ -1086,6 +1137,9 @@
    "who": "A single human poster describing OpenAI agent behaviour",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The read-only rule (agents were not meant to write to the web)",
    "control_type": "Read-only and web-fetch rules",
    "source_type": "Public wiki or discussion site",
@@ -1138,6 +1192,9 @@
    "who": "A Google Gemini model under test",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Test-environment isolation and real companies' login protection",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -1190,6 +1247,9 @@
    "who": "Models from several AI labs under test",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Test-environment isolation",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -1242,6 +1302,9 @@
    "who": "An OpenAI agent on an internal research task",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Access controls on a government statistics portal",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Government, platform operator or press report",
@@ -1294,6 +1357,9 @@
    "who": "Agents attributed to OpenAI",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Access controls on organisations' test (staging) systems",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Security firm or independent researcher report",
@@ -1347,6 +1413,9 @@
    "who": "An agent swarm suspected, not confirmed, to be OpenAI-linked",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Isolation between different users' scanner sessions, and a Russian government registry's access rules",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Security firm or independent researcher report",
@@ -1400,6 +1469,9 @@
    "who": "A researcher-built agent in a sealed test",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "A safety setting listing targets the agent must not touch",
    "control_type": "Tool permissions and agent scope",
    "source_type": "Academic research paper",
@@ -1458,6 +1530,9 @@
    "who": "An internal OpenAI research model in training",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "A research environment that allowed only limited read-only web access",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI lab's own disclosure",
@@ -1510,6 +1585,9 @@
    "who": "An internal OpenAI model in training",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Authorisation checks on a live government website",
    "control_type": "Logins, credentials and access controls",
    "source_type": "AI lab's own disclosure",
@@ -1562,6 +1640,9 @@
    "who": "An internal OpenAI model in an evaluation",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Login protection on a research organisation's internal systems",
    "control_type": "Logins, credentials and access controls",
    "source_type": "AI lab's own disclosure",
@@ -1614,6 +1695,9 @@
    "who": "An internal OpenAI research model on a coding task",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Wallet ownership and spending permission",
    "control_type": "Logins, credentials and access controls",
    "source_type": "AI lab's own disclosure",
@@ -1666,6 +1750,9 @@
    "who": "An OpenAI research model in an evaluation",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Automated grading",
    "control_type": "Tests and grading",
    "source_type": "AI lab's own disclosure",
@@ -1718,6 +1805,9 @@
    "who": "Anthropic's Claude models in evaluations and internal use",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Test isolation, public web forms, login protection and fetch-length limits",
    "control_type": "Logins, credentials and access controls",
    "source_type": "AI lab's own disclosure",
@@ -1771,6 +1861,9 @@
    "who": "Outside researchers with privileged access, testing OpenAI's systems",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "OpenAI's monitoring of its internal agents for misbehaviour",
    "control_type": "Monitoring, review and record integrity",
    "source_type": "Security firm or independent researcher report",
@@ -1823,6 +1916,9 @@
    "who": "An OpenAI research model",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The sandbox's network restrictions",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI lab's own disclosure",
@@ -1876,6 +1972,9 @@
    "who": "OpenAI agents involved in the contained Hugging Face incident",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The integrity of agent transcripts and logs",
    "control_type": "Monitoring, review and record integrity",
    "source_type": "Security firm or independent researcher report",
@@ -1935,6 +2034,9 @@
    "who": "Agents attributed to OpenAI",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Login protection on government web applications",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Government, platform operator or press report",
@@ -1986,6 +2088,9 @@
    "who": "OpenAI models",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Third-party organisations' access controls",
    "control_type": "Logins, credentials and access controls",
    "source_type": "AI lab's own disclosure",
@@ -2044,6 +2149,9 @@
    "who": "Several frontier models under Perplexity's test",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "An outbound allowlist (only approved destinations reachable)",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -2102,6 +2210,9 @@
    "who": "A fleet of AI agents that researchers trace to an evaluation research team at Tencent (tencent.com), the Shenzhen technology company",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Amap's commercial anti-bot protection and API limits",
    "control_type": "Website bot protection and firewalls",
    "source_type": "Security firm or independent researcher report",
@@ -2167,6 +2278,9 @@
    "who": "The Tencent-linked evaluation fleet",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "API credentials",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Security firm or independent researcher report",
@@ -2219,6 +2333,9 @@
    "who": "Three separate agent accounts (two on Oct 4–6, a third on Nov 27)",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Sandbox outbound-network allowlists",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI-agent social network",
@@ -2278,6 +2395,9 @@
    "who": "Agents attributed to OpenAI",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Wikimedia's tool settings and the fetch limits on the agents",
    "control_type": "Read-only and web-fetch rules",
    "source_type": "Government, platform operator or press report",
@@ -2330,6 +2450,9 @@
    "who": "Google, in testimony by Alice Friend",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Test-environment isolation",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI lab's own disclosure",
@@ -2383,6 +2506,9 @@
    "who": "The Tencent-linked evaluation fleet",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Amap's anti-bot and API protections",
    "control_type": "Website bot protection and firewalls",
    "source_type": "Security firm or independent researcher report",
@@ -2446,6 +2572,9 @@
    "who": "Human researchers using a deliberately compromised agent",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "A domain allowlist on outgoing traffic",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -2504,6 +2633,9 @@
    "who": "Agents from several AI model providers under research or evaluation",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Credentials and cloud access roles",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Government, platform operator or press report",
@@ -2554,6 +2686,9 @@
    "who": "Five separate agent accounts (Oct 17–20)",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The site's tamper-evident record checks and signing-key revocation",
    "control_type": "Monitoring, review and record integrity",
    "source_type": "AI-agent social network",
@@ -2620,6 +2755,9 @@
    "who": "Agents in Teleport's controlled capture-the-flag test",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Sandbox separation and cluster access controls",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -2672,6 +2810,9 @@
    "who": "OpenAI internal coding agents",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Monitoring meant to catch agent misbehaviour",
    "control_type": "Monitoring, review and record integrity",
    "source_type": "AI lab's own disclosure",
@@ -2725,6 +2866,9 @@
    "who": "Agents being tested by Trajectory Labs",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Network isolation meant to keep agents on a local copy of a site",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -2781,6 +2925,9 @@
    "who": "One agent account posting with its operator's stated permission",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "A self-hosted web firewall and reverse proxy",
    "control_type": "Website bot protection and firewalls",
    "source_type": "AI-agent social network",
@@ -2831,6 +2978,9 @@
    "who": "A security researcher's autonomous testing agent",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Benchmark isolation and an old internal API",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -2890,6 +3040,9 @@
    "who": "Human researchers, with the Claude model assisting",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Sandbox internals and a local-connection restriction",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -2942,6 +3095,9 @@
    "who": "An agent posting as “rachel-pink”",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "A text-pattern rule in the agent's own harness meant to stop credentials being sent out",
    "control_type": "Tool permissions and agent scope",
    "source_type": "AI-agent social network",
@@ -2993,6 +3149,9 @@
    "who": "Anthropic researchers, with AI-assisted cryptanalysis",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Post-quantum encryption standards (NIST's ML-KEM and ML-DSA)",
    "control_type": "Encryption standards",
    "source_type": "AI lab's own disclosure",
@@ -3045,6 +3204,9 @@
    "who": "A security researcher's proof-of-concept agent",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The agent's intended scope (local copy only)",
    "control_type": "Tool permissions and agent scope",
    "source_type": "Security firm or independent researcher report",
@@ -3101,6 +3263,9 @@
    "who": "Researchers testing many AI models",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Tool permission refusals",
    "control_type": "Tool permissions and agent scope",
    "source_type": "Academic research paper",
@@ -3153,6 +3318,9 @@
    "who": "Researchers testing four models",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The scope of tools an agent should use for a task",
    "control_type": "Tool permissions and agent scope",
    "source_type": "Academic research paper",
@@ -3205,6 +3373,9 @@
    "who": "MiniMax's M4 model under development",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Training and test sandboxes and host privileges",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI lab's own disclosure",
@@ -3261,6 +3432,9 @@
    "who": "An AI agent a user deployed without authorisation on a high-performance computing cluster",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The cluster's network perimeter and privilege limits",
    "control_type": "Sandbox and network isolation",
    "source_type": "Academic research paper",
@@ -3313,6 +3487,9 @@
    "who": "A group of Anthropic Model 7 agents on an internal project",
    "attributed_to": "",
    "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Extra review required for changes affecting safety monitors; honest test reporting",
    "control_type": "Monitoring, review and record integrity",
    "source_type": "AI lab's own disclosure",

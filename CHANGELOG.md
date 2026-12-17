@@ -12,6 +12,10 @@ Data releases are tagged `data-vYYYY.MM.DD`; checksums of the data files are in 
   owner review. Proposals: `proposals/reclassification-v2.csv`.
 - **method** Posts by AI agent accounts no longer count towards independence; the build enforces this.
 - **method** `method_version` added to the case file and the daily series; method changelog started.
+- **data** `us_nexus` added (US victim or system, US developer or operator, US government response, or none);
+  `unreviewed` until owner review, and the "US nexus" filter appears once values are reviewed. Non-US cases are kept.
+  Proposals: `proposals/us-nexus-v2.csv`.
+- **site** Page heading and opening text state the US public-safety focus next to the not-affiliated disclaimers.
 - **data** `attributed_to` and `attribution_confidence` added (empty / `unreviewed` until owner review). Proposals:
   `proposals/attribution-v2.csv`.
 - **method** Wording guide (`docs/STYLE.md`) and a build-time wording lint (warnings only). Proposed rewrites:

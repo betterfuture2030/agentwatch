@@ -26,6 +26,10 @@
   ];
   var EVK = {}, SETK = {}; EVIDENCE.forEach(function (e) { EVK[e.key] = e; }); SETTINGS.forEach(function (e) { SETK[e.key] = e; });
   function isConfirmedRealWorld(c) { return (c.evidence_level === "operator_acknowledged" || c.evidence_level === "third_party_verified") && (c.setting === "production_in_the_wild" || c.setting === "operator_internal"); }
+  var USN = { any: { name: "Any US connection" }, us_victim_system: { name: "US victim or system" }, us_developer_operator: { name: "US developer or operator" },
+    us_government_response: { name: "US government response" }, none: { name: "No US connection" } };
+  function usReviewed() { return cases.some(function (c) { return (c.us_nexus || []).some(function (v) { return v !== "unreviewed"; }); }); }
+  function usMatch(c, k) { var v = c.us_nexus || []; if (k === "any") return v.some(function (x) { return x !== "none" && x !== "unreviewed"; }); return v.indexOf(k) >= 0; }
   var ATTR = { confirmed: "confirmed", assessed_likely: "assessed likely", possible: "possible", unknown: "unknown" };
   function attribution(c) { return c.attributed_to && ATTR[c.attribution_confidence] ? c.attributed_to + " (attribution " + ATTR[c.attribution_confidence] + ")" : ""; }
   function v2() { return !!(meta && meta.evidence_model && meta.evidence_model.adopted); }
@@ -59,7 +63,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var meta, cases, days, dayIdx = {}, caseByNo = {}, layerAt; // layerAt[caseIdx][dayIdx] = group key|null (stacked series)
   var inAll; // inAll[caseIdx][dayIdx] = case is on record (counted) that day: the all-time line
-  var st = { from: null, to: null, hide: {}, ctrl: "", src: "", status: "", ev: "", set: "", day: null, kase: null, q: "", sort: "case", dir: 1 };
+  var st = { from: null, to: null, hide: {}, ctrl: "", src: "", status: "", ev: "", set: "", us: "", day: null, kase: null, q: "", sort: "case", dir: 1 };
 
   function fmt(iso, withYear) {
     var p = iso.split("-"); if (p.length === 2) return MON[+p[1] - 1] + " " + p[0]; // month precision
@@ -99,7 +103,9 @@
     fillSelect("fStatus", LAYERS.slice().reverse().map(function (l) { return l.name; }));
     fillSelect("fEvidence", EVIDENCE.map(function (e) { return e.key; }), EVK);
     fillSelect("fSetting", SETTINGS.map(function (e) { return e.key; }), SETK);
+    fillSelect("fUs", Object.keys(USN), USN);
     if (v2()) { $("fEvidenceWrap").hidden = false; $("fSettingWrap").hidden = false; }
+    if (usReviewed()) $("fUsWrap").hidden = false;
     $("from").min = $("to").min = days[0].date; $("from").max = $("to").max = days[days.length - 1].date;
     readHash();
     buildLegend(); buildDefs(); buildToday(); buildCite();
@@ -123,8 +129,8 @@
     st.ctrl = p.get("control") || ""; st.src = p.get("source") || ""; st.status = p.get("status") || "";
     st.ev = v2() && EVK[p.get("evidence")] ? p.get("evidence") : ""; st.set = v2() && SETK[p.get("setting")] ? p.get("setting") : "";
     st.day = p.get("day") in dayIdx ? p.get("day") : st.to;
-    st.kase = +p.get("case") || null; st.q = p.get("q") || "";
-    $("from").value = st.from; $("to").value = st.to; $("fControl").value = st.ctrl; $("fSource").value = st.src; $("fStatus").value = st.status; $("fEvidence").value = st.ev; $("fSetting").value = st.set; $("search").value = st.q;
+    st.us = usReviewed() && USN[p.get("us")] ? p.get("us") : ""; st.kase = +p.get("case") || null; st.q = p.get("q") || "";
+    $("from").value = st.from; $("to").value = st.to; $("fControl").value = st.ctrl; $("fSource").value = st.src; $("fStatus").value = st.status; $("fEvidence").value = st.ev; $("fSetting").value = st.set; $("fUs").value = st.us; $("search").value = st.q;
   }
   function writeHash() {
     var p = new URLSearchParams();
@@ -133,7 +139,7 @@
     var h = Object.keys(st.hide); if (h.length) p.set("hide", h.join(","));
     if (st.view !== "total") p.set("view", st.view);
     if (st.ctrl) p.set("control", st.ctrl); if (st.src) p.set("source", st.src); if (st.status) p.set("status", st.status);
-    if (st.ev) p.set("evidence", st.ev); if (st.set) p.set("setting", st.set);
+    if (st.ev) p.set("evidence", st.ev); if (st.set) p.set("setting", st.set); if (st.us) p.set("us", st.us);
     if (st.day && st.day !== st.to) p.set("day", st.day);
     if (st.kase) p.set("case", st.kase); if (st.q) p.set("q", st.q);
     var s = p.toString(); history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
@@ -145,9 +151,10 @@
     if (st.status && c.layer_now !== st.status) return false;
     if (st.ev && c.evidence_level !== st.ev) return false;
     if (st.set && c.setting !== st.set) return false;
+    if (st.us && !usMatch(c, st.us)) return false;
     return true;
   }
-  function filtersOn() { return !!(st.ctrl || st.src || st.status || st.ev || st.set); }
+  function filtersOn() { return !!(st.ctrl || st.src || st.status || st.ev || st.set || st.us); }
 
   // ---------- UI pieces ----------
   function buildLegend() {
@@ -227,6 +234,7 @@
     $("fStatus").addEventListener("change", function () { st.status = this.value; renderAll(); });
     $("fEvidence").addEventListener("change", function () { st.ev = this.value; renderAll(); });
     $("fSetting").addEventListener("change", function () { st.set = this.value; renderAll(); });
+    $("fUs").addEventListener("change", function () { st.us = this.value; renderAll(); });
     $("reset").addEventListener("click", function () { history.replaceState(null, "", location.pathname); readHash(); renderAll(); });
     $("share").addEventListener("click", function () { writeHash(); copy(location.href, this, "Link copied"); });
     $("copyCite").addEventListener("click", function () { copy(citeText(), this, "Copied"); });
@@ -582,6 +590,8 @@
     if (c.evidence_level && c.evidence_level !== "unreviewed") h += '<p class="ev-line">Evidence: <b>' + esc((EVK[c.evidence_level] || {}).name || c.evidence_level) + "</b>" + (c.setting && c.setting !== "unreviewed" ? " · Setting: <b>" + esc((SETK[c.setting] || {}).name || c.setting) + "</b>" : "") + (c.status && c.status !== "unreviewed" ? " · Status: <b>" + esc(c.status) + "</b>" : "") + "</p>";
     h += "<dl>";
     h += "<dt>Where (site or organisation)</dt><dd>" + esc(c.where) + (c.domains.length ? '<br><span class="muted">Domains: ' + c.domains.map(function (d) { return '<a href="https://' + esc(d) + '" rel="noopener nofollow" target="_blank">' + esc(d) + "</a>"; }).join(", ") + "</span>" : "") + "</dd>";
+    var usv = (c.us_nexus || []).filter(function (v) { return USN[v]; });
+    if (usv.length) h += "<dt>US nexus</dt><dd>" + esc(usv.map(function (v) { return USN[v].name; }).join("; ")) + "</dd>";
     h += "<dt>Who</dt><dd>" + esc(c.who) + (attribution(c) ? '<br><span class="attr">Attributed to ' + esc(attribution(c)) + "</span>" : "") + "</dd>";
     h += "<dt>Control involved</dt><dd>" + esc(c.control) + ' <span class="muted">(' + esc(c.control_type) + ")</span></dd>";
     h += "<dt>What happened</dt><dd>" + esc(c.what_happened) + "</dd>";

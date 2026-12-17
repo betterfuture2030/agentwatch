@@ -26,6 +26,8 @@
 <header id="siteHeader"></header>
 
 <main>
+  <h1 class="page-title">AgentWatch: AI agents getting around security and safety controls</h1>
+  <p class="intro">A daily record of publicly disclosed cases in which AI agents got around, or were reported to get around, the security and safety controls placed on them. AgentWatch is an independent resource for US public safety; cases from outside the US are kept because they show what agents can do, and the US nexus of each case is being reviewed. It is not a government service and is not affiliated with the US Department of Defense or the DEF CON conference.</p>
   <p class="prerelease" role="note"><strong>Pre-release (alpha):</strong> definitions, methods and threat criteria may change before the beta. Method version <span class="mv">0.4.0</span>; see the <a href="https://github.com/betterfuture2030/agentwatch/blob/main/docs/METHOD_CHANGELOG.md">method changelog</a>.</p>
   <section class="hero" aria-label="Chart">
     <p class="hero-line"><b>Daily stacked chart</b> · hover or tap a day for details</p>
@@ -60,6 +62,7 @@
         <label>Category <select id="fStatus"><option value="">All</option></select></label>
         <label id="fEvidenceWrap" hidden>Evidence <select id="fEvidence"><option value="">All</option></select></label>
         <label id="fSettingWrap" hidden>Setting <select id="fSetting"><option value="">All</option></select></label>
+        <label id="fUsWrap" hidden>US nexus <select id="fUs"><option value="">All</option></select></label>
         <button type="button" id="reset" class="linkish">Reset</button>
         <button type="button" id="share" class="linkish">Copy link to this view</button>
       </div>

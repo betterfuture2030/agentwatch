@@ -294,7 +294,7 @@ NEW_COLS = [
     ("first_seen_precision", "first_seen_precision"), ("reconstructed_logged_date", "reconstructed_logged_date"),
     ("date_note", "date_note"), ("status", "status"), ("evidence_level", "evidence_level"), ("setting", "setting"),
     ("evidence_history", "evidence_history"), ("severity", "severity"), ("severity_rationale", "severity_rationale"),
-    ("attributed_to", "attributed_to"), ("attribution_confidence", "attribution_confidence"),
+    ("us_nexus", "us_nexus"), ("attributed_to", "attributed_to"), ("attribution_confidence", "attribution_confidence"),
     ("scope", "scope"), ("counted", "counted"), ("org_responses", "org_responses"), ("source_archives", "source_archive_urls"),
 ]
 
@@ -309,7 +309,7 @@ def case_cell(c, k):
         return "; ".join(f"{h['date']}: {h['evidence_level']}" + (f" ({h['note']})" if h.get("note") else "") for h in v)
     if k == "org_responses":
         return " | ".join(f"{r.get('date', '')} {r.get('organisation', '')}: {r.get('statement', '')} {r.get('url', '')}".strip() for r in v)
-    if k in ("mitre_atlas_techniques", "owasp_agentic_refs"):
+    if k in ("mitre_atlas_techniques", "owasp_agentic_refs", "us_nexus"):
         return "; ".join(v)
     if k == "consequences":
         return json.dumps(v, ensure_ascii=False) if v else ""

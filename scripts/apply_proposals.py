@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import model  # noqa: E402
 
-LIST_FIELDS = {"mitre_atlas_techniques", "owasp_agentic_refs"}
+LIST_FIELDS = {"mitre_atlas_techniques", "owasp_agentic_refs", "us_nexus"}
 
 
 def apply(root, files, take_all=False, date=None, adopt=()):
