@@ -54,6 +54,17 @@ def check_schema(J, root, errors):
         errors.append(f"schema: {where}: {e.message[:200]}")
 
 
+def check_sources(c, exempt, errors):
+    """Every source must point at a specific page, not a site's home page."""
+    for s in c.get("sources", []):
+        u = s.get("url") or ""
+        if not u:
+            continue
+        if urlparse(u).path in ("", "/") and u not in exempt:
+            errors.append(f"case {c['case']}: source {u} is a site's home page, not a specific article; replace it "
+                          "(or list it, with a reason, in scripts/validation_exemptions.json)")
+
+
 def check_dates(c, meta, errors, warnings):
     if c["first_seen_date"] < meta["series_start"] and not c.get("date_note"):
         errors.append(f"case {c['case']}: first_seen_date {c['first_seen_date']} is before series_start "
@@ -66,6 +77,9 @@ def validate(root=model.ROOT):
     errors, warnings = [], []
     J = json.load(open(os.path.join(root, "data", "incidents.json"), encoding="utf-8"))
     check_schema(J, root, errors)
+    exempt = model.load_json(os.path.join(HERE, "validation_exemptions.json"), {}).get("home_page_sources", {})
+    if exempt:
+        warnings.append(f"{len(exempt)} home-page source(s) allowed pending owner action: " + ", ".join(exempt))
     seen = set()
     for c in J["cases"]:
         if c["case"] in seen:
@@ -73,6 +87,7 @@ def validate(root=model.ROOT):
         seen.add(c["case"])
         check_independence(c, errors, warnings)
         check_dates(c, J["meta"], errors, warnings)
+        check_sources(c, exempt, errors)
     return errors, warnings
 
 

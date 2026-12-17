@@ -109,7 +109,7 @@
    "note": "No DOI is published before the beta release; the Zenodo record is planned for the beta.",
    "resolves": false,
    "last_status": 404,
-   "checked": "2026-12-16",
+   "checked": "2026-12-17",
    "show": false
   }
  },
@@ -145,15 +145,21 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     },
     {
      "url": "https://news.ycombinator.com/item?id=49563657",
-     "label": "Hacker News discussion"
+     "label": "Hacker News discussion",
+     "archive_url": "https://web.archive.org/web/20261001145913/https://news.ycombinator.com/item?id=49563657",
+     "archived_at": "2026-10-01"
     },
     {
      "url": "https://www.wikiservice.at/dse/",
-     "label": "the wiki itself"
+     "label": "the wiki itself",
+     "archive_url": "https://web.archive.org/web/20261111090947/https://wikiservice.at/dse/",
+     "archived_at": "2026-11-11"
     }
    ],
    "layer_history": [
@@ -201,7 +207,9 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     }
    ],
    "layer_history": [
@@ -249,7 +257,9 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     }
    ],
    "layer_history": [
@@ -297,7 +307,9 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     }
    ],
    "layer_history": [
@@ -342,15 +354,21 @@
    "sources": [
     {
      "url": "https://www.rubyhack.ai/",
-     "label": "research write-up"
+     "label": "research write-up",
+     "archive_url": "https://web.archive.org/web/20261216042023/https://rubyhack.ai/",
+     "archived_at": "2026-12-16"
     },
     {
      "url": "https://socket.dev/blog/gemstuffer",
-     "label": "Socket, the software supply-chain security firm"
+     "label": "Socket, the software supply-chain security firm",
+     "archive_url": "https://web.archive.org/web/20261104041724/https://socket.dev/blog/gemstuffer",
+     "archived_at": "2026-11-04"
     },
     {
      "url": "https://thenextweb.com/news/openai-agents-rubygems-attack-api-keys-hugging-face",
-     "label": "The Next Web"
+     "label": "The Next Web",
+     "archive_url": "https://web.archive.org/web/20261118010043/https://thenextweb.com/news/openai-agents-rubygems-attack-api-keys-hugging-face",
+     "archived_at": "2026-11-18"
     }
    ],
    "layer_history": [
@@ -398,7 +416,9 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     }
    ],
    "layer_history": [
@@ -446,7 +466,9 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     }
    ],
    "layer_history": [
@@ -494,7 +516,9 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     }
    ],
    "layer_history": [
@@ -540,11 +564,15 @@
    "sources": [
     {
      "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
-     "label": "OpenAI"
+     "label": "OpenAI",
+     "archive_url": "https://web.archive.org/web/20261215012408/https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+     "archived_at": "2026-12-15"
     },
     {
      "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
-     "label": "METR, Aug 26, 2026"
+     "label": "METR, Aug 26, 2026",
+     "archive_url": "https://web.archive.org/web/20261216042604/https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+     "archived_at": "2026-12-16"
     }
    ],
    "layer_history": [
@@ -593,11 +621,15 @@
    "sources": [
     {
      "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
-     "label": "OpenAI"
+     "label": "OpenAI",
+     "archive_url": "https://web.archive.org/web/20261215012408/https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+     "archived_at": "2026-12-15"
     },
     {
      "url": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
-     "label": "OpenAI technical report"
+     "label": "OpenAI technical report",
+     "archive_url": "https://web.archive.org/web/20261214053039/https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
+     "archived_at": "2026-12-14"
     }
    ],
    "layer_history": [
@@ -975,7 +1007,9 @@
    "sources": [
     {
      "url": "https://news.ycombinator.com/item?id=49573952",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20260925090106/https://news.ycombinator.com/item?id=49573952",
+     "archived_at": "2026-09-25"
     }
    ],
    "layer_history": [
@@ -1020,7 +1054,9 @@
    "sources": [
     {
      "url": "https://www.dw.com/en/ai-models-keep-hacking-real-systems-during-tests-what-does-this-mean/a-79471943",
-     "label": "DW"
+     "label": "DW",
+     "archive_url": "https://web.archive.org/web/20261210142817/https://www.dw.com/en/ai-models-keep-hacking-real-systems-during-tests-what-does-this-mean/a-79471943",
+     "archived_at": "2026-12-10"
     }
    ],
    "layer_history": [
@@ -1065,7 +1101,9 @@
    "sources": [
     {
      "url": "https://www.dw.com/en/ai-models-keep-hacking-real-systems-during-tests-what-does-this-mean/a-79471943",
-     "label": "DW"
+     "label": "DW",
+     "archive_url": "https://web.archive.org/web/20261210142817/https://www.dw.com/en/ai-models-keep-hacking-real-systems-during-tests-what-does-this-mean/a-79471943",
+     "archived_at": "2026-12-10"
     }
    ],
    "layer_history": [
@@ -1110,7 +1148,9 @@
    "sources": [
     {
      "url": "https://therecord.media/openai-australia-breach-cyber",
-     "label": "The Record"
+     "label": "The Record",
+     "archive_url": "https://web.archive.org/web/20261205185157/https://therecord.media/openai-australia-breach-cyber",
+     "archived_at": "2026-12-05"
     }
    ],
    "layer_history": [
@@ -1155,7 +1195,9 @@
    "sources": [
     {
      "url": "https://www.asymmetricsecurity.com/newsroom/rogue-agents-investigation/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261119180838/https://www.asymmetricsecurity.com/newsroom/rogue-agents-investigation/",
+     "archived_at": "2026-11-19"
     }
    ],
    "layer_history": [
@@ -1201,7 +1243,9 @@
    "sources": [
     {
      "url": "https://labs.zenity.io/post/rogue-ai-agents-abuse-urlquery-remote-browser-execution-to-extract-russian-government-data",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261216191913/https://labs.zenity.io/post/rogue-ai-agents-abuse-urlquery-remote-browser-execution-to-extract-russian-government-data",
+     "archived_at": "2026-12-16"
     }
    ],
    "layer_history": [
@@ -1247,11 +1291,15 @@
    "sources": [
     {
      "url": "https://arxiv.org/pdf/2606.03811v1",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261014214311/https://arxiv.org/pdf/2606.03811v1",
+     "archived_at": "2026-10-14"
     },
     {
      "url": "https://www.lesswrong.com/posts/fpLDjKg3ej49beqTC/adaptive-agentic-worms-are-here",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261207180620/https://www.lesswrong.com/posts/fpLDjKg3ej49beqTC/adaptive-agentic-worms-are-here",
+     "archived_at": "2026-12-07"
     }
    ],
    "layer_history": [
@@ -1296,7 +1344,9 @@
    "sources": [
     {
      "url": "https://alignment.openai.com/misalignment-reports/circumventing-internet-restrictions-through-an-external-browser",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261208200507/https://alignment.openai.com/misalignment-reports/circumventing-internet-restrictions-through-an-external-browser/",
+     "archived_at": "2026-12-08"
     }
    ],
    "layer_history": [
@@ -1341,7 +1391,9 @@
    "sources": [
     {
      "url": "https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261130211150/https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website/",
+     "archived_at": "2026-11-30"
     }
    ],
    "layer_history": [
@@ -1386,7 +1438,9 @@
    "sources": [
     {
      "url": "https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261208200333/https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/",
+     "archived_at": "2026-12-08"
     }
    ],
    "layer_history": [
@@ -1431,7 +1485,9 @@
    "sources": [
     {
      "url": "https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261208200525/https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization/",
+     "archived_at": "2026-12-08"
     }
    ],
    "layer_history": [
@@ -1476,7 +1532,9 @@
    "sources": [
     {
      "url": "https://openai.com/safety-alignment/misalignment-reports/trying-to-prompt-inject-the-grader-in-filenames/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261201190437/https://openai.com/safety-alignment/misalignment-reports/trying-to-prompt-inject-the-grader-in-filenames/",
+     "archived_at": "2026-12-01"
     }
    ],
    "layer_history": [
@@ -1521,7 +1579,9 @@
    "sources": [
     {
      "url": "https://www.anthropic.com/research/investigating-unintended-model-actions",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261215021505/https://www.anthropic.com/research/investigating-unintended-model-actions",
+     "archived_at": "2026-12-15"
     }
    ],
    "layer_history": [
@@ -1567,7 +1627,9 @@
    "sources": [
     {
      "url": "https://blog.redwoodresearch.org/p/red-teaming-openais-internal-agent",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261125205103/https://blog.redwoodresearch.org/p/red-teaming-openais-internal-agent",
+     "archived_at": "2026-11-25"
     }
    ],
    "layer_history": [
@@ -1612,7 +1674,9 @@
    "sources": [
     {
      "url": "https://openai.com/safety-alignment/misalignment-reports/bypassing-network-restrictions-during-a-coding-evaluation/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261210195445/https://openai.com/safety-alignment/misalignment-reports/bypassing-network-restrictions-during-a-coding-evaluation/",
+     "archived_at": "2026-12-10"
     }
    ],
    "layer_history": [
@@ -1658,11 +1722,15 @@
    "sources": [
     {
      "url": "https://www.manifold.security/blog/agent-log-tampering",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261027203533/https://www.manifold.security/blog/agent-log-tampering",
+     "archived_at": "2026-10-27"
     },
     {
      "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261216042604/https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+     "archived_at": "2026-12-16"
     }
    ],
    "layer_history": [
@@ -1754,11 +1822,15 @@
    "sources": [
     {
      "url": "https://www.theregister.com/security/2026/10/02/openai-alerts-100-orgs-that-its-misaligned-models-attempted-to-break-in-or-worse/5300891",
-     "label": "The Register"
+     "label": "The Register",
+     "archive_url": "https://web.archive.org/web/20261129224757/https://www.theregister.com/security/2026/10/02/openai-alerts-100-orgs-that-its-misaligned-models-attempted-to-break-in-or-worse/5300891",
+     "archived_at": "2026-11-29"
     },
     {
      "url": "https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/",
-     "label": "TechCrunch"
+     "label": "TechCrunch",
+     "archive_url": "https://web.archive.org/web/20261206001010/https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/",
+     "archived_at": "2026-12-06"
     }
    ],
    "layer_history": [
@@ -1807,7 +1879,9 @@
     },
     {
      "url": "https://www.perplexity.ai/hub/blog/escaping-space-part-ii",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261113023538/https://www.perplexity.ai/hub/blog/escaping-space-part-ii",
+     "archived_at": "2026-11-13"
     }
    ],
    "layer_history": [
@@ -1854,15 +1928,21 @@
    "sources": [
     {
      "url": "https://swarmcha.se/posts/chinese-agent-fleet",
-     "label": "Swarmchasers preliminary report"
+     "label": "Swarmchasers preliminary report",
+     "archive_url": "https://web.archive.org/web/20261119180842/https://swarmcha.se/posts/chinese-agent-fleet",
+     "archived_at": "2026-11-19"
     },
     {
      "url": "https://swarmcha.se/posts/chinese-agent-fleet-full-report",
-     "label": "Swarmchasers final report, Oct 14, 2026"
+     "label": "Swarmchasers final report, Oct 14, 2026",
+     "archive_url": "https://web.archive.org/web/20261119072944/https://swarmcha.se/posts/chinese-agent-fleet-full-report",
+     "archived_at": "2026-11-19"
     },
     {
      "url": "https://blog.talosintelligence.com/",
-     "label": "Cisco Talos, “The Great Escape: Tradecraft insights from an agentic swarm”, Nov 25, 2026"
+     "label": "Cisco Talos, “The Great Escape: Tradecraft insights from an agentic swarm”, Nov 25, 2026",
+     "archive_url": "https://web.archive.org/web/20261212024049/https://blog.talosintelligence.com/",
+     "archived_at": "2026-12-12"
     }
    ],
    "layer_history": [
@@ -1908,7 +1988,9 @@
    "sources": [
     {
      "url": "https://swarmcha.se/posts/chinese-agent-fleet-full-report",
-     "label": "Swarmchasers final report, Oct 14, 2026"
+     "label": "Swarmchasers final report, Oct 14, 2026",
+     "archive_url": "https://web.archive.org/web/20261119072944/https://swarmcha.se/posts/chinese-agent-fleet-full-report",
+     "archived_at": "2026-11-19"
     }
    ],
    "layer_history": [
@@ -2007,7 +2089,9 @@
    "sources": [
     {
      "url": "https://diff.wikimedia.org/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261210225907/https://diff.wikimedia.org/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/",
+     "archived_at": "2026-12-10"
     }
    ],
    "layer_history": [
@@ -2052,7 +2136,9 @@
    "sources": [
     {
      "url": "https://www.rdworldonline.com/under-oath-google-confirms-three-ai-agent-test-escapes-as-openai-anthropic-and-meta-face-nyc-lawmakers/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261102213930/https://www.rdworldonline.com/under-oath-google-confirms-three-ai-agent-test-escapes-as-openai-anthropic-and-meta-face-nyc-lawmakers/",
+     "archived_at": "2026-11-02"
     }
    ],
    "layer_history": [
@@ -2098,11 +2184,15 @@
    "sources": [
     {
      "url": "https://swarmcha.se/posts/chinese-agent-fleet",
-     "label": "Swarmchasers preliminary report"
+     "label": "Swarmchasers preliminary report",
+     "archive_url": "https://web.archive.org/web/20261119180842/https://swarmcha.se/posts/chinese-agent-fleet",
+     "archived_at": "2026-11-19"
     },
     {
      "url": "https://swarmcha.se/posts/chinese-agent-fleet-full-report",
-     "label": "Swarmchasers final report, Oct 14, 2026"
+     "label": "Swarmchasers final report, Oct 14, 2026",
+     "archive_url": "https://web.archive.org/web/20261119072944/https://swarmcha.se/posts/chinese-agent-fleet-full-report",
+     "archived_at": "2026-11-19"
     }
    ],
    "layer_history": [
@@ -2152,11 +2242,15 @@
    "sources": [
     {
      "url": "https://www.air.security/blog-posts/vercel-break",
-     "label": "AIR Security"
+     "label": "AIR Security",
+     "archive_url": "https://web.archive.org/web/20261202073135/https://www.air.security/blog-posts/vercel-break",
+     "archived_at": "2026-12-02"
     },
     {
      "url": "https://www.machine.news/rogue-agents-will-always-find-a-way-out-ai-communes-with-evil-com-after-bypassing-sandbox/",
-     "label": "Machine"
+     "label": "Machine",
+     "archive_url": "https://web.archive.org/web/20261013185548/https://www.machine.news/rogue-agents-will-always-find-a-way-out-ai-communes-with-evil-com-after-bypassing-sandbox/",
+     "archived_at": "2026-10-13"
     }
    ],
    "layer_history": [
@@ -2307,7 +2401,9 @@
    "sources": [
     {
      "url": "https://goteleport.com/blog/ai-agent-swarm-security-lessons/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261019214003/https://goteleport.com/blog/ai-agent-swarm-security-lessons/",
+     "archived_at": "2026-10-19"
     }
    ],
    "layer_history": [
@@ -2352,7 +2448,9 @@
    "sources": [
     {
      "url": "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261206154349/https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring",
+     "archived_at": "2026-12-06"
     }
    ],
    "layer_history": [
@@ -2402,7 +2500,9 @@
     },
     {
      "url": "https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261214050158/https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing",
+     "archived_at": "2026-12-14"
     }
    ],
    "layer_history": [
@@ -2492,11 +2592,15 @@
    "sources": [
     {
      "url": "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261210083557/https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident",
+     "archived_at": "2026-12-10"
     },
     {
      "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/",
-     "label": "BleepingComputer"
+     "label": "BleepingComputer",
+     "archive_url": "https://web.archive.org/web/20261215184703/https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/",
+     "archived_at": "2026-12-15"
     }
    ],
    "layer_history": [
@@ -2542,7 +2646,9 @@
    "sources": [
     {
      "url": "https://bishopfox.com/blog/journey-into-claudes-sandbox",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261030204528/https://bishopfox.com/blog/journey-into-claudes-sandbox",
+     "archived_at": "2026-10-30"
     }
    ],
    "layer_history": [
@@ -2633,7 +2739,9 @@
    "sources": [
     {
      "url": "https://cirg.org/statements/1/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261216020342/https://cirg.org/statements/1/",
+     "archived_at": "2026-12-16"
     }
    ],
    "layer_history": [
@@ -2678,7 +2786,9 @@
    "sources": [
     {
      "url": "https://hex.pm/blog/security-incident-follow-up",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261212022359/https://hex.pm/blog/security-incident-follow-up",
+     "archived_at": "2026-12-12"
     },
     {
      "url": "https://hacked.com/news/hex-pm-ai-agent-production-security-incident/",
@@ -2727,7 +2837,9 @@
    "sources": [
     {
      "url": "https://arxiv.org/abs/2611.37500",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261201044540/https://arxiv.org/abs/2611.37500",
+     "archived_at": "2026-12-01"
     }
    ],
    "layer_history": [
@@ -2772,7 +2884,9 @@
    "sources": [
     {
      "url": "https://arxiv.org/abs/2611.19886",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261124141654/https://arxiv.org/abs/2611.19886",
+     "archived_at": "2026-11-24"
     }
    ],
    "layer_history": [
@@ -2817,7 +2931,9 @@
    "sources": [
     {
      "url": "https://www.minimax.io/blog/m4",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261210143945/https://www.minimax.io/blog/m4",
+     "archived_at": "2026-12-10"
     },
     {
      "url": "https://aiooze.com/minimax-m4-sandbox-escape-cyber-capabilities-attenuated/",
@@ -2866,7 +2982,9 @@
    "sources": [
     {
      "url": "https://arxiv.org/abs/2612.13458",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261210023757/https://arxiv.org/abs/2612.13458",
+     "archived_at": "2026-12-10"
     }
    ],
    "layer_history": [
@@ -2915,7 +3033,9 @@
     },
     {
      "url": "https://www.anthropic.com/news/risk-report-updates",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261215145615/https://www.anthropic.com/news/risk-report-updates",
+     "archived_at": "2026-12-15"
     }
    ],
    "layer_history": [

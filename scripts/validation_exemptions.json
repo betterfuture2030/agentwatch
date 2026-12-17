@@ -1,0 +1,7 @@
+{
+ "about": "Known source URLs that point to a site's home page. Each needs owner action; the build allows only the URLs listed here. Remove an entry once the source is replaced.",
+ "home_page_sources": {
+  "https://blog.talosintelligence.com/": "Case 37: the Cisco Talos article cited by title should replace the blog's home page. Pending owner: see proposals/sources-v2.csv.",
+  "https://www.rubyhack.ai/": "Case 5: appears to be a single-purpose write-up site whose home page is the write-up. Pending owner confirmation: see proposals/sources-v2.csv."
+ }
+}
