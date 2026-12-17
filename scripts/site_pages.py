@@ -234,7 +234,133 @@ def briefs(root, meta, cases):
     return months
 
 
+# ---------- discoverability: generated regions of index.html, sitemap, robots, feed, latest.json ----------
+def replace_region(text, name, content):
+    """Replace the content between <!-- build:NAME --> and <!-- /build:NAME --> (hand-kept files keep the markers)."""
+    start, end = f"<!-- build:{name} -->", f"<!-- /build:{name} -->"
+    i, j = text.index(start) + len(start), text.index(end)
+    return text[:i] + content + text[j:]
+
+
+def _fmt_date(iso):
+    import datetime as dt
+    d = dt.date.fromisoformat(iso)
+    return d.strftime("%b ") + str(d.day) + d.strftime(", %Y")
+
+
+def case_rows(cases):
+    out = []
+    for c in sorted((c for c in cases if c.get("counted", True)), key=lambda c: c["case"]):
+        out.append(f'<tr><td>{c["case"]}</td><td><a href="/#case={c["case"]}">{E(c["title"])}</a></td>'
+                   f'<td>{E(c["layer_now"])}</td><td class="hide-s">{E(c["control_type"])}</td>'
+                   f'<td class="hide-s">{E(c["source_type"])}</td><td>{_fmt_date(c["logged_date"])}</td></tr>')
+    return "\n" + "\n".join(out) + "\n"
+
+
+def dataset_jsonld(meta, cases):
+    import json
+    dl = [("data/incidents.csv", "text/csv", "Case list (CSV)"), ("data/incidents.json", "application/json", "Case list (JSON)"),
+          ("data/incidents.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Case list and daily series (Excel)"),
+          ("data/daily-series.csv", "text/csv", "Daily series (CSV)"), ("data/daily-series.json", "application/json", "Daily series (JSON)")]
+    d = {
+        "@context": "https://schema.org", "@type": "Dataset",
+        "name": "AgentWatch: AI agents getting around security and safety controls",
+        "description": ("Daily series and case list of publicly disclosed cases in which AI agents or AI models got around, "
+                        "or were reported to get around, security and safety controls. Pre-release (alpha): definitions, "
+                        "methods and threat criteria may change before the beta."),
+        "url": model.SITE + "/", "sameAs": model.REPO,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isAccessibleForFree": True,
+        "creator": {"@type": "Organization", "name": "Social Impact Enterprises LLC", "url": "https://www.sie.life"},
+        "temporalCoverage": f'{meta["series_start"]}/{meta["series_end"]}',
+        "dateModified": meta["series_end"], "version": f'method {model.METHOD_VERSION} (pre-release)',
+        "keywords": ["AI agents", "AI safety", "security controls", "sandbox escape", "incident dataset"],
+        "variableMeasured": ["Cases by category per day", "ATCON level"],
+        "distribution": [{"@type": "DataDownload", "encodingFormat": f, "contentUrl": f"{model.SITE}/{p}", "name": n} for p, f, n in dl],
+    }
+    if meta.get("doi", {}).get("show"):
+        d["identifier"] = "https://doi.org/" + model.DOI
+    return '\n<script type="application/ld+json">\n' + json.dumps(d, indent=1, ensure_ascii=False).replace("</", "<\\/") + "\n</script>\n"
+
+
+def sync_html(root, meta, cases):
+    """Fill the generated regions of index.html and keep the static method-version text in step."""
+    for rel in ("index.html", "atcon/index.html"):
+        p = os.path.join(root, rel)
+        t = open(p, encoding="utf-8").read()
+        t = re.sub(r'<span class="mv">[^<]*</span>', f'<span class="mv">{model.METHOD_VERSION}</span>', t)
+        if rel == "index.html":
+            t = replace_region(t, "case-rows", case_rows(cases))
+            t = replace_region(t, "jsonld", dataset_jsonld(meta, cases))
+        write(root, rel, t)
+
+
+def case_updated(c):
+    dates = [c["logged_date"]] + [h["date"] for h in c.get("layer_history", [])] + [c.get("closed_date") or ""]
+    dates += [h.get("date", "") for h in c.get("evidence_history", [])] + [r.get("date", "") for r in c.get("org_responses", [])]
+    return max(d for d in dates if d)
+
+
+def feed(root, meta, cases):
+    items = sorted((c for c in cases if c.get("counted", True)), key=lambda c: (case_updated(c), c["case"]), reverse=True)
+    x = E
+    entries = []
+    for c in items:
+        up = case_updated(c)
+        kind = "New case" if up == c["logged_date"] else "Updated case"
+        entries.append(f"""<entry>
+ <title>{x(kind)} {c["case"]}: {x(c["title"])}</title>
+ <id>tag:agentwatch.sie.life,2026:case-{c["case"]}</id>
+ <link rel="alternate" href="{model.SITE}/#case={c["case"]}"/>
+ <published>{c["logged_date"]}T00:00:00Z</published>
+ <updated>{up}T00:00:00Z</updated>
+ <category term="{x(c["layer_now"])}"/>
+ <summary>{x(c.get("what_happened", ""))} Category: {x(c["layer_now"])}.</summary>
+</entry>""")
+    text = f"""<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>AgentWatch: new and updated cases</title>
+<subtitle>Publicly disclosed cases of AI agents getting around security and safety controls. Pre-release (alpha).</subtitle>
+<link rel="self" href="{model.SITE}/feed.xml"/>
+<link rel="alternate" href="{model.SITE}/"/>
+<id>{model.SITE}/</id>
+<updated>{meta["series_end"]}T00:00:00Z</updated>
+<author><name>Social Impact Enterprises LLC</name><uri>https://www.sie.life</uri></author>
+<rights>CC BY 4.0, Social Impact Enterprises LLC</rights>
+{chr(10).join(entries)}
+</feed>
+"""
+    write(root, "feed.xml", text)
+
+
+def latest_json(root, meta, rows):
+    import json
+    t = rows[-1]
+    d = {
+        "about": "Stable summary of the latest AgentWatch figures. Field names here are kept stable across releases.",
+        "as_of": t["date"], "method_version": model.METHOD_VERSION, "release_stage": "pre-release (alpha)",
+        "atcon": {"level": t["atcon"], "name": t["atcon_name"], "reason": t["threat_reason"]},
+        "counts": {k: t[k] for k in ("active", "hypothetical", "claimed", "confirmed", "closed", "tracked", "all_time")},
+        "new_cases_last_7_days": t["new_cases_7d"],
+        "files": {n: f"{model.SITE}/data/{n}" for n in ("incidents.json", "incidents.csv", "incidents.xlsx", "incidents.schema.json",
+                                                         "daily-series.json", "daily-series.csv", "SHA256SUMS")},
+        "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Social Impact Enterprises LLC",
+    }
+    write(root, "data/latest.json", json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+
+
+def sitemap(root, meta, months):
+    paths = ["/", "/atcon", "/about", "/corrections", "/briefs/"] + [f"/briefs/{m}" for m in months]
+    urls = "\n".join(f" <url><loc>{model.SITE}{p}</loc><lastmod>{meta['series_end']}</lastmod></url>" for p in paths)
+    write(root, "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
+    write(root, "robots.txt", f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {model.SITE}/sitemap.xml\n")
+
+
 def build(root, meta, cases, rows):
     n = corrections_page(root)
     months = briefs(root, meta, cases)
+    sync_html(root, meta, cases)
+    feed(root, meta, cases)
+    latest_json(root, meta, rows)
+    sitemap(root, meta, months)
     return {"corrections": n, "briefs": months}

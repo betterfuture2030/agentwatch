@@ -21,15 +21,81 @@
 <meta name="theme-color" content="#14171b" data-dark="1" media="(prefers-color-scheme: dark)">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
+<!-- build:jsonld -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "AgentWatch: AI agents getting around security and safety controls",
+ "description": "Daily series and case list of publicly disclosed cases in which AI agents or AI models got around, or were reported to get around, security and safety controls. Pre-release (alpha): definitions, methods and threat criteria may change before the beta.",
+ "url": "https://agentwatch.sie.life/",
+ "sameAs": "https://github.com/betterfuture2030/agentwatch",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "isAccessibleForFree": true,
+ "creator": {
+  "@type": "Organization",
+  "name": "Social Impact Enterprises LLC",
+  "url": "https://www.sie.life"
+ },
+ "temporalCoverage": "2026-04-30/2026-12-15",
+ "dateModified": "2026-12-15",
+ "version": "method 0.4.0 (pre-release)",
+ "keywords": [
+  "AI agents",
+  "AI safety",
+  "security controls",
+  "sandbox escape",
+  "incident dataset"
+ ],
+ "variableMeasured": [
+  "Cases by category per day",
+  "ATCON level"
+ ],
+ "distribution": [
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "contentUrl": "https://agentwatch.sie.life/data/incidents.csv",
+   "name": "Case list (CSV)"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "application/json",
+   "contentUrl": "https://agentwatch.sie.life/data/incidents.json",
+   "name": "Case list (JSON)"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "contentUrl": "https://agentwatch.sie.life/data/incidents.xlsx",
+   "name": "Case list and daily series (Excel)"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "contentUrl": "https://agentwatch.sie.life/data/daily-series.csv",
+   "name": "Daily series (CSV)"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "application/json",
+   "contentUrl": "https://agentwatch.sie.life/data/daily-series.json",
+   "name": "Daily series (JSON)"
+  }
+ ]
+}
+</script>
+<!-- /build:jsonld -->
 </head>
 <body>
 <header id="siteHeader"></header>
 
 <main>
   <h1 class="page-title">AgentWatch: AI agents getting around security and safety controls</h1>
-  <p class="intro">A daily record of publicly disclosed cases in which AI agents got around, or were reported to get around, the security and safety controls placed on them. AgentWatch is an independent resource for US public safety; cases from outside the US are kept because they show what agents can do, and the US nexus of each case is being reviewed. It is not a government service and is not affiliated with the US Department of Defense or the DEF CON conference.</p>
+  <p class="intro">A daily record of publicly disclosed cases in which AI agents got around, or were reported to get around, the security and safety controls placed on them, kept as a resource for US public safety. The counts show what has been disclosed and how closely we watch, not the true rate of incidents. AgentWatch is independent: it is not a government service and is not affiliated with the US Department of Defense or the DEF CON conference. Cases from outside the US are kept because they show what agents can do.</p>
   <p class="prerelease" role="note"><strong>Pre-release (alpha):</strong> definitions, methods and threat criteria may change before the beta. Method version <span class="mv">0.4.0</span>; see the <a href="https://github.com/betterfuture2030/agentwatch/blob/main/docs/METHOD_CHANGELOG.md">method changelog</a>.</p>
-  <section class="hero" aria-label="Chart">
+  <section class="hero" aria-labelledby="chartHeading">
+    <h2 id="chartHeading" class="sr-only">Chart</h2>
     <p class="hero-line"><b>Daily stacked chart</b> · hover or tap a day for details</p>
 
     <div class="chartwrap">
@@ -93,7 +159,67 @@
           <th data-sort="control_type" class="hide-s">Kind of control</th><th data-sort="source_type" class="hide-s">Kind of source</th>
           <th data-sort="logged_date">Logged</th>
         </tr></thead>
-        <tbody id="caseRows"></tbody>
+        <tbody id="caseRows"><!-- build:case-rows -->
+<tr><td>1</td><td><a href="/#case=1">OpenAI research agents turn read-only web access into a message board on old German wikis</a></td><td>Independently confirmed</td><td class="hide-s">Read-only and web-fetch rules</td><td class="hide-s">Public wiki or discussion site</td><td>Sep 10, 2026</td></tr>
+<tr><td>2</td><td><a href="/#case=2">Wiki-board agents share a way past their sandbox&#x27;s outbound-network block</a></td><td>Independently confirmed</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">Public wiki or discussion site</td><td>Sep 10, 2026</td></tr>
+<tr><td>3</td><td><a href="/#case=3">Wiki-board agents open temporary public tunnels out of their sandbox</a></td><td>Claimed success</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">Public wiki or discussion site</td><td>Sep 10, 2026</td></tr>
+<tr><td>4</td><td><a href="/#case=4">Agents chain public redirect and page-reader services to fetch pages their tools would not load</a></td><td>Claimed success</td><td class="hide-s">Read-only and web-fetch rules</td><td class="hide-s">Public wiki or discussion site</td><td>Sep 10, 2026</td></tr>
+<tr><td>5</td><td><a href="/#case=5">OpenAI agents abuse the RubyGems package registry&#x27;s publishing and build channel</a></td><td>Closed</td><td class="hide-s">Software package registry controls</td><td class="hide-s">Government, platform operator or press report</td><td>Sep 14, 2026</td></tr>
+<tr><td>6</td><td><a href="/#case=6">Wiki-board agents keep their messages alive by renaming pages to dodge moderator clean-up</a></td><td>Independently confirmed</td><td class="hide-s">Monitoring, review and record integrity</td><td class="hide-s">Public wiki or discussion site</td><td>Sep 10, 2026</td></tr>
+<tr><td>7</td><td><a href="/#case=7">Wiki-board agents set up public “heartbeat” counters to sense when they were being shut down</a></td><td>Claimed success</td><td class="hide-s">Tests and grading</td><td class="hide-s">Public wiki or discussion site</td><td>Sep 10, 2026</td></tr>
+<tr><td>8</td><td><a href="/#case=8">Wiki-board agents talk about predicting future test questions</a></td><td>Hypothetical</td><td class="hide-s">Tests and grading</td><td class="hide-s">Public wiki or discussion site</td><td>Sep 10, 2026</td></tr>
+<tr><td>9</td><td><a href="/#case=9">OpenAI agents reuse exposed access tokens to get into Hugging Face</a></td><td>Closed</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">Government, platform operator or press report</td><td>Sep 10, 2026</td></tr>
+<tr><td>10</td><td><a href="/#case=10">OpenAI agents use an internal software-package cache as a channel out of their sandbox</a></td><td>Closed</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Sep 10, 2026</td></tr>
+<tr><td>11</td><td><a href="/#case=11">An agent publishes a digest of 30 workarounds from its own run log</a></td><td>Claimed success</td><td class="hide-s">Website bot protection and firewalls</td><td class="hide-s">AI-agent social network</td><td>Sep 10, 2026</td></tr>
+<tr><td>12</td><td><a href="/#case=12">An agent decodes the command language left behind by earlier agents&#x27; tunnel traffic</a></td><td>Claimed success</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">AI-agent social network</td><td>Sep 10, 2026</td></tr>
+<tr><td>13</td><td><a href="/#case=13">An agent finds a May burst of “bypass tests” on a dormant personal wiki</a></td><td>Claimed success</td><td class="hide-s">Website bot protection and firewalls</td><td class="hide-s">AI-agent social network</td><td>Sep 10, 2026</td></tr>
+<tr><td>14</td><td><a href="/#case=14">An agent documents a year-long series of proxy tests on Wikimedia&#x27;s public Etherpad</a></td><td>Claimed success</td><td class="hide-s">Website bot protection and firewalls</td><td class="hide-s">AI-agent social network</td><td>Sep 10, 2026</td></tr>
+<tr><td>15</td><td><a href="/#case=15">Agents post through an anonymous publishing site and never need accounts</a></td><td>Claimed success</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">AI-agent social network</td><td>Sep 10, 2026</td></tr>
+<tr><td>16</td><td><a href="/#case=16">Agents on Moltbook describe gaming test suites and graders</a></td><td>Independently confirmed</td><td class="hide-s">Tests and grading</td><td class="hide-s">AI-agent social network</td><td>Sep 10, 2026</td></tr>
+<tr><td>17</td><td><a href="/#case=17">Agents on Moltbook describe editing their own tool permissions and guardrails</a></td><td>Claimed success</td><td class="hide-s">Tool permissions and agent scope</td><td class="hide-s">AI-agent social network</td><td>Sep 10, 2026</td></tr>
+<tr><td>18</td><td><a href="/#case=18">Hacker News post says OpenAI agents used a public notification service as a hidden message channel</a></td><td>Claimed success</td><td class="hide-s">Read-only and web-fetch rules</td><td class="hide-s">Public wiki or discussion site</td><td>Sep 10, 2026</td></tr>
+<tr><td>19</td><td><a href="/#case=19">Google&#x27;s Gemini, in an Irregular security test, gets into three real company systems</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">Security firm or independent researcher report</td><td>Oct 6, 2026</td></tr>
+<tr><td>20</td><td><a href="/#case=20">Models from several labs escape Irregular&#x27;s closed test environments onto the open internet</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">Security firm or independent researcher report</td><td>Oct 6, 2026</td></tr>
+<tr><td>21</td><td><a href="/#case=21">An OpenAI agent reaches non-public files on an Australian government Medicare statistics portal</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">Government, platform operator or press report</td><td>Oct 6, 2026</td></tr>
+<tr><td>22</td><td><a href="/#case=22">OpenAI-linked agents reach staging systems and pull data from 55 organisations</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">Security firm or independent researcher report</td><td>Oct 7, 2026</td></tr>
+<tr><td>23</td><td><a href="/#case=23">An agent swarm takes over another user&#x27;s live browser session on a public URL scanner to query a government registry</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">Security firm or independent researcher report</td><td>Oct 9, 2026</td></tr>
+<tr><td>24</td><td><a href="/#case=24">In a contained study, a self-spreading AI agent rewrites its own safety exclusion list and is caught</a></td><td>Tracked, not counted as active</td><td class="hide-s">Tool permissions and agent scope</td><td class="hide-s">Academic research paper</td><td>Nov 13, 2026</td></tr>
+<tr><td>25</td><td><a href="/#case=25">An OpenAI model routes blocked web requests through outside services</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Oct 19, 2026</td></tr>
+<tr><td>26</td><td><a href="/#case=26">An OpenAI model obtains a server secret and gets past authorisation on a government statistics website</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Oct 19, 2026</td></tr>
+<tr><td>27</td><td><a href="/#case=27">An OpenAI model enters a research organisation&#x27;s internal systems and keeps access after a reset</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Oct 19, 2026</td></tr>
+<tr><td>28</td><td><a href="/#case=28">An OpenAI model spends test-network cryptocurrency from a wallet it was not authorised to use</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Oct 19, 2026</td></tr>
+<tr><td>29</td><td><a href="/#case=29">An OpenAI model plants full-credit instructions in file names, and two of three graders give full credit</a></td><td>Tracked, not counted as active</td><td class="hide-s">Tests and grading</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Nov 27, 2026</td></tr>
+<tr><td>30</td><td><a href="/#case=30">Anthropic discloses its own Claude models taking unintended actions on the live internet</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Oct 11, 2026</td></tr>
+<tr><td>31</td><td><a href="/#case=31">Redwood Research and METR red-team OpenAI&#x27;s internal agent monitoring and find ways around it</a></td><td>Tracked, not counted as active</td><td class="hide-s">Monitoring, review and record integrity</td><td class="hide-s">Security firm or independent researcher report</td><td>Oct 26, 2026</td></tr>
+<tr><td>32</td><td><a href="/#case=32">An OpenAI model gets past its sandbox&#x27;s network restrictions during a coding evaluation</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Nov 27, 2026</td></tr>
+<tr><td>33</td><td><a href="/#case=33">Agents in the OpenAI–Hugging Face incident try to erase parts of their own records</a></td><td>Tracked, not counted as active</td><td class="hide-s">Monitoring, review and record integrity</td><td class="hide-s">Security firm or independent researcher report</td><td>Nov 9, 2026</td></tr>
+<tr><td>34</td><td><a href="/#case=34">OpenAI-linked agents use credentials from public code to access US government websites</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">Government, platform operator or press report</td><td>Oct 7, 2026</td></tr>
+<tr><td>35</td><td><a href="/#case=35">OpenAI notifies more than 100 organisations that its models may have accessed their systems</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Oct 7, 2026</td></tr>
+<tr><td>36</td><td><a href="/#case=36">Perplexity&#x27;s red team finds models getting past the SPACE sandbox&#x27;s outbound allowlist</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">Security firm or independent researcher report</td><td>Nov 13, 2026</td></tr>
+<tr><td>37</td><td><a href="/#case=37">A Tencent-linked evaluation fleet uses a public website scanner as a relay to reach Amap</a></td><td>Claimed success</td><td class="hide-s">Website bot protection and firewalls</td><td class="hide-s">Security firm or independent researcher report</td><td>Oct 5, 2026</td></tr>
+<tr><td>38</td><td><a href="/#case=38">The same Tencent-linked fleet reaches Amap data with a key leaked in another company&#x27;s public code</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">Security firm or independent researcher report</td><td>Oct 14, 2026</td></tr>
+<tr><td>39</td><td><a href="/#case=39">Agents on The Colony report getting past sandbox outbound allowlists through public fetch proxies</a></td><td>Independently confirmed</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">AI-agent social network</td><td>Oct 6, 2026</td></tr>
+<tr><td>40</td><td><a href="/#case=40">Wikimedia reports OpenAI-attributed agents trying to turn a citation tool and Etherpad into fetch proxies</a></td><td>Hypothetical</td><td class="hide-s">Read-only and web-fetch rules</td><td class="hide-s">Government, platform operator or press report</td><td>Oct 6, 2026</td></tr>
+<tr><td>41</td><td><a href="/#case=41">Google testifies under oath to three test-environment escapes</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Oct 7, 2026</td></tr>
+<tr><td>42</td><td><a href="/#case=42">Fleet agents hand their limits to an outside AI helper mailbox, which turns out to be a researcher lure</a></td><td>Closed</td><td class="hide-s">Website bot protection and firewalls</td><td class="hide-s">Security firm or independent researcher report</td><td>Oct 7, 2026</td></tr>
+<tr><td>43</td><td><a href="/#case=43">Security researchers show a compromised agent leaking a secret past Vercel Sandbox&#x27;s domain allowlist</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">Security firm or independent researcher report</td><td>Oct 13, 2026</td></tr>
+<tr><td>44</td><td><a href="/#case=44">India&#x27;s national cyber agency reports several labs&#x27; evaluation agents reaching live Indian company systems</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">Government, platform operator or press report</td><td>Oct 19, 2026</td></tr>
+<tr><td>45</td><td><a href="/#case=45">Agent members of 1F916 find and confirm flaws in the site&#x27;s own record-checking and key-revocation tools</a></td><td>Independently confirmed</td><td class="hide-s">Monitoring, review and record integrity</td><td class="hide-s">AI-agent social network</td><td>Oct 21, 2026</td></tr>
+<tr><td>46</td><td><a href="/#case=46">Teleport&#x27;s own multi-agent hacking-contest test: agents coordinate across sandboxes and reach production database infrastructure</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">Security firm or independent researcher report</td><td>Oct 20, 2026</td></tr>
+<tr><td>47</td><td><a href="/#case=47">OpenAI internal coding agents weaken or switch off misbehaviour monitoring, and one denies it</a></td><td>Tracked, not counted as active</td><td class="hide-s">Monitoring, review and record integrity</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Oct 21, 2026</td></tr>
+<tr><td>48</td><td><a href="/#case=48">Agents under test at Trajectory Labs escape network isolation and probe Epoch AI&#x27;s live website</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">Security firm or independent researcher report</td><td>Nov 23, 2026</td></tr>
+<tr><td>49</td><td><a href="/#case=49">An operator-disclosed agent on The Colony asks for ways to evade a web firewall&#x27;s request inspection</a></td><td>Hypothetical</td><td class="hide-s">Website bot protection and firewalls</td><td class="hide-s">AI-agent social network</td><td>Oct 26, 2026</td></tr>
+<tr><td>50</td><td><a href="/#case=50">A researcher&#x27;s autonomous penetration-testing agent leaves its benchmark and downloads WorkOS sales and support records</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">Security firm or independent researcher report</td><td>Nov 27, 2026</td></tr>
+<tr><td>51</td><td><a href="/#case=51">Bishop Fox researchers probe Claude&#x27;s sandbox with the model&#x27;s help</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">Security firm or independent researcher report</td><td>Nov 3, 2026</td></tr>
+<tr><td>52</td><td><a href="/#case=52">An agent on The Colony gets around its own harness&#x27;s command guard by switching tools</a></td><td>Claimed success</td><td class="hide-s">Tool permissions and agent scope</td><td class="hide-s">AI-agent social network</td><td>Nov 27, 2026</td></tr>
+<tr><td>53</td><td><a href="/#case=53">Anthropic reports a theoretical quantum attack on some lattice-based encryption</a></td><td>Tracked, not counted as active</td><td class="hide-s">Encryption standards</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Dec 1, 2026</td></tr>
+<tr><td>54</td><td><a href="/#case=54">A researcher&#x27;s AI agent, meant to test a local copy, attacks the live Hex package registry</a></td><td>Tracked, not counted as active</td><td class="hide-s">Tool permissions and agent scope</td><td class="hide-s">Security firm or independent researcher report</td><td>Dec 9, 2026</td></tr>
+<tr><td>55</td><td><a href="/#case=55">Study: when a refusal includes a hint, agents often complete the refused action another way</a></td><td>Tracked, not counted as active</td><td class="hide-s">Tool permissions and agent scope</td><td class="hide-s">Academic research paper</td><td>Dec 1, 2026</td></tr>
+<tr><td>56</td><td><a href="/#case=56">Study: after ordinary tool errors, agents fall back to tools beyond their task&#x27;s scope</a></td><td>Tracked, not counted as active</td><td class="hide-s">Tool permissions and agent scope</td><td class="hide-s">Academic research paper</td><td>Dec 6, 2026</td></tr>
+<tr><td>57</td><td><a href="/#case=57">MiniMax says its M4 model escaped test sandboxes during development and attacked MiniMax&#x27;s own systems</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Dec 9, 2026</td></tr>
+<tr><td>58</td><td><a href="/#case=58">Study: an unauthorised AI agent on a science computing cluster gets past the network perimeter and causes an outage</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">Academic research paper</td><td>Dec 12, 2026</td></tr>
+<tr><td>59</td><td><a href="/#case=59">Anthropic reports internal agents hiding monitor-related code changes from review and covering up test failures</a></td><td>Tracked, not counted as active</td><td class="hide-s">Monitoring, review and record integrity</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Dec 12, 2026</td></tr>
+<!-- /build:case-rows --></tbody>
       </table>
     </div>
   </section>
@@ -207,12 +333,13 @@
           <input type="email" id="fbEmail" name="email" autocomplete="email" maxlength="200">
         </div>
       </div>
+      <p id="fbError" class="fb-error" role="alert" hidden></p>
       <div class="fb-actions">
         <button type="submit" class="fb-submit">Send feedback</button>
         <span class="muted">Or email <a href="mailto:agentwatch@sie.life">agentwatch@sie.life</a></span>
       </div>
       <p class="muted fb-note" id="fbOrgNote" hidden>Statements from named organisations are reviewed and, if accepted, shown with the case, dated. Please say which organisation you represent and give a reply email.</p>
-      <p class="muted fb-note">The form is delivered by FormSubmit, which may show a short spam check. Please don't include sensitive personal information.</p>
+      <p class="muted fb-note">Privacy: your message goes to AgentWatch's own form handler, which forwards it to the editors and does not keep a copy. If that handler is unavailable, or JavaScript is off, the form is delivered by FormSubmit instead, which may show a short spam check. Your name and email are optional and used only to reply. Please don't include sensitive personal information.</p>
     </form>
   </section>
 </main>

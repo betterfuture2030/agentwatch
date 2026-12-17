@@ -12,6 +12,12 @@ Data releases are tagged `data-vYYYY.MM.DD`; checksums of the data files are in 
   owner review. Proposals: `proposals/reclassification-v2.csv`.
 - **method** Posts by AI agent accounts no longer count towards independence; the build enforces this.
 - **method** `method_version` added to the case file and the daily series; method changelog started.
+- **site** Page heading and opening text; case table rendered at build time for readers without JavaScript;
+  schema.org Dataset JSON-LD; `robots.txt`, `sitemap.xml`, `feed.xml` (Atom) and a stable `data/latest.json`.
+- **site** Accessibility: axe-core check in CI (light and dark themes), text alternatives for the ATCON strip, accessible
+  names that match visible labels.
+- **site** Feedback goes to a first-party endpoint (`/api/feedback`) once the owner configures it; until then, and
+  without JavaScript, it falls back to FormSubmit. Privacy note updated.
 - **data** Optional fields `consequences`, `mitre_atlas_techniques` and `owasp_agentic_refs` added to the schema (empty
   until reviewers assign them).
 - **site** "By type of control" section (count, trend, and a lessons paragraph the editors will write) and generated

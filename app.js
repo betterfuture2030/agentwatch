@@ -198,10 +198,11 @@
   function buildToday() {
     var t = days[days.length - 1];
     var b = $("threatBadge"); b.style.background = TCOL[t.threat_level]; b.setAttribute("data-lvl", t.threat_level);
-    b.innerHTML = '<span class="t">ATCON</span><span class="n">' + t.threat_level + '</span><span class="t">' + esc(t.threat_level_name) + "</span>";
-    b.setAttribute("aria-label", "Today's ATCON (Agentic Threat Readiness Condition) " + t.threat_level + ", " + t.threat_level_name + ". About ATCON.");
+    b.innerHTML = '<span class="t">ATCON</span><span class="n">' + t.threat_level + '</span><span class="t">' + esc(t.threat_level_name) + '</span><span class="sr-only">: today\'s Agentic Threat Readiness Condition. About ATCON.</span>';
     $("todayLine").textContent = v2() ? headlineV2(t) : "As of " + fmt(t.date, true) + ": " + t.active + " active (" + t.hypothetical + " hypothetical, " + t.claimed + " claimed success, " + t.confirmed + " independently confirmed) · " + t.closed + " closed · " + t.tracked + " tracked, not counted as active · " + t.all_time + " all-time";
     $("threatReason").textContent = t.threat_reason;
+    var runs = []; days.forEach(function (d) { var l = d.atcon != null ? d.atcon : d.threat_level; var r = runs[runs.length - 1]; if (r && r.l === l) r.to = d.date; else runs.push({ l: l, from: d.date, to: d.date, n: d.atcon_name || d.threat_level_name }); });
+    $("strip").setAttribute("aria-label", "ATCON by day: " + runs.map(function (r) { return "level " + r.l + " (" + r.n + ") from " + fmt(r.from, true) + " to " + fmt(r.to, true); }).join("; ") + ".");
     if (meta.method_version) Array.prototype.forEach.call(document.querySelectorAll(".mv"), function (e) { e.textContent = meta.method_version; });
     if (meta.method_version && $("methodVersion")) $("methodVersion").firstChild.textContent = "Method version " + meta.method_version + " (pre-release) · ";
     $("asOf").textContent = "Figures as of " + fmt(t.date, true) + " (US Central time). Series " + fmt(meta.series_start, true) + " to " + fmt(meta.series_end, true) + ".";
@@ -665,5 +666,22 @@
     }
     window.addEventListener("hashchange", thanks);
     thanks();
+    // Send to the first-party endpoint; if it is not configured or not reachable, submit the form as before
+    // (FormSubmit). Without JavaScript the form posts to FormSubmit directly.
+    var form = $("feedbackForm"), shown = Date.now(), sending = false;
+    form.addEventListener("submit", function (ev) {
+      if (form.dataset.fallback === "1") return;
+      ev.preventDefault(); if (sending) return; sending = true;
+      var data = {}; new FormData(form).forEach(function (v, k) { data[k] = v; });
+      data._elapsed_ms = Date.now() - shown;
+      function fallback() { form.dataset.fallback = "1"; sending = false; form.submit(); }
+      if (!window.fetch) return fallback();
+      fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) {
+          if (r.ok) { form.reset(); history.replaceState(null, "", "#feedback-thanks"); thanks(); sending = false; }
+          else if (r.status === 400) { sending = false; return r.json().then(function (j) { var e = $("fbError"); e.textContent = j.error === "too_fast" ? "Please take a moment before sending." : "Please check the form and try again."; e.hidden = false; }); }
+          else fallback();
+        }).catch(fallback);
+    });
   }
 })();

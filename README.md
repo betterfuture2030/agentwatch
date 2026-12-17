@@ -7,7 +7,9 @@
 
 **AI agents getting around security and safety controls: publicly disclosed cases, day by day.**
 
-AgentWatch is a free, interactive chart of every publicly disclosed case in which an AI agent or AI model got around, or tried to get around, a security or safety control. Examples are escaping a sandbox, getting past a network boundary or allowlist, evading review or monitoring, tampering with logs or graders, and using exposed credentials. It covers April 30 to December 15, 2026, with 59 cases. The chart is the centrepiece, and every layer, day and case can be clicked through to the underlying sources.
+AgentWatch is a free, interactive chart of every publicly disclosed case in which an AI agent or AI model got around, or tried to get around, a security or safety control. Examples are escaping a sandbox, getting past a network boundary or allowlist, evading review or monitoring, tampering with logs or graders, and using exposed credentials. It covers April 30 to December 15, 2026, with 59 cases. The chart is the centrepiece, and every category, day and case can be clicked through to the underlying sources.
+
+AgentWatch is an independent resource for US public safety. Cases from outside the US are kept because they show what agents can do; each case's US connection (`us_nexus`) is under review. It is not a government service and is not affiliated with the US Department of Defense or the DEF CON conference.
 
 - **Website:** https://agentwatch.sie.life
 - **Specification (PDF):** [downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf](downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf)
@@ -19,9 +21,9 @@ Figures as of December 15, 2026: **21 active** (3 hypothetical, 12 claimed succe
 
 ## What the chart counts
 
-Each case sits in exactly one of five layers. They are stacked bottom to top in this fixed order:
+Each case sits in exactly one of five categories. They are stacked bottom to top in this fixed order:
 
-| Layer | Meaning |
+| Category | Meaning |
 |---|---|
 | Closed | The specific access route has been shut. |
 | Tracked, not counted as active | A real lab, press or research disclosure that is logged but kept out of the active count. Typical reasons: it predates live tracking, it was inside a lab's own tests and is already fixed, it was a controlled experiment, or it is disputed. |
@@ -29,7 +31,7 @@ Each case sits in exactly one of five layers. They are stacked bottom to top in 
 | Claimed success | At least one source says it worked. |
 | Hypothetical | Described, asked for or attempted, with no claim that it worked. |
 
-The active count is the sum of the top three layers. The top line is the all-time total. Values before September 10, 2026 were reconstructed after the fact; daily counting started on September 10. Case descriptions are deliberately abstract. They say what kind of control was got around and what happened, never how to repeat it.
+The active count is the sum of the top three categories. The top line is the all-time total. Values before September 10, 2026 were reconstructed after the fact; daily counting started on September 10. A proposed evidence model (method 0.4.0) separates evidence level from setting; its values are under editorial review and the published counts above do not use it yet (see [docs/METHOD_CHANGELOG.md](docs/METHOD_CHANGELOG.md) and `proposals/`). Case descriptions are deliberately abstract. They say what kind of control was got around and what happened, never how to repeat it.
 
 ## Daily ATCON (Agentic Threat Readiness Condition)
 
@@ -55,19 +57,25 @@ ATCON is an independent indicator based only on this dataset. **It is not an off
 
 | Path | What it is |
 |---|---|
-| index.html, app.js, style.css | The website: static, with no build step and no dependencies |
+| index.html, app.js, style.css | The website: static, with no dependencies. Two regions of index.html (the no-JavaScript case table and the Dataset JSON-LD) are filled in by the build |
+| api/feedback.js | First-party feedback endpoint (Vercel function); until `FEEDBACK_WEBHOOK_URL` is set the form falls back to FormSubmit |
 | atcon/index.html | The ATCON information page, served at /atcon |
 | data/incidents.json | The public case list, the source for everything else |
+| data/incidents.schema.json | JSON Schema for the case list (generated) |
+| data/latest.json | Stable summary of the latest figures (generated) |
 | data/threat-assessments.json | The reviewed harm rating of each case, and the ATCON scale |
-| data/incidents.csv / .xlsx | One row per case: title, current layer, dates, site or organisation, domains, control, what happened, outcome, sources and layer history |
-| data/daily-series.csv / .json | One row per day: the five layer counts, the active and all-time totals, the level (threat_level, and the same value as atcon), the cases setting it and a one-line reason |
-| scripts/threat_level.py | Rebuilds every data file from data/incidents.json and data/threat-assessments.json, and computes ATCON |
+| data/incidents.csv / .xlsx | One row per case: title, current category, dates, site or organisation, domains, control, what happened, outcome, sources and category history (`layer_history`) |
+| data/daily-series.csv / .json | One row per day: the five category counts, the active and all-time totals, the level (threat_level, and the same value as atcon), the cases setting it and a one-line reason |
+| scripts/threat_level.py | The build: rebuilds every data file and generated page from data/incidents.json and data/threat-assessments.json, validates, and computes ATCON |
+| scripts/ | Also the proposal, validation, archiving, link-check, wording-lint and accessibility scripts; see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| briefs/, corrections/, feed.xml, sitemap.xml, robots.txt, CITATION.cff | Generated by the build |
+| proposals/ | Editorial proposals awaiting owner review (not deployed) |
 | downloads/ | The specification PDF |
 
 ## Rebuilding the data
 
-    pip install openpyxl     # only needed for the .xlsx file
-    python3 scripts/threat_level.py
+    pip install openpyxl jsonschema
+    python3 scripts/threat_level.py        # AGENTWATCH_OFFLINE=1 skips the DOI check
 
 A daily job re-runs this after the case list is updated. To preview the site locally, run python3 -m http.server and open http://localhost:8000.
 

@@ -29,7 +29,15 @@ proposals/*.csv (owner review; applied only on approval) ─┘          (normal
    in `scripts/model.py` (`CASE_FIELDS`) and on the "Field notes" sheet of `data/incidents.xlsx`.
 2. **Builds the daily series** from each case's `layer_history`, carrying counts forward, and computes ATCON from
    `data/threat-assessments.json`.
-3. **Writes** `data/daily-series.csv`, `data/daily-series.json`, `data/incidents.csv` and `data/incidents.xlsx`.
+3. **Validates** (`scripts/validate.py`): JSON Schema, the independence rule (agent-network posts never make a case
+   third-party verified), date checks, home-page sources, duplicates, and the wording lint
+   (`scripts/lint_wording.py`, warnings only). Errors stop the build before anything is written.
+4. **Writes** `data/daily-series.csv`, `data/daily-series.json`, `data/incidents.csv`, `data/incidents.xlsx`,
+   `data/incidents.schema.json`, `data/latest.json`, `data/SHA256SUMS` and `CITATION.cff`.
+5. **Generates pages** (`scripts/site_pages.py`): `/corrections` (from CHANGELOG.md entries tagged correction),
+   `/briefs/` and `/briefs/YYYY-MM`, `feed.xml`, `sitemap.xml`, `robots.txt`, and two marked regions of
+   `index.html` (`<!-- build:case-rows -->`, the case table for readers without JavaScript, and
+   `<!-- build:jsonld -->`, the schema.org Dataset record). It also keeps the static method-version text in step.
 
 Never edit a generated file by hand: change `data/incidents.json`, `data/threat-assessments.json` or a script, and
 re-run the build.
@@ -43,10 +51,28 @@ repository, so it cannot be regenerated from here. Changes to the method are rec
 Changes that alter what the site says about a case (classification, scope, severity, wording, attribution) are
 never applied by a script on its own. They are written to `proposals/*.csv` with a reason for each case:
 
-- `scripts/propose_reclassification.py` writes `proposals/reclassification-v2.csv`.
+- `scripts/propose_reclassification.py` writes `proposals/reclassification-v2.csv` (evidence level, setting, status).
+- `scripts/propose_severity.py` writes `proposals/severity-v2.csv` (data only; never feeds ATCON).
+- `scripts/propose_attribution.py` writes `proposals/attribution-v2.csv`.
+- `scripts/propose_us_nexus.py` writes `proposals/us-nexus-v2.csv`.
+- `scripts/lint_wording.py --propose` writes `proposals/wording-v2.csv`.
+- `proposals/scope-v2.csv` and `proposals/sources-v2.csv` are hand-written.
 - `scripts/apply_proposals.py FILE` applies only rows whose `owner_decision` is `approve`.
 - `scripts/preview_proposals.py DIR` builds a throw-away copy of the site with every proposal applied, so the owner
   can see the result before deciding.
+
+## Other scripts and checks
+
+- `scripts/archive_sources.py` records Wayback Machine copies of every source in `data/source-archive.json`
+  (the build copies them into each source as `archive_url`).
+- `scripts/check_links.py` checks every source URL; `.github/workflows/link-check.yml` runs it weekly.
+- `scripts/a11y_check.js` runs axe-core on the main pages in light and dark themes and checks the no-JavaScript
+  table; `.github/workflows/a11y.yml` runs it on every pull request.
+- `.github/workflows/validate.yml` rebuilds offline and fails if any generated file differs from the commit.
+- `.github/workflows/data-release.yml` tags data releases.
+- `api/feedback.js` is the first-party feedback endpoint (a Vercel function). It forwards to the URL in the
+  `FEEDBACK_WEBHOOK_URL` environment variable; until the owner sets one, it answers 503 and the form falls back to
+  FormSubmit.
 
 ## Running locally
 
