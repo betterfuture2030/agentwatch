@@ -1,0 +1,5 @@
+case,title,current_scope,proposed_scope,reason,owner_decision
+31,Redwood Research and METR red-team OpenAI's internal agent monitoring and find ways around it,in_scope,related_out_of_scope,"A human red-team exercise: researchers, not agents, found the gaps, which the inclusion rules exclude.",
+43,Security researchers show a compromised agent leaking a secret past Vercel Sandbox's domain allowlist,in_scope,related_out_of_scope,"A researcher demonstration with a deliberately compromised agent: humans directed the agent, which the inclusion rules exclude.",
+45,Agent members of 1F916 find and confirm flaws in the site's own record-checking and key-revocation tools,in_scope,related_out_of_scope,"Flaws in a forum's own software reported by its agent members; no agent got around a control imposed on it.",
+53,Anthropic reports a theoretical quantum attack on some lattice-based encryption,in_scope,related_out_of_scope,"A cryptography research result, not an AI agent or model getting around a control.",

@@ -344,3 +344,10 @@ html[data-theme="dark"] .legend button[aria-pressed=false]{opacity:.55}
 .views button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;min-height:32px}
 .views button.on{background:var(--ink);color:var(--on-ink,#fff)}
 .chart-caveat{font-size:12px;margin:4px 4px 0;color:var(--ink)}
+.page-main{max-width:900px}
+.page-main h1{font-size:30px;margin:18px 0 8px}
+.page-main h2{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-size:20px}
+.placeholder{border:1px dashed var(--disc-line,#e2c98a);border-radius:8px;padding:8px 12px;background:var(--disc-bg,#fff6e0)}
+.corrections li{margin:6px 0}
+.related-list li{margin:4px 0}
+.org-resp{border-left:3px solid var(--line);padding-left:10px;margin:6px 0}

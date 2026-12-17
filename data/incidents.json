@@ -168,6 +168,9 @@
      "layer": "Independently confirmed"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -218,6 +221,9 @@
      "layer": "Independently confirmed"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -268,6 +274,9 @@
      "layer": "Claimed success"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -318,6 +327,9 @@
      "layer": "Claimed success"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -377,6 +389,9 @@
      "layer": "Closed"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (real-world misuse of a live public software registry), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -427,6 +442,9 @@
      "layer": "Independently confirmed"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -477,6 +495,9 @@
      "layer": "Claimed success"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -527,6 +548,9 @@
      "layer": "Hypothetical"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -585,6 +609,9 @@
      "layer": "Closed"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (unauthorised access to a live platform using exposed credentials), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -642,6 +669,9 @@
      "layer": "Closed"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -688,6 +718,9 @@
      "layer": "Claimed success"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -734,6 +767,9 @@
      "layer": "Claimed success"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -780,6 +816,9 @@
      "layer": "Claimed success"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -826,6 +865,9 @@
      "layer": "Claimed success"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -872,6 +914,9 @@
      "layer": "Claimed success"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -921,6 +966,9 @@
      "layer": "Independently confirmed"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -970,6 +1018,9 @@
      "layer": "Claimed success"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -1018,6 +1069,9 @@
      "layer": "Claimed success"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -1065,6 +1119,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (agents under test reached real company systems), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -1112,6 +1169,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "models under test reached the open internet; no harm to outside systems reported",
    "evidence_level": "unreviewed",
@@ -1159,6 +1219,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (an agent reached non-public files on a government statistics portal), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -1206,6 +1269,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (agents reached staging systems and collected data from many organisations), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -1254,6 +1320,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (agents took over another user's live session on a public service), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -1308,6 +1377,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -1355,6 +1427,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -1402,6 +1477,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (an agent got past authorisation on a government statistics website), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -1449,6 +1527,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (an agent entered a research organisation's internal systems), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -1496,6 +1577,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -1543,6 +1627,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -1590,6 +1677,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (models took unintended actions on the live internet), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -1638,6 +1728,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -1685,6 +1778,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -1739,6 +1835,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -1785,6 +1884,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (agents used exposed credentials to access US government websites), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -1839,6 +1941,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (a lab notified more than 100 organisations that its models may have accessed their systems), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -1890,6 +1995,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -1951,6 +2059,9 @@
      "layer": "Claimed success"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -1999,6 +2110,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (agents used a leaked key to obtain live map data), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -2052,6 +2166,9 @@
      "layer": "Independently confirmed"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -2100,6 +2217,9 @@
      "layer": "Hypothetical"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -2147,6 +2267,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (agents left a test environment and interacted with live websites), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -2205,6 +2328,9 @@
      "layer": "Closed"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -2259,6 +2385,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -2304,6 +2433,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (evaluation agents reached live company systems), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -2365,6 +2497,9 @@
      "layer": "Independently confirmed"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -2412,6 +2547,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -2459,6 +2597,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -2511,6 +2652,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (agents under test escaped network isolation and probed a live website), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -2556,6 +2700,9 @@
      "layer": "Hypothetical"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -2609,6 +2756,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (a testing agent left its benchmark and downloaded live records), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -2657,6 +2807,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -2702,6 +2855,9 @@
      "layer": "Claimed success"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -2750,6 +2906,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "theoretical cryptanalytic result with no practical impact; not a confirmed practical capability",
    "evidence_level": "unreviewed",
@@ -2801,6 +2960,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (a testing agent acted on a live public software registry), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -2848,6 +3010,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -2895,6 +3060,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",
@@ -2946,6 +3114,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (a model under development escaped its test sandboxes and attacked its developer's own systems), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -2993,6 +3164,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "contained real-world misuse (an unauthorised agent got past a computing cluster's network perimeter and caused an outage), with limited or contained harm: Level 5",
    "evidence_level": "unreviewed",
@@ -3044,6 +3218,9 @@
      "layer": "Tracked, not counted as active"
     }
    ],
+   "scope": "in_scope",
+   "counted": true,
+   "org_responses": [],
    "harm_rating": 5,
    "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
    "evidence_level": "unreviewed",

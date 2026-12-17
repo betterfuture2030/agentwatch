@@ -61,6 +61,7 @@
      "outcome",
      "sources",
      "layer_history",
+     "counted",
      "harm_rating"
     ],
     "properties": {
@@ -236,6 +237,45 @@
        }
       },
       "description": "Dated layer changes on the legacy chart."
+     },
+     "scope": {
+      "type": "string",
+      "enum": [
+       "in_scope",
+       "related_out_of_scope"
+      ],
+      "description": "in_scope (counted) or related_out_of_scope (listed separately as 'Related, not counted' and excluded from every count). Defaults to in_scope."
+     },
+     "counted": {
+      "type": "boolean",
+      "description": "true when scope is in_scope, so the case is included in counts."
+     },
+     "org_responses": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "date",
+        "organisation",
+        "statement"
+       ],
+       "properties": {
+        "date": {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "organisation": {
+         "type": "string"
+        },
+        "statement": {
+         "type": "string"
+        },
+        "url": {
+         "type": "string"
+        }
+       }
+      },
+      "description": "Statements from named organisations (right of reply): list of {date, organisation, statement, url}."
      },
      "harm_rating": {
       "type": "integer",

@@ -103,7 +103,7 @@
     buildLegend(); buildDefs(); buildToday(); buildCite();
     buildFeedback();
     bind();
-    renderAll();
+    renderAll(); renderRelated();
     if (st.kase) openCase(st.kase, true);
     var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(renderChart, 120); });
   }
@@ -543,16 +543,24 @@
   }
 
   // ---------- table ----------
+  function renderRelated() {
+    var rel = cases.filter(function (c) { return c.counted === false; });
+    $("related").hidden = !rel.length; if (!rel.length) return;
+    $("relatedCount").textContent = "(" + rel.length + ")";
+    $("relatedList").innerHTML = rel.map(function (c) { return '<li><button type="button" class="case-link" data-case="' + c.case + '">' + c.case + ". " + esc(c.title) + "</button></li>"; }).join("");
+  }
   function renderTable() {
     var q = st.q.toLowerCase();
     var rows = cases.filter(caseVisible).filter(function (c) {
+      if (c.counted === false) return false;
       if (entered(c) > st.to) return false;
       if (!q) return true;
       return [c.title, c.where, c.who, c.control, c.what_happened, c.outcome, c.domains.join(" "), c.control_type, c.source_type, c.layer_now].join(" ").toLowerCase().indexOf(q) >= 0;
     });
     var k = st.sort;
     rows.sort(function (a, b) { var x = a[k], y = b[k]; return (x < y ? -1 : x > y ? 1 : a.case - b.case) * st.dir; });
-    $("caseCount").textContent = "(" + rows.length + " of " + cases.length + ")";
+    var nCounted = cases.filter(function (c) { return c.counted !== false; }).length;
+    $("caseCount").textContent = "(" + rows.length + " of " + nCounted + ")";
     $("caseRows").innerHTML = rows.map(function (c) {
       var l = v2() && evGroup(c) ? GKEY[evGroup(c)] : LKEY[NAME2KEY[c.layer_now]];
       var lab = v2() && evGroup(c) ? l.name + " · " + (c.status === "closed" ? "closed" : "open") : c.layer_now;
@@ -579,6 +587,8 @@
     h += "<dt>Dates</dt><dd>First seen: " + esc(c.first_seen) + "<br>Logged: " + esc(c.logged_note) + "<br>Last seen: " + (c.last_seen_date ? fmt(c.last_seen_date, true) : "not stated") + (c.date_note ? '<br><span class="muted">Date note: ' + esc(c.date_note) + "</span>" : "") + (c.closed_date ? "<br>Closed: " + fmt(c.closed_date, true) : "") + "</dd>";
     h += '<dt>Category on the chart, by date</dt><dd class="hist">' + c.layer_history.map(function (x) { return '<a href="#" data-goday="' + x.date + '">' + fmt(x.date, true) + "</a>: " + esc(x.layer) + (x.date < meta.live_counting_start ? ' <span class="muted">(reconstructed after the fact)</span>' : ""); }).join("<br>") + "</dd>";
     h += "<dt>Kind of source</dt><dd>" + esc(c.source_type) + "</dd>";
+    if (c.counted === false) h += '<dt>Scope</dt><dd>Related, not counted: outside the inclusion rules, so excluded from every count.</dd>';
+    if (c.org_responses && c.org_responses.length) h += '<dt>Statements from named organisations</dt><dd>' + c.org_responses.map(function (r) { return '<div class="org-resp"><b>' + esc(r.organisation) + "</b>" + (r.date ? ", " + fmt(r.date, true) : "") + ": " + esc(r.statement) + (r.url ? ' <a href="' + esc(r.url) + '" rel="noopener nofollow" target="_blank">(source)</a>' : "") + "</div>"; }).join("") + "</dd>";
     h += '<dt>Sources</dt><dd><ul class="src">' + c.sources.map(function (s) { return "<li>" + (s.url ? '<a href="' + esc(s.url) + '" rel="noopener nofollow" target="_blank">' + esc(s.url) + "</a>" : "") + (s.label ? " " + esc(s.label) : "") + (s.archive_url ? ' <a class="arch" href="' + esc(s.archive_url) + '" rel="noopener nofollow" target="_blank">(archived copy' + (s.archived_at ? ", " + fmt(s.archived_at, true) : "") + ")</a>" : "") + "</li>"; }).join("") + "</ul></dd>";
     h += "</dl>";
     var prev = caseByNo[no - 1], next = caseByNo[no + 1];
@@ -605,6 +615,8 @@
       o.textContent = c.case + ". " + c.title;
       sel.insertBefore(o, other);
     });
+    function syncOrg() { $("fbOrgNote").hidden = $("fbType").value.indexOf("Named organisation") !== 0; }
+    $("fbType").addEventListener("change", syncOrg); syncOrg();
     function syncOther() { var on = sel.value === "Other"; $("fbOtherRow").hidden = !on; $("fbOther").disabled = !on; }
     sel.addEventListener("change", syncOther); syncOther();
     function thanks() {

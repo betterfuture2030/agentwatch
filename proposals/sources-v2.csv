@@ -1,3 +1,3 @@
-case,current_url,problem,proposed_action,reason,owner_decision
+case,current_url,problem,suggested_action,reason,owner_decision
 37,https://blog.talosintelligence.com/,Home page of a blog,"Replace with the URL of the Cisco Talos article cited in the label (""The Great Escape: Tradecraft…"", Nov 25, 2026)","The label names a specific article; the URL must point to it. The article URL was not verified from this environment, so it is not filled in.",
 5,https://www.rubyhack.ai/,Home page of a site,"Keep if the home page is itself the research write-up; otherwise replace with the article URL","The site appears to exist only for this write-up; owner to confirm.",

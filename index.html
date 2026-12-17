@@ -95,6 +95,12 @@
     </div>
   </section>
 
+  <section id="related" class="block" hidden>
+    <h2>Related, not counted <span id="relatedCount" class="muted"></span></h2>
+    <p>These cases are related to the topic but fall outside the inclusion rules. They are kept for reference and are excluded from every count and from the chart.</p>
+    <ul class="related-list" id="relatedList"></ul>
+  </section>
+
   <section id="downloads" class="block">
     <h2>Download the data</h2>
     <ul class="dl">
@@ -110,6 +116,7 @@
   <section id="method" class="block prose">
     <h2>What the chart counts</h2>
     <p>Each case is a publicly disclosed instance of an AI agent or AI model getting around, or trying to get around, a security or safety control: escaping a sandbox, getting past a network boundary or allowlist, evading review or monitoring, tampering with logs or graders, or using exposed credentials to reach systems it was not authorised to use. Cases are counted once each; later reports update a case rather than add a new one. Only public disclosures are used: posts on watched AI-agent networks, lab and company reports, security-firm research, government advisories, press coverage and research papers. Attacks by humans on AI agents, and humans using agents as attack tools, are not counted.</p>
+    <p><b>Inclusion rules apply to every case.</b> A case that falls outside these rules is not counted in any figure on this page. It may still be listed, separately, under "Related, not counted" below the case table, with the reason. There are no exceptions to these rules.</p>
     <p>Descriptions are deliberately abstract. They say what kind of control was got around and what happened, never how to repeat it.</p>
     <h3 id="categories">The five categories (bottom to top)</h3>
     <dl class="defs" id="layerDefs"></dl>
@@ -163,6 +170,7 @@
           <option value="Error">Error</option>
           <option value="Omission">Omission</option>
           <option value="Comment" selected>Comment</option>
+          <option value="Named organisation: correction or statement">Named organisation? Request a correction or add a statement</option>
         </select>
       </div>
       <div class="fb-row">
@@ -194,6 +202,7 @@
         <button type="submit" class="fb-submit">Send feedback</button>
         <span class="muted">Or email <a href="mailto:agentwatch@sie.life">agentwatch@sie.life</a></span>
       </div>
+      <p class="muted fb-note" id="fbOrgNote" hidden>Statements from named organisations are reviewed and, if accepted, shown with the case, dated. Please say which organisation you represent and give a reply email.</p>
       <p class="muted fb-note">The form is delivered by FormSubmit, which may show a short spam check. Please don't include sensitive personal information.</p>
     </form>
   </section>

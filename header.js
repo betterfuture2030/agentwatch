@@ -49,6 +49,8 @@
           '<li><a href="/#method">Methodology / spec</a></li>' +
           '<li><a href="/downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf">Specification (PDF)</a></li>' +
           '<li><a href="/#feedback">Feedback</a></li>' +
+          '<li><a href="/about">About</a></li>' +
+          '<li><a href="/corrections">Corrections</a></li>' +
           '<li><a href="' + GITHUB + '" rel="noopener">GitHub repo</a></li>' +
           '<li><a href="/LICENSE">License (CC BY 4.0 / MIT)</a></li>' +
         '</ul>' +

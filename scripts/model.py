@@ -125,6 +125,11 @@ CASE_FIELDS = [
     ("sources", "editorial", "Public sources: url and label. archive_url and archived_at are added by the build from "
                              "data/source-archive.json when a Wayback Machine copy exists."),
     ("layer_history", "editorial", "Dated layer changes on the legacy chart."),
+    ("scope", "editorial-new", "in_scope (counted) or related_out_of_scope (listed separately as 'Related, not counted' "
+                               "and excluded from every count). Defaults to in_scope."),
+    ("counted", "derived", "true when scope is in_scope, so the case is included in counts."),
+    ("org_responses", "editorial-new", "Statements from named organisations (right of reply): list of {date, organisation, "
+                                       "statement, url}."),
     ("harm_rating", "derived", "Reviewed ATCON harm rating (5 routine to 1 catastrophic), copied from data/threat-assessments.json."),
     ("harm_rating_basis", "derived", "Basis of the harm rating, copied from data/threat-assessments.json."),
     ("evidence_level", "editorial-new", "Strength of evidence: operator_acknowledged, third_party_verified, single_claim, "
@@ -206,6 +211,8 @@ def migrate_case(c, meta):
     c.setdefault("setting", UNREVIEWED)
     c.setdefault("severity", UNREVIEWED)
     c.setdefault("severity_rationale", "")
+    c.setdefault("scope", "in_scope")
+    c.setdefault("org_responses", [])
     return c
 
 
@@ -222,6 +229,7 @@ def derive_case(c, assess, archive):
     a = assess.get(c["case"])
     c["harm_rating"] = a["harm_rating"] if a else None
     c["harm_rating_basis"] = a["basis"] if a else ""
+    c["counted"] = c.get("scope", "in_scope") == "in_scope"
     for s in c["sources"]:
         s.pop("archive_url", None)
         s.pop("archived_at", None)
@@ -290,6 +298,9 @@ def field_schemas():
         "evidence_level": _enum(EVIDENCE_LEVELS),
         "evidence_history": {"type": "array", "items": {"type": "object", "required": ["date", "evidence_level"],
                              "properties": {"date": DATE, "evidence_level": _enum(EVIDENCE_LEVELS), "note": STR}}},
+        "scope": {"type": "string", "enum": keys(SCOPES)}, "counted": {"type": "boolean"},
+        "org_responses": {"type": "array", "items": {"type": "object", "required": ["date", "organisation", "statement"],
+                          "properties": {"date": DATE, "organisation": STR, "statement": STR, "url": STR}}},
         "setting": _enum(SETTINGS), "severity": _enum(SEVERITY), "severity_rationale": STR,
     }
 

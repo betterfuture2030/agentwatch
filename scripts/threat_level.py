@@ -294,6 +294,7 @@ NEW_COLS = [
     ("first_seen_precision", "first_seen_precision"), ("reconstructed_logged_date", "reconstructed_logged_date"),
     ("date_note", "date_note"), ("status", "status"), ("evidence_level", "evidence_level"), ("setting", "setting"),
     ("evidence_history", "evidence_history"), ("severity", "severity"), ("severity_rationale", "severity_rationale"),
+    ("scope", "scope"), ("counted", "counted"), ("org_responses", "org_responses"), ("source_archives", "source_archive_urls"),
 ]
 
 
@@ -444,6 +445,8 @@ def run(root=None):
         raise SystemExit("validation failed; outputs not written")
     write(meta, cases, rows)
     write_citation(meta)
+    import site_pages
+    site_pages.build(os.path.join(DATA, ".."), meta, cases, rows)
     write_checksums()
     return meta, cases, rows
 
