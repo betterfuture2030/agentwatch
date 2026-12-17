@@ -48,6 +48,8 @@ def apply(root, files, take_all=False, date=None, adopt=()):
                 if not col.startswith("proposed_"):
                     continue
                 field = col[len("proposed_"):]
+                if (val or "").strip() == "":
+                    continue  # this row proposes nothing for this field
                 if field in LIST_FIELDS:
                     val = [v.strip() for v in val.split(";") if v.strip()]
                 if field == "source_url":  # handled by the sources proposal, never applied automatically

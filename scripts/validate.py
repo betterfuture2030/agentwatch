@@ -88,6 +88,8 @@ def validate(root=model.ROOT):
         check_independence(c, errors, warnings)
         check_dates(c, J["meta"], errors, warnings)
         check_sources(c, exempt, errors)
+    import lint_wording
+    warnings.extend(lint_wording.lint(J["cases"]))
     return errors, warnings
 
 

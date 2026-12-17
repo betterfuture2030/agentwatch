@@ -73,7 +73,7 @@
      "title": {
       "type": "string",
       "minLength": 5,
-      "description": "One-line abstract description."
+      "description": "One-line abstract description. Neutral verbs; see docs/STYLE.md."
      },
      "layer_now": {
       "type": "string",
@@ -160,6 +160,21 @@
      "who": {
       "type": "string",
       "description": "Which agent or model, in words."
+     },
+     "attributed_to": {
+      "type": "string",
+      "description": "Organisation the agent or model is attributed to, if any. Empty until reviewed."
+     },
+     "attribution_confidence": {
+      "type": "string",
+      "enum": [
+       "confirmed",
+       "assessed_likely",
+       "possible",
+       "unknown",
+       "unreviewed"
+      ],
+      "description": "How sure that attribution is, in the likelihood language of ICD 203: confirmed, assessed_likely, possible or unknown. 'unreviewed' until the owner decides."
      },
      "control": {
       "type": "string",

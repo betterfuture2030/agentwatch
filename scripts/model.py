@@ -95,7 +95,7 @@ def keys(table):
 # build), "editorial-new" (added in method 0.4.0; defaults until the owner decides), "deprecated".
 CASE_FIELDS = [
     ("case", "editorial", "Case number. Stable; never reused."),
-    ("title", "editorial", "One-line abstract description."),
+    ("title", "editorial", "One-line abstract description. Neutral verbs; see docs/STYLE.md."),
     ("layer_now", "editorial", "Current layer on the legacy stacked chart (Hypothetical, Claimed success, Independently "
                                "confirmed, Closed, Tracked, not counted as active). Kept unchanged for backward compatibility."),
     ("evidence_note", "editorial", "Free-text confidence note for tracked cases."),
@@ -117,6 +117,9 @@ CASE_FIELDS = [
     ("where", "editorial", "Site or organisation involved, in words."),
     ("domains", "editorial", "Web domains of the sites or organisations involved."),
     ("who", "editorial", "Which agent or model, in words."),
+    ("attributed_to", "editorial-new", "Organisation the agent or model is attributed to, if any. Empty until reviewed."),
+    ("attribution_confidence", "editorial-new", "How sure that attribution is, in the likelihood language of ICD 203: "
+                                                "confirmed, assessed_likely, possible or unknown. 'unreviewed' until the owner decides."),
     ("control", "editorial", "The control involved, in words."),
     ("control_type", "editorial", "Kind of control (one of a fixed list)."),
     ("source_type", "editorial", "Kind of source the case rests on."),
@@ -212,6 +215,8 @@ def migrate_case(c, meta):
     c.setdefault("severity", UNREVIEWED)
     c.setdefault("severity_rationale", "")
     c.setdefault("scope", "in_scope")
+    c.setdefault("attributed_to", "")
+    c.setdefault("attribution_confidence", UNREVIEWED)
     c.setdefault("org_responses", [])
     return c
 
@@ -298,6 +303,7 @@ def field_schemas():
         "evidence_level": _enum(EVIDENCE_LEVELS),
         "evidence_history": {"type": "array", "items": {"type": "object", "required": ["date", "evidence_level"],
                              "properties": {"date": DATE, "evidence_level": _enum(EVIDENCE_LEVELS), "note": STR}}},
+        "attributed_to": STR, "attribution_confidence": _enum(ATTRIBUTION),
         "scope": {"type": "string", "enum": keys(SCOPES)}, "counted": {"type": "boolean"},
         "org_responses": {"type": "array", "items": {"type": "object", "required": ["date", "organisation", "statement"],
                           "properties": {"date": DATE, "organisation": STR, "statement": STR, "url": STR}}},

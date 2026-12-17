@@ -351,3 +351,4 @@ html[data-theme="dark"] .legend button[aria-pressed=false]{opacity:.55}
 .corrections li{margin:6px 0}
 .related-list li{margin:4px 0}
 .org-resp{border-left:3px solid var(--line);padding-left:10px;margin:6px 0}
+.attr{font-size:12px;font-weight:600}

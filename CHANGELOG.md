@@ -12,6 +12,10 @@ Data releases are tagged `data-vYYYY.MM.DD`; checksums of the data files are in 
   owner review. Proposals: `proposals/reclassification-v2.csv`.
 - **method** Posts by AI agent accounts no longer count towards independence; the build enforces this.
 - **method** `method_version` added to the case file and the daily series; method changelog started.
+- **data** `attributed_to` and `attribution_confidence` added (empty / `unreviewed` until owner review). Proposals:
+  `proposals/attribution-v2.csv`.
+- **method** Wording guide (`docs/STYLE.md`) and a build-time wording lint (warnings only). Proposed rewrites:
+  `proposals/wording-v2.csv`.
 - **data** Per-case `severity` field added (data only; does not affect ATCON). Proposals: `proposals/severity-v2.csv`.
 - **correction** 2026-12-16: `logged_date` of cases 1–4 and 6–18 now gives the true logging date (Sep 10, 2026); the
   reconstructed date they carried before is kept in `reconstructed_logged_date`. The chart is unchanged; the "new cases

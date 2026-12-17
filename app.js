@@ -26,6 +26,8 @@
   ];
   var EVK = {}, SETK = {}; EVIDENCE.forEach(function (e) { EVK[e.key] = e; }); SETTINGS.forEach(function (e) { SETK[e.key] = e; });
   function isConfirmedRealWorld(c) { return (c.evidence_level === "operator_acknowledged" || c.evidence_level === "third_party_verified") && (c.setting === "production_in_the_wild" || c.setting === "operator_internal"); }
+  var ATTR = { confirmed: "confirmed", assessed_likely: "assessed likely", possible: "possible", unknown: "unknown" };
+  function attribution(c) { return c.attributed_to && ATTR[c.attribution_confidence] ? c.attributed_to + " (attribution " + ATTR[c.attribution_confidence] + ")" : ""; }
   function v2() { return !!(meta && meta.evidence_model && meta.evidence_model.adopted); }
   // Evidence groups used to stack the chart once the evidence model is adopted (bottom -> top: most credible first).
   // Each series is the stock of OPEN threat vectors in that group; it falls when vectors are closed.
@@ -564,7 +566,7 @@
     $("caseRows").innerHTML = rows.map(function (c) {
       var l = v2() && evGroup(c) ? GKEY[evGroup(c)] : LKEY[NAME2KEY[c.layer_now]];
       var lab = v2() && evGroup(c) ? l.name + " · " + (c.status === "closed" ? "closed" : "open") : c.layer_now;
-      return '<tr data-case="' + c.case + '" tabindex="0"><td>' + c.case + "</td><td>" + esc(c.title) + '<div class="muted" style="font-size:12px">' + esc(c.domains.join(", ")) + '</div></td><td><span class="pill"><i style="background:' + l.color + '"></i>' + esc(lab) + '</span></td><td class="hide-s">' + esc(c.control_type) + '</td><td class="hide-s">' + esc(c.source_type) + "</td><td>" + fmt(c.logged_date, true) + "</td></tr>";
+      return '<tr data-case="' + c.case + '" tabindex="0"><td>' + c.case + "</td><td>" + esc(c.title) + (attribution(c) ? '<div class="attr">Attributed to ' + esc(attribution(c)) + "</div>" : "") + '<div class="muted" style="font-size:12px">' + esc(c.domains.join(", ")) + '</div></td><td><span class="pill"><i style="background:' + l.color + '"></i>' + esc(lab) + '</span></td><td class="hide-s">' + esc(c.control_type) + '</td><td class="hide-s">' + esc(c.source_type) + "</td><td>" + fmt(c.logged_date, true) + "</td></tr>";
     }).join("");
   }
 
@@ -580,7 +582,7 @@
     if (c.evidence_level && c.evidence_level !== "unreviewed") h += '<p class="ev-line">Evidence: <b>' + esc((EVK[c.evidence_level] || {}).name || c.evidence_level) + "</b>" + (c.setting && c.setting !== "unreviewed" ? " · Setting: <b>" + esc((SETK[c.setting] || {}).name || c.setting) + "</b>" : "") + (c.status && c.status !== "unreviewed" ? " · Status: <b>" + esc(c.status) + "</b>" : "") + "</p>";
     h += "<dl>";
     h += "<dt>Where (site or organisation)</dt><dd>" + esc(c.where) + (c.domains.length ? '<br><span class="muted">Domains: ' + c.domains.map(function (d) { return '<a href="https://' + esc(d) + '" rel="noopener nofollow" target="_blank">' + esc(d) + "</a>"; }).join(", ") + "</span>" : "") + "</dd>";
-    h += "<dt>Who</dt><dd>" + esc(c.who) + "</dd>";
+    h += "<dt>Who</dt><dd>" + esc(c.who) + (attribution(c) ? '<br><span class="attr">Attributed to ' + esc(attribution(c)) + "</span>" : "") + "</dd>";
     h += "<dt>Control involved</dt><dd>" + esc(c.control) + ' <span class="muted">(' + esc(c.control_type) + ")</span></dd>";
     h += "<dt>What happened</dt><dd>" + esc(c.what_happened) + "</dd>";
     h += "<dt>Outcome and status</dt><dd>" + esc(c.outcome) + "</dd>";
