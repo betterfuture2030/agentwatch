@@ -1,0 +1,34 @@
+name: Accessibility check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build the site (offline)
+        run: |
+          pip install openpyxl jsonschema
+          AGENTWATCH_OFFLINE=1 python3 scripts/threat_level.py
+      - name: Install checker (outside the repo, so the deployment is unchanged)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/a11y" playwright @axe-core/playwright
+          "$RUNNER_TEMP/a11y/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Serve and check
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/a11y_check.js http://localhost:8000

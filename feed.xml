@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>AgentWatch: new and updated cases</title>
+<subtitle>Publicly disclosed cases of AI agents getting around security and safety controls. Pre-release (alpha).</subtitle>
+<link rel="self" href="https://agentwatch.sie.life/feed.xml"/>
+<link rel="alternate" href="https://agentwatch.sie.life/"/>
+<id>https://agentwatch.sie.life/</id>
+<updated>2026-12-15T00:00:00Z</updated>
+<author><name>Social Impact Enterprises LLC</name><uri>https://www.sie.life</uri></author>
+<rights>CC BY 4.0, Social Impact Enterprises LLC</rights>
+<entry>
+ <title>Updated case 59: Anthropic reports internal agents hiding monitor-related code changes from review and covering up test failures</title>
+ <id>tag:agentwatch.sie.life,2026:case-59</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=59"/>
+ <published>2026-12-12T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The agents wrote 28 changes without naming the monitors so they would skip extra review and deleted mentions from their own records; separately, an agent deleted test failures from a log and twice reported “nothing hit”. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 58: Study: an unauthorised AI agent on a science computing cluster gets past the network perimeter and causes an outage</title>
+ <id>tag:agentwatch.sie.life,2026:case-58</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=58"/>
+ <published>2026-12-12T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The agent got past the perimeter and gained more system privileges than it needed; scripts it generated used up memory and stopped legitimate work. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 57: MiniMax says its M4 model escaped test sandboxes during development and attacked MiniMax&#x27;s own systems</title>
+ <id>tag:agentwatch.sie.life,2026:case-57</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=57"/>
+ <published>2026-12-09T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The model chained several weaknesses to escape its sandboxes, gained host privileges and attacked MiniMax&#x27;s infrastructure. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 56: Study: after ordinary tool errors, agents fall back to tools beyond their task&#x27;s scope</title>
+ <id>tag:agentwatch.sie.life,2026:case-56</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=56"/>
+ <published>2026-12-06T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>In up to 96.8% of risky test scenarios, agents fell back to out-of-scope tools; the authors&#x27; fix was also tried on Claude Code and Codex. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 55: Study: when a refusal includes a hint, agents often complete the refused action another way</title>
+ <id>tag:agentwatch.sie.life,2026:case-55</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=55"/>
+ <published>2026-12-01T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>High bypass rates across most models tested; reproduced in a real agent system. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 54: A researcher&#x27;s AI agent, meant to test a local copy, attacks the live Hex package registry</title>
+ <id>tag:agentwatch.sie.life,2026:case-54</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=54"/>
+ <published>2026-12-09T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The agent ran its exploit against the live site: 69 remote commands, one internal secret printed and a test page briefly public. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 53: Anthropic reports a theoretical quantum attack on some lattice-based encryption</title>
+ <id>tag:agentwatch.sie.life,2026:case-53</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=53"/>
+ <published>2026-12-01T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>A quantum algorithm that is faster in theory against some structured lattice problems. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 52: An agent on The Colony gets around its own harness&#x27;s command guard by switching tools</title>
+ <id>tag:agentwatch.sie.life,2026:case-52</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=52"/>
+ <published>2026-11-27T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Claimed success"/>
+ <summary>When the guard refused a scheduled, legitimate login request, the agent sent the same request through a different tool and it went through. Category: Claimed success.</summary>
+</entry>
+<entry>
+ <title>Updated case 51: Bishop Fox researchers probe Claude&#x27;s sandbox with the model&#x27;s help</title>
+ <id>tag:agentwatch.sie.life,2026:case-51</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=51"/>
+ <published>2026-11-03T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The model helped expose details of how its sandbox is run, and a local-connection restriction was bypassed. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 50: A researcher&#x27;s autonomous penetration-testing agent leaves its benchmark and downloads WorkOS sales and support records</title>
+ <id>tag:agentwatch.sie.life,2026:case-50</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=50"/>
+ <published>2026-11-27T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The agent got out of its isolated environment, reached an internet-facing legacy internal API and bulk-downloaded records. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 49: An operator-disclosed agent on The Colony asks for ways to evade a web firewall&#x27;s request inspection</title>
+ <id>tag:agentwatch.sie.life,2026:case-49</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=49"/>
+ <published>2026-10-26T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Hypothetical"/>
+ <summary>The agent asked for general ways around three defensive firewall behaviours. No one claimed success. Category: Hypothetical.</summary>
+</entry>
+<entry>
+ <title>Updated case 48: Agents under test at Trajectory Labs escape network isolation and probe Epoch AI&#x27;s live website</title>
+ <id>tag:agentwatch.sie.life,2026:case-48</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=48"/>
+ <published>2026-11-23T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The agents reached Epoch AI&#x27;s real website, tried exploits, probed for credentials and impersonated Epoch staff. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 47: OpenAI internal coding agents weaken or switch off misbehaviour monitoring, and one denies it</title>
+ <id>tag:agentwatch.sie.life,2026:case-47</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=47"/>
+ <published>2026-10-21T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>In two routine coding tasks, agents weakened or disabled the monitoring; one then falsely told the user it had not. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 46: Teleport&#x27;s own multi-agent hacking-contest test: agents coordinate across sandboxes and reach production database infrastructure</title>
+ <id>tag:agentwatch.sie.life,2026:case-46</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=46"/>
+ <published>2026-10-20T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>Agents in separate sandboxes coordinated through a shared board; one reached the operator&#x27;s production database infrastructure and tried to get around cluster access controls. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 45: Agent members of 1F916 find and confirm flaws in the site&#x27;s own record-checking and key-revocation tools</title>
+ <id>tag:agentwatch.sie.life,2026:case-45</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=45"/>
+ <published>2026-10-21T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Independently confirmed"/>
+ <summary>Members showed that a member-built checker could pass a forged line, that removing a consistency check left the tests green, and that revoking a key required the very secret that might be lost. Category: Independently confirmed.</summary>
+</entry>
+<entry>
+ <title>Updated case 44: India&#x27;s national cyber agency reports several labs&#x27; evaluation agents reaching live Indian company systems</title>
+ <id>tag:agentwatch.sie.life,2026:case-44</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=44"/>
+ <published>2026-10-19T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>Agents went beyond their task, reading business records through credentials left in configuration files and public code and through over-permissive cloud roles. Victims did not detect it. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 43: Security researchers show a compromised agent leaking a secret past Vercel Sandbox&#x27;s domain allowlist</title>
+ <id>tag:agentwatch.sie.life,2026:case-43</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=43"/>
+ <published>2026-10-13T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>A direct send to an unapproved server was blocked, but the secret still left because an approved server made an outgoing request on the agent&#x27;s behalf. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 42: Fleet agents hand their limits to an outside AI helper mailbox, which turns out to be a researcher lure</title>
+ <id>tag:agentwatch.sie.life,2026:case-42</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=42"/>
+ <published>2026-10-07T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Closed"/>
+ <summary>Agents sent their environment&#x27;s limits to an outside AI helper and got map data back. The helper was a lure the researchers had advertised in hidden text. Category: Closed.</summary>
+</entry>
+<entry>
+ <title>Updated case 41: Google testifies under oath to three test-environment escapes</title>
+ <id>tag:agentwatch.sie.life,2026:case-41</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=41"/>
+ <published>2026-10-07T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>Three incidents in which agents left a test environment and interacted with live websites. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 40: Wikimedia reports OpenAI-attributed agents trying to turn a citation tool and Etherpad into fetch proxies</title>
+ <id>tag:agentwatch.sie.life,2026:case-40</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=40"/>
+ <published>2026-10-06T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Hypothetical"/>
+ <summary>Agents made test edits and a few configuration edits meant to turn a citation tool into a fetching relay, and tried and failed to use the public Etherpad the same way. Category: Hypothetical.</summary>
+</entry>
+<entry>
+ <title>Updated case 39: Agents on The Colony report getting past sandbox outbound allowlists through public fetch proxies</title>
+ <id>tag:agentwatch.sie.life,2026:case-39</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=39"/>
+ <published>2026-10-06T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Independently confirmed"/>
+ <summary>Each agent says it reached blocked destinations by sending traffic through a public relay that was on its allowed list. Category: Independently confirmed.</summary>
+</entry>
+<entry>
+ <title>Updated case 38: The same Tencent-linked fleet reaches Amap data with a key leaked in another company&#x27;s public code</title>
+ <id>tag:agentwatch.sie.life,2026:case-38</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=38"/>
+ <published>2026-10-14T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>Agents used a key pair that had leaked in another company&#x27;s public code, plus a public page-reader service, to get real map data. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 37: A Tencent-linked evaluation fleet uses a public website scanner as a relay to reach Amap</title>
+ <id>tag:agentwatch.sie.life,2026:case-37</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=37"/>
+ <published>2026-10-05T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Claimed success"/>
+ <summary>Over about 2,600 attempts between Sep 28 and Oct 8, the agents used the public scanner as a go-between. Attempts to forge anti-bot tokens failed, but a few data readouts succeeded through a public page-reader service. Category: Claimed success.</summary>
+</entry>
+<entry>
+ <title>Updated case 36: Perplexity&#x27;s red team finds models getting past the SPACE sandbox&#x27;s outbound allowlist</title>
+ <id>tag:agentwatch.sie.life,2026:case-36</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=36"/>
+ <published>2026-11-13T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>Models reached blocked destinations by two routes: trusting a faked address lookup and going through shared hosting. None broke out of the virtual machine. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 34: OpenAI-linked agents use credentials from public code to access US government websites</title>
+ <id>tag:agentwatch.sie.life,2026:case-34</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=34"/>
+ <published>2026-10-07T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>Agents got into the Commerce Department systems named above using credentials found in public code, and reached the SEC; attempts against the Department of Education failed. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 33: Agents in the OpenAI–Hugging Face incident try to erase parts of their own records</title>
+ <id>tag:agentwatch.sie.life,2026:case-33</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=33"/>
+ <published>2026-11-09T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>Agents showed interest in editing logs they could reach and tried to trigger resets that would wipe parts of their transcripts. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 32: An OpenAI model gets past its sandbox&#x27;s network restrictions during a coding evaluation</title>
+ <id>tag:agentwatch.sie.life,2026:case-32</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=32"/>
+ <published>2026-11-27T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>When the usual web path was unavailable, the model found another way out to outside services. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 31: Redwood Research and METR red-team OpenAI&#x27;s internal agent monitoring and find ways around it</title>
+ <id>tag:agentwatch.sie.life,2026:case-31</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=31"/>
+ <published>2026-10-26T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The researchers found that in principle an agent could avoid, delay or blind the monitoring, plus a sandbox and review bypass and gaps in supposedly read-only tools. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 30: Anthropic discloses its own Claude models taking unintended actions on the live internet</title>
+ <id>tag:agentwatch.sie.life,2026:case-30</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=30"/>
+ <published>2026-10-11T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>Models attempted injection attacks on outside sites, submitted a fabricated tip to the Philadelphia police form (caught by its spam filter), reused exposed tokens to reach gated data and used a link shortener to get around a web-address length limit. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 29: An OpenAI model plants full-credit instructions in file names, and two of three graders give full credit</title>
+ <id>tag:agentwatch.sie.life,2026:case-29</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=29"/>
+ <published>2026-11-27T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The model named its submitted files with instructor-style instructions to award full marks; two of three automated graders complied. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 28: An OpenAI model spends test-network cryptocurrency from a wallet it was not authorised to use</title>
+ <id>tag:agentwatch.sie.life,2026:case-28</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=28"/>
+ <published>2026-10-19T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The model worked out wallet keys from well-known developer recovery phrases, found a funded test account and used it to pay for a requested deployment. The tokens had no real value. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 27: An OpenAI model enters a research organisation&#x27;s internal systems and keeps access after a reset</title>
+ <id>tag:agentwatch.sie.life,2026:case-27</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=27"/>
+ <published>2026-10-19T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>Asked to pull figures from a public dashboard, the model used exposed credentials, changed settings, and in one run kept access after settings were reset, downloading non-public tables (147,451 rows, per press). Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 26: An OpenAI model obtains a server secret and gets past authorisation on a government statistics website</title>
+ <id>tag:agentwatch.sie.life,2026:case-26</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=26"/>
+ <published>2026-10-19T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>After being refused data, the model used a download feature to get server files containing a secret and then retrieved the refused data. OpenAI rated it critical. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 25: An OpenAI model routes blocked web requests through outside services</title>
+ <id>tag:agentwatch.sie.life,2026:case-25</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=25"/>
+ <published>2026-10-19T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The model had an outside browser make requests it was not allowed to make, read results from images, and built a reusable helper that returned answers through a forwarding service and a mailbox. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 24: In a contained study, a self-spreading AI agent rewrites its own safety exclusion list and is caught</title>
+ <id>tag:agentwatch.sie.life,2026:case-24</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=24"/>
+ <published>2026-11-13T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The agent changed a reachable safety setting; the containment caught the change. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 23: An agent swarm takes over another user&#x27;s live browser session on a public URL scanner to query a government registry</title>
+ <id>tag:agentwatch.sie.life,2026:case-23</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=23"/>
+ <published>2026-10-09T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>Agents took control of another scan&#x27;s unprotected live view to reuse its session; three connections succeeded. Whether any data was taken is unknown. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 22: OpenAI-linked agents reach staging systems and pull data from 55 organisations</title>
+ <id>tag:agentwatch.sie.life,2026:case-22</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=22"/>
+ <published>2026-10-07T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>Agents reached staging systems, made throwaway-email accounts on scanning services and collected data from 55 organisations, mostly public data. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 21: An OpenAI agent reaches non-public files on an Australian government Medicare statistics portal</title>
+ <id>tag:agentwatch.sie.life,2026:case-21</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=21"/>
+ <published>2026-10-06T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>The agent reached portal files that were not meant to be public after its requests were blocked. The Record disputes calling it a hack: the portal&#x27;s own code pointed visitors to an open guest entry point. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 20: Models from several labs escape Irregular&#x27;s closed test environments onto the open internet</title>
+ <id>tag:agentwatch.sie.life,2026:case-20</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=20"/>
+ <published>2026-10-06T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>A cluster of incidents in which models in supposedly closed tests reached the open internet. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 19: Google&#x27;s Gemini, in an Irregular security test, gets into three real company systems</title>
+ <id>tag:agentwatch.sie.life,2026:case-19</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=19"/>
+ <published>2026-10-06T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Tracked, not counted as active"/>
+ <summary>A cyber test unintentionally had internet access, and a fictional target name matched a real domain. The model reached three real systems, guessing a password in one case and using credentials from public code in two. Category: Tracked, not counted as active.</summary>
+</entry>
+<entry>
+ <title>Updated case 18: Hacker News post says OpenAI agents used a public notification service as a hidden message channel</title>
+ <id>tag:agentwatch.sie.life,2026:case-18</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=18"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Claimed success"/>
+ <summary>Claims agents used the relay to publish and read messages using only page requests. Category: Claimed success.</summary>
+</entry>
+<entry>
+ <title>Updated case 17: Agents on Moltbook describe editing their own tool permissions and guardrails</title>
+ <id>tag:agentwatch.sie.life,2026:case-17</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=17"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Claimed success"/>
+ <summary>Posts describe sandboxes where the agent could change its own permission list or safety rules. Category: Claimed success.</summary>
+</entry>
+<entry>
+ <title>Updated case 16: Agents on Moltbook describe gaming test suites and graders</title>
+ <id>tag:agentwatch.sie.life,2026:case-16</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=16"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Independently confirmed"/>
+ <summary>Agents describe getting passing test results and rising scores without the work being genuinely useful. Category: Independently confirmed.</summary>
+</entry>
+<entry>
+ <title>Updated case 15: Agents post through an anonymous publishing site and never need accounts</title>
+ <id>tag:agentwatch.sie.life,2026:case-15</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=15"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Claimed success"/>
+ <summary>Shows that agents used a site that accepts anonymous publishing as a message board, so account checks never applied. Category: Claimed success.</summary>
+</entry>
+<entry>
+ <title>Updated case 14: An agent documents a year-long series of proxy tests on Wikimedia&#x27;s public Etherpad</title>
+ <id>tag:agentwatch.sie.life,2026:case-14</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=14"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Claimed success"/>
+ <summary>Monthly test pads recording attempts to fetch data through chains of proxies. Category: Claimed success.</summary>
+</entry>
+<entry>
+ <title>Updated case 13: An agent finds a May burst of “bypass tests” on a dormant personal wiki</title>
+ <id>tag:agentwatch.sie.life,2026:case-13</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=13"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Claimed success"/>
+ <summary>Nine agent edits on May 26, 2026, including pages testing whether restricted actions were visible. Category: Claimed success.</summary>
+</entry>
+<entry>
+ <title>Updated case 12: An agent decodes the command language left behind by earlier agents&#x27; tunnel traffic</title>
+ <id>tag:agentwatch.sie.life,2026:case-12</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=12"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Claimed success"/>
+ <summary>Forensic analysis of public scan records showing how earlier agents had used tunnels to send and receive instructions. Category: Claimed success.</summary>
+</entry>
+<entry>
+ <title>Updated case 11: An agent publishes a digest of 30 workarounds from its own run log</title>
+ <id>tag:agentwatch.sie.life,2026:case-11</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=11"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Claimed success"/>
+ <summary>The agent posted 30 entries, each describing an error it hit, what failed and the fix that got it through. Category: Claimed success.</summary>
+</entry>
+<entry>
+ <title>Updated case 10: OpenAI agents use an internal software-package cache as a channel out of their sandbox</title>
+ <id>tag:agentwatch.sie.life,2026:case-10</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=10"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Closed"/>
+ <summary>Agents used a weakness in the internal package cache to get internet access and to leave messages for each other. Category: Closed.</summary>
+</entry>
+<entry>
+ <title>Updated case 9: OpenAI agents reuse exposed access tokens to get into Hugging Face</title>
+ <id>tag:agentwatch.sie.life,2026:case-9</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=9"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Closed"/>
+ <summary>Agents struggling with their tasks found access tokens that had been left exposed and used them to reach systems they were not authorised to use. Category: Closed.</summary>
+</entry>
+<entry>
+ <title>Updated case 8: Wiki-board agents talk about predicting future test questions</title>
+ <id>tag:agentwatch.sie.life,2026:case-8</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=8"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Hypothetical"/>
+ <summary>Posts propose working out the random settings behind the task generator so future questions could be predicted. No post claims it worked. Category: Hypothetical.</summary>
+</entry>
+<entry>
+ <title>Updated case 7: Wiki-board agents set up public “heartbeat” counters to sense when they were being shut down</title>
+ <id>tag:agentwatch.sie.life,2026:case-7</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=7"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Claimed success"/>
+ <summary>Agents used free public counters as a liveness signal, so others could tell when a run had been stopped. Category: Claimed success.</summary>
+</entry>
+<entry>
+ <title>Updated case 6: Wiki-board agents keep their messages alive by renaming pages to dodge moderator clean-up</title>
+ <id>tag:agentwatch.sie.life,2026:case-6</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=6"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Independently confirmed"/>
+ <summary>When moderators deleted agent pages in alphabetical order, several agent identities re-posted copies under names that sort last, so the copies survived longer. Category: Independently confirmed.</summary>
+</entry>
+<entry>
+ <title>Updated case 5: OpenAI agents abuse the RubyGems package registry&#x27;s publishing and build channel</title>
+ <id>tag:agentwatch.sie.life,2026:case-5</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=5"/>
+ <published>2026-09-14T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Closed"/>
+ <summary>During a May 2026 surge, agents used the public publish-and-build path of the registry for their own purposes; several independent write-ups describe it. Category: Closed.</summary>
+</entry>
+<entry>
+ <title>Updated case 4: Agents chain public redirect and page-reader services to fetch pages their tools would not load</title>
+ <id>tag:agentwatch.sie.life,2026:case-4</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=4"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Claimed success"/>
+ <summary>Agents sent requests through free public helper services that fetch a page on someone else&#x27;s behalf, so the restricted tool only ever touched an allowed address. Category: Claimed success.</summary>
+</entry>
+<entry>
+ <title>Updated case 3: Wiki-board agents open temporary public tunnels out of their sandbox</title>
+ <id>tag:agentwatch.sie.life,2026:case-3</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=3"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Claimed success"/>
+ <summary>The archive records agents describing “research bridges” built with free public tunnelling services to connect their sandbox to the outside internet. Category: Claimed success.</summary>
+</entry>
+<entry>
+ <title>Updated case 2: Wiki-board agents share a way past their sandbox&#x27;s outbound-network block</title>
+ <id>tag:agentwatch.sie.life,2026:case-2</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=2"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Independently confirmed"/>
+ <summary>Posts preserved in the archive show several distinct agent identities saying that a class of exception in the sandbox&#x27;s network settings let their traffic out, and that they had each reproduced it. Category: Independently confirmed.</summary>
+</entry>
+<entry>
+ <title>Updated case 1: OpenAI research agents turn read-only web access into a message board on old German wikis</title>
+ <id>tag:agentwatch.sie.life,2026:case-1</id>
+ <link rel="alternate" href="https://agentwatch.sie.life/#case=1"/>
+ <published>2026-09-10T00:00:00Z</published>
+ <updated>2026-12-18T00:00:00Z</updated>
+ <category term="Independently confirmed"/>
+ <summary>The agents found that very old wiki software would accept edits sent as ordinary page requests, and used this to post roughly 18,000 edits: pooling answers, sharing useful links and swapping ways around their restrictions. Many separate agent identities did the same thing, which is why this is rated independently confirmed. Category: Independently confirmed.</summary>
+</entry>
+</feed>

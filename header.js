@@ -16,8 +16,8 @@
     '<div class="sh-inner">' +
       '<a class="sh-tile sh-logo" href="/" aria-label="AgentWatch home">' +
         '<img src="/assets/agentwatch-mark.svg" width="64" height="64" alt="AgentWatch home" decoding="async"></a>' +
-      '<a class="sh-tile sh-atcon" id="shAtcon" href="/atcon" aria-label="ATCON – Agentic Threat Readiness Condition">' +
-        '<span class="sh-atcon-k">ATCON</span><span class="sh-atcon-n" id="shAtconN">–</span></a>' +
+      '<a class="sh-tile sh-atcon" id="shAtcon" href="/atcon">' +
+        '<span class="sh-atcon-k">ATCON</span> <span class="sh-atcon-n" id="shAtconN">–</span><span class="sr-only" id="shAtconSr"> (Agentic Threat Readiness Condition)</span></a>' +
       '<div class="sh-brand"><a class="sh-title" href="/" aria-label="AgentWatch home">AgentWatch</a>' +
         '<span class="sh-sub">' + esc(SUBTITLE) + '</span></div>' +
       '<div class="sh-actions">' +
@@ -49,6 +49,9 @@
           '<li><a href="/#method">Methodology / spec</a></li>' +
           '<li><a href="/downloads/ai-agent-control-bypass-chart-spec-2026-12-15.pdf">Specification (PDF)</a></li>' +
           '<li><a href="/#feedback">Feedback</a></li>' +
+          '<li><a href="/about">About</a></li>' +
+          '<li><a href="/briefs/">Monthly briefs</a></li>' +
+          '<li><a href="/corrections">Corrections</a></li>' +
           '<li><a href="' + GITHUB + '" rel="noopener">GitHub repo</a></li>' +
           '<li><a href="/LICENSE">License (CC BY 4.0 / MIT)</a></li>' +
         '</ul>' +
@@ -79,11 +82,10 @@
       tile.style.borderColor = TCOL[lvl];
       tile.setAttribute("data-lvl", lvl);
       tile.classList.add("has-level");
-      tile.setAttribute("aria-label", "ATCON " + lvl + " – Agentic Threat Readiness Condition" + (d.threat_level_name ? " (" + d.threat_level_name + ")" : ""));
+      document.getElementById("shAtconSr").textContent = " (Agentic Threat Readiness Condition" + (d.threat_level_name ? ", " + d.threat_level_name : "") + ")";
       tile.title = "ATCON " + lvl + " · " + (d.threat_level_name || "");
     }).catch(function () {
       tile.classList.add("no-level");
-      tile.setAttribute("aria-label", "ATCON – Agentic Threat Readiness Condition");
     });
 
   // ---------- helpers for dialogs ----------

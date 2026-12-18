@@ -1,0 +1,31 @@
+{
+ "about": "Stable summary of the latest AgentWatch figures. Field names here are kept stable across releases.",
+ "as_of": "2026-12-15",
+ "method_version": "0.5.0",
+ "release_stage": "pre-release (alpha)",
+ "atcon": {
+  "level": 5,
+  "name": "Normal",
+  "reason": "ATCON 5 (Normal): no AI-adversary event on the scale of a national-security shock; the cases on record are routine chatter, demonstrations, studies and contained real-world misuse with limited or contained harm."
+ },
+ "counts": {
+  "active": 21,
+  "hypothetical": 3,
+  "claimed": 12,
+  "confirmed": 6,
+  "closed": 4,
+  "tracked": 33,
+  "all_time": 58
+ },
+ "new_cases_last_7_days": 4,
+ "files": {
+  "incidents.json": "https://agentwatch.sie.life/data/incidents.json",
+  "incidents.csv": "https://agentwatch.sie.life/data/incidents.csv",
+  "incidents.xlsx": "https://agentwatch.sie.life/data/incidents.xlsx",
+  "incidents.schema.json": "https://agentwatch.sie.life/data/incidents.schema.json",
+  "daily-series.json": "https://agentwatch.sie.life/data/daily-series.json",
+  "daily-series.csv": "https://agentwatch.sie.life/data/daily-series.csv",
+  "SHA256SUMS": "https://agentwatch.sie.life/data/SHA256SUMS"
+ },
+ "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), Social Impact Enterprises LLC"
+}

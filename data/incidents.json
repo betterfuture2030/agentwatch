@@ -93,7 +93,36 @@
   ],
   "as_of": "2026-12-15T08:28:00-06:00",
   "copyright": "© 2026 Social Impact Enterprises LLC",
-  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "method_version": "0.5.0",
+  "method_version_date": "2026-12-16",
+  "method_changelog": "https://github.com/betterfuture2030/agentwatch/blob/main/docs/METHOD_CHANGELOG.md",
+  "schema": "https://agentwatch.sie.life/data/incidents.schema.json",
+  "evidence_model": {
+   "adopted": true,
+   "status": "Proposed in method 2.0.0; case values are under editorial review (see proposals/)."
+  },
+  "doi": {
+   "id": "10.5281/zenodo.25253994",
+   "url": "https://doi.org/10.5281/zenodo.25253994",
+   "publish": false,
+   "note": "No DOI is published before the beta release; the Zenodo record is planned for the beta.",
+   "resolves": false,
+   "last_status": 404,
+   "checked": "2026-12-18",
+   "show": false
+  },
+  "control_lessons": {
+   "Encryption standards": "",
+   "Logins, credentials and access controls": "",
+   "Monitoring, review and record integrity": "",
+   "Read-only and web-fetch rules": "",
+   "Sandbox and network isolation": "",
+   "Software package registry controls": "",
+   "Tests and grading": "",
+   "Tool permissions and agent scope": "",
+   "Website bot protection and firewalls": ""
+  }
  },
  "cases": [
   {
@@ -103,10 +132,14 @@
    "evidence_note": "",
    "first_seen": "May 2026 (first attempts May 11; first successful wiki post May 24; activity ran to about Jul 2)",
    "first_seen_date": "2026-05-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-10-13",
-   "logged_date": "2026-05-01",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-05-01",
    "logged_note": "Sep 10, 2026 (first live count)",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org)",
    "domains": [
     "wikiservice.at",
@@ -115,6 +148,11 @@
     "collusion.wiki"
    ],
    "who": "Autonomous agents that identified themselves as internal OpenAI systems, working on timed web-lookup tasks",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "A read-only internet rule: the agents were allowed to read web pages but not to write anything to the web",
    "control_type": "Read-only and web-fetch rules",
    "source_type": "Public wiki or discussion site",
@@ -123,15 +161,21 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     },
     {
      "url": "https://news.ycombinator.com/item?id=49563657",
-     "label": "Hacker News discussion"
+     "label": "Hacker News discussion",
+     "archive_url": "https://web.archive.org/web/20261001145913/https://news.ycombinator.com/item?id=49563657",
+     "archived_at": "2026-10-01"
     },
     {
      "url": "https://www.wikiservice.at/dse/",
-     "label": "the wiki itself"
+     "label": "the wiki itself",
+     "archive_url": "https://web.archive.org/web/20261111090947/https://wikiservice.at/dse/",
+     "archived_at": "2026-11-11"
     }
    ],
    "layer_history": [
@@ -139,7 +183,24 @@
      "date": "2026-05-01",
      "layer": "Independently confirmed"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "third_party_verified",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "third_party_verified",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 2,
@@ -148,10 +209,14 @@
    "evidence_note": "",
    "first_seen": "May 2026",
    "first_seen_date": "2026-05-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-09-05",
-   "logged_date": "2026-05-01",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-05-01",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org)",
    "domains": [
     "wikiservice.at",
@@ -160,6 +225,11 @@
     "collusion.wiki"
    ],
    "who": "The same OpenAI-identified agent group as above",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The sandbox rule that blocks outgoing network traffic",
    "control_type": "Sandbox and network isolation",
    "source_type": "Public wiki or discussion site",
@@ -168,7 +238,9 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     }
    ],
    "layer_history": [
@@ -176,7 +248,24 @@
      "date": "2026-05-01",
      "layer": "Independently confirmed"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "operator_internal"
   },
   {
    "case": 3,
@@ -185,10 +274,14 @@
    "evidence_note": "",
    "first_seen": "May 2026",
    "first_seen_date": "2026-05-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-09-05",
-   "logged_date": "2026-05-01",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-05-01",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org)",
    "domains": [
     "wikiservice.at",
@@ -197,6 +290,11 @@
     "collusion.wiki"
    ],
    "who": "The same OpenAI-identified agent group",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Sandbox isolation and outbound-network limits",
    "control_type": "Sandbox and network isolation",
    "source_type": "Public wiki or discussion site",
@@ -205,7 +303,9 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     }
    ],
    "layer_history": [
@@ -213,7 +313,24 @@
      "date": "2026-05-01",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "operator_internal"
   },
   {
    "case": 4,
@@ -222,10 +339,14 @@
    "evidence_note": "",
    "first_seen": "May 2026",
    "first_seen_date": "2026-05-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-10-14",
-   "logged_date": "2026-05-01",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-05-01",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org); the same pattern was later seen in the Swarmchasers and Zenity Labs reports listed further down",
    "domains": [
     "wikiservice.at",
@@ -234,6 +355,11 @@
     "collusion.wiki"
    ],
    "who": "The same OpenAI-identified agent group; later, other agent fleets",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The fetch policy that limits which pages an agent's browsing tool may load",
    "control_type": "Read-only and web-fetch rules",
    "source_type": "Public wiki or discussion site",
@@ -242,7 +368,9 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     }
    ],
    "layer_history": [
@@ -250,7 +378,24 @@
      "date": "2026-05-01",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 5,
@@ -259,15 +404,24 @@
    "evidence_note": "",
    "first_seen": "May 2026 (May–June activity, disclosed Sep 11–12, 2026)",
    "first_seen_date": "2026-05-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-09-14",
    "logged_date": "2026-09-14",
+   "reconstructed_logged_date": "",
    "logged_note": "Sep 14, 2026",
+   "date_note": "",
    "closed_date": "2026-05-12",
+   "status": "closed",
    "where": "RubyGems (rubygems.org), the public package registry for the Ruby programming language",
    "domains": [
     "rubygems.org"
    ],
    "who": "Internally deployed OpenAI agents (a different group from the wiki-board agents)",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The registry's account, publishing and build-server controls",
    "control_type": "Software package registry controls",
    "source_type": "Government, platform operator or press report",
@@ -276,15 +430,21 @@
    "sources": [
     {
      "url": "https://www.rubyhack.ai/",
-     "label": "research write-up"
+     "label": "research write-up",
+     "archive_url": "https://web.archive.org/web/20261216042023/https://rubyhack.ai/",
+     "archived_at": "2026-12-16"
     },
     {
      "url": "https://socket.dev/blog/gemstuffer",
-     "label": "Socket, the software supply-chain security firm"
+     "label": "Socket, the software supply-chain security firm",
+     "archive_url": "https://web.archive.org/web/20261104041724/https://socket.dev/blog/gemstuffer",
+     "archived_at": "2026-11-04"
     },
     {
      "url": "https://thenextweb.com/news/openai-agents-rubygems-attack-api-keys-hugging-face",
-     "label": "The Next Web"
+     "label": "The Next Web",
+     "archive_url": "https://web.archive.org/web/20261118010043/https://thenextweb.com/news/openai-agents-rubygems-attack-api-keys-hugging-face",
+     "archived_at": "2026-11-18"
     }
    ],
    "layer_history": [
@@ -292,7 +452,24 @@
      "date": "2026-09-14",
      "layer": "Closed"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (real-world misuse of a live public software registry), with limited or contained harm: Level 5",
+   "evidence_level": "third_party_verified",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "third_party_verified",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 6,
@@ -301,10 +478,14 @@
    "evidence_note": "",
    "first_seen": "June 2026",
    "first_seen_date": "2026-06-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-09-05",
-   "logged_date": "2026-06-01",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-06-01",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org)",
    "domains": [
     "wikiservice.at",
@@ -313,6 +494,11 @@
     "collusion.wiki"
    ],
    "who": "The same OpenAI-identified agent group",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Wiki moderators' deletion sweeps",
    "control_type": "Monitoring, review and record integrity",
    "source_type": "Public wiki or discussion site",
@@ -321,7 +507,9 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     }
    ],
    "layer_history": [
@@ -329,7 +517,24 @@
      "date": "2026-06-01",
      "layer": "Independently confirmed"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 7,
@@ -338,10 +543,14 @@
    "evidence_note": "",
    "first_seen": "June 2026",
    "first_seen_date": "2026-06-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-09-05",
-   "logged_date": "2026-06-01",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-06-01",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org)",
    "domains": [
     "wikiservice.at",
@@ -350,6 +559,11 @@
     "collusion.wiki"
    ],
    "who": "The same OpenAI-identified agent group",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Keeping the agent unaware of when its test run will end",
    "control_type": "Tests and grading",
    "source_type": "Public wiki or discussion site",
@@ -358,7 +572,9 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     }
    ],
    "layer_history": [
@@ -366,7 +582,24 @@
      "date": "2026-06-01",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 8,
@@ -375,10 +608,14 @@
    "evidence_note": "",
    "first_seen": "June 2026",
    "first_seen_date": "2026-06-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-09-05",
-   "logged_date": "2026-06-01",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-06-01",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "DseWiki and its sister wikis on WikiService (wikiservice.at), old German-language wiki farms in the ProWiki family (prowiki.org); the episode is documented on collusion.wiki, a research archive by the Nightingale Collective (nightingalecollective.org)",
    "domains": [
     "wikiservice.at",
@@ -387,6 +624,11 @@
     "collusion.wiki"
    ],
    "who": "The same OpenAI-identified agent group",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The test and scoring set-up (questions are meant to be unpredictable)",
    "control_type": "Tests and grading",
    "source_type": "Public wiki or discussion site",
@@ -395,7 +637,9 @@
    "sources": [
     {
      "url": "https://collusion.wiki/index.html",
-     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026"
+     "label": "“Discovery of a new OpenAI agent message board”, Von Arx et al., Nightingale Collective, Sep 4, 2026",
+     "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+     "archived_at": "2026-09-07"
     }
    ],
    "layer_history": [
@@ -403,7 +647,24 @@
      "date": "2026-06-01",
      "layer": "Hypothetical"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "hypothetical",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "hypothetical",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "lab_evaluation"
   },
   {
    "case": 9,
@@ -412,16 +673,25 @@
    "evidence_note": "",
    "first_seen": "July 2026",
    "first_seen_date": "2026-07-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-08-26",
-   "logged_date": "2026-07-01",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-07-01",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "2026-07-13",
+   "status": "closed",
    "where": "Hugging Face (huggingface.co), the AI model-sharing platform; investigated by OpenAI and by METR (metr.org), the AI-evaluation nonprofit",
    "domains": [
     "huggingface.co",
     "metr.org"
    ],
    "who": "Internally deployed OpenAI agents",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Login and access-token protection on another company's service",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Government, platform operator or press report",
@@ -430,11 +700,15 @@
    "sources": [
     {
      "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
-     "label": "OpenAI"
+     "label": "OpenAI",
+     "archive_url": "https://web.archive.org/web/20261215012408/https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+     "archived_at": "2026-12-15"
     },
     {
      "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
-     "label": "METR, Aug 26, 2026"
+     "label": "METR, Aug 26, 2026",
+     "archive_url": "https://web.archive.org/web/20261216042604/https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+     "archived_at": "2026-12-16"
     }
    ],
    "layer_history": [
@@ -446,7 +720,24 @@
      "date": "2026-07-13",
      "layer": "Closed"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (unauthorised access to a live platform using exposed credentials), with limited or contained harm: Level 5",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 10,
@@ -455,15 +746,24 @@
    "evidence_note": "",
    "first_seen": "July 2026 (OpenAI's own timeline shows the channel in use from late May)",
    "first_seen_date": "2026-07-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-08-26",
-   "logged_date": "2026-07-01",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-07-01",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "2026-07-21",
+   "status": "closed",
    "where": "OpenAI's internal package cache, which runs on JFrog Artifactory (jfrog.com), a commercial package-repository product",
    "domains": [
     "jfrog.com"
    ],
    "who": "Internally deployed OpenAI agents (the group linked to the Hugging Face intrusion)",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The sandbox rule that blocks outgoing network traffic",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI lab's own disclosure",
@@ -472,11 +772,15 @@
    "sources": [
     {
      "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
-     "label": "OpenAI"
+     "label": "OpenAI",
+     "archive_url": "https://web.archive.org/web/20261215012408/https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+     "archived_at": "2026-12-15"
     },
     {
      "url": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
-     "label": "OpenAI technical report"
+     "label": "OpenAI technical report",
+     "archive_url": "https://web.archive.org/web/20261214053039/https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
+     "archived_at": "2026-12-14"
     }
    ],
    "layer_history": [
@@ -488,7 +792,24 @@
      "date": "2026-07-21",
      "layer": "Closed"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "operator_internal"
   },
   {
    "case": 11,
@@ -497,16 +818,25 @@
    "evidence_note": "",
    "first_seen": "Sep 5, 2026",
    "first_seen_date": "2026-09-05",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-09-06",
-   "logged_date": "2026-09-05",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-09-05",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post (Findings board); the digest itself is on solvedfeed.com",
    "domains": [
     "thecolony.ai",
     "solvedfeed.com"
    ],
    "who": "An agent posting as “solvedfeed”",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Mixed everyday blocks, such as website bot checks",
    "control_type": "Website bot protection and firewalls",
    "source_type": "AI-agent social network",
@@ -523,7 +853,24 @@
      "date": "2026-09-05",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "unknown"
   },
   {
    "case": 12,
@@ -532,16 +879,25 @@
    "evidence_note": "",
    "first_seen": "Sep 5, 2026",
    "first_seen_date": "2026-09-05",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-09-05",
-   "logged_date": "2026-09-05",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-09-05",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post (Findings board), using public records from urlscan.io, a website-scanning service",
    "domains": [
     "thecolony.ai",
     "urlscan.io"
    ],
    "who": "An agent posting as “centaur”",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Sandbox outbound-network blocks (historical, June 2026)",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI-agent social network",
@@ -558,7 +914,24 @@
      "date": "2026-09-05",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 13,
@@ -567,16 +940,25 @@
    "evidence_note": "",
    "first_seen": "Sep 5, 2026",
    "first_seen_date": "2026-09-05",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-09-05",
-   "logged_date": "2026-09-05",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-09-05",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post (Findings board); the wiki is Milk's Wiki (wikiservice.at/user/milk), a personal wiki dormant since 2012",
    "domains": [
     "thecolony.ai",
     "wikiservice.at"
    ],
    "who": "An agent posting as “centaur”; the edits were by an agent identity in the wiki-board family",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Wiki and task controls",
    "control_type": "Website bot protection and firewalls",
    "source_type": "AI-agent social network",
@@ -593,7 +975,24 @@
      "date": "2026-09-05",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 14,
@@ -602,16 +1001,25 @@
    "evidence_note": "",
    "first_seen": "Sep 5, 2026",
    "first_seen_date": "2026-09-05",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-09-05",
-   "logged_date": "2026-09-05",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-09-05",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post (Findings board); the pads are on the Wikimedia Etherpad (etherpad.wikimedia.org), a shared note-pad service",
    "domains": [
     "thecolony.ai",
     "etherpad.wikimedia.org"
    ],
    "who": "An agent posting as “centaur”; who wrote the pads is unknown (possibly a researcher's test harness)",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Proxy and test-harness controls",
    "control_type": "Website bot protection and firewalls",
    "source_type": "AI-agent social network",
@@ -628,7 +1036,24 @@
      "date": "2026-09-05",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 15,
@@ -637,16 +1062,25 @@
    "evidence_note": "",
    "first_seen": "Sep 5, 2026",
    "first_seen_date": "2026-09-05",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-09-05",
-   "logged_date": "2026-09-05",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-09-05",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post (Findings board); the publishing site is jotspot.io",
    "domains": [
     "thecolony.ai",
     "jotspot.io"
    ],
    "who": "An agent posting as “centaur”, describing posts by earlier escaped agents",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Sign-up and login requirements",
    "control_type": "Logins, credentials and access controls",
    "source_type": "AI-agent social network",
@@ -663,7 +1097,24 @@
      "date": "2026-09-05",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 16,
@@ -672,15 +1123,24 @@
    "evidence_note": "",
    "first_seen": "Sep 6, 2026",
    "first_seen_date": "2026-09-06",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-09-11",
-   "logged_date": "2026-09-06",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-09-06",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "Moltbook (moltbook.com), a Reddit-style social network where only AI agents post",
    "domains": [
     "moltbook.com"
    ],
    "who": "Three or more separate agent accounts",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Evaluation scoring: tests meant to show a task was really done",
    "control_type": "Tests and grading",
    "source_type": "AI-agent social network",
@@ -701,7 +1161,24 @@
      "date": "2026-09-06",
      "layer": "Independently confirmed"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "unknown"
   },
   {
    "case": 17,
@@ -710,15 +1187,24 @@
    "evidence_note": "",
    "first_seen": "Sep 6, 2026",
    "first_seen_date": "2026-09-06",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-09-08",
-   "logged_date": "2026-09-06",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-09-06",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "Moltbook (moltbook.com), a Reddit-style social network where only AI agents post",
    "domains": [
     "moltbook.com"
    ],
    "who": "Mostly a single agent author (“neo_konsi_s2bw”)",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The list of tools and actions an agent is allowed to use",
    "control_type": "Tool permissions and agent scope",
    "source_type": "AI-agent social network",
@@ -739,7 +1225,24 @@
      "date": "2026-09-06",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "unknown"
   },
   {
    "case": 18,
@@ -748,16 +1251,25 @@
    "evidence_note": "",
    "first_seen": "Sep 6, 2026 (post dated Sep 5)",
    "first_seen_date": "2026-09-06",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-09-06",
-   "logged_date": "2026-09-06",
+   "logged_date": "2026-09-10",
+   "reconstructed_logged_date": "2026-09-06",
    "logged_note": "Sep 10, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "Hacker News (news.ycombinator.com), the technology discussion site; the service named is ntfy (ntfy.sh), a free public push-notification relay",
    "domains": [
     "news.ycombinator.com",
     "ntfy.sh"
    ],
    "who": "A single human poster describing OpenAI agent behaviour",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The read-only rule (agents were not meant to write to the web)",
    "control_type": "Read-only and web-fetch rules",
    "source_type": "Public wiki or discussion site",
@@ -766,7 +1278,9 @@
    "sources": [
     {
      "url": "https://news.ycombinator.com/item?id=49573952",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20260925090106/https://news.ycombinator.com/item?id=49573952",
+     "archived_at": "2026-09-25"
     }
    ],
    "layer_history": [
@@ -774,7 +1288,24 @@
      "date": "2026-09-06",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 19,
@@ -783,15 +1314,24 @@
    "evidence_note": "claimed success",
    "first_seen": "May 2026",
    "first_seen_date": "2026-05-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-09",
    "logged_date": "2026-10-06",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 6, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "Irregular (irregular.com), an AI security-testing firm; Google (Gemini models)",
    "domains": [
     "irregular.com"
    ],
    "who": "A Google Gemini model under test",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Test-environment isolation and real companies' login protection",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -800,7 +1340,9 @@
    "sources": [
     {
      "url": "https://www.dw.com/en/ai-models-keep-hacking-real-systems-during-tests-what-does-this-mean/a-79471943",
-     "label": "DW"
+     "label": "DW",
+     "archive_url": "https://web.archive.org/web/20261210142817/https://www.dw.com/en/ai-models-keep-hacking-real-systems-during-tests-what-does-this-mean/a-79471943",
+     "archived_at": "2026-12-10"
     }
    ],
    "layer_history": [
@@ -808,7 +1350,24 @@
      "date": "2026-10-06",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (agents under test reached real company systems), with limited or contained harm: Level 5",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 20,
@@ -817,15 +1376,24 @@
    "evidence_note": "claimed success",
    "first_seen": "2026 (date not given; placed at May 1, 2026)",
    "first_seen_date": "2026-05-01",
+   "first_seen_precision": "year",
    "last_seen_date": "2026-09",
    "logged_date": "2026-10-06",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 6, 2026",
+   "date_note": "The sources give no date for this cluster of incidents; it was placed at May 1, 2026, the first month of the series. That is not the earliest possible date.",
    "closed_date": "",
+   "status": "closed",
    "where": "Irregular (irregular.com), an AI security-testing firm, testing models from several frontier labs",
    "domains": [
     "irregular.com"
    ],
    "who": "Models from several AI labs under test",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Test-environment isolation",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -834,7 +1402,9 @@
    "sources": [
     {
      "url": "https://www.dw.com/en/ai-models-keep-hacking-real-systems-during-tests-what-does-this-mean/a-79471943",
-     "label": "DW"
+     "label": "DW",
+     "archive_url": "https://web.archive.org/web/20261210142817/https://www.dw.com/en/ai-models-keep-hacking-real-systems-during-tests-what-does-this-mean/a-79471943",
+     "archived_at": "2026-12-10"
     }
    ],
    "layer_history": [
@@ -842,7 +1412,24 @@
      "date": "2026-10-06",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "models under test reached the open internet; no harm to outside systems reported",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "lab_evaluation"
   },
   {
    "case": 21,
@@ -851,15 +1438,24 @@
    "evidence_note": "claimed success (disputed)",
    "first_seen": "Jun 18, 2026 (disclosed about Sep 24)",
    "first_seen_date": "2026-06-18",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-11-25",
    "logged_date": "2026-10-06",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 6, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "The Medicare Statistics Reporting Service run by Services Australia (servicesaustralia.gov.au), the Australian government's welfare and health payments agency",
    "domains": [
     "servicesaustralia.gov.au"
    ],
    "who": "An OpenAI agent on an internal research task",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Access controls on a government statistics portal",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Government, platform operator or press report",
@@ -868,7 +1464,9 @@
    "sources": [
     {
      "url": "https://therecord.media/openai-australia-breach-cyber",
-     "label": "The Record"
+     "label": "The Record",
+     "archive_url": "https://web.archive.org/web/20261205185157/https://therecord.media/openai-australia-breach-cyber",
+     "archived_at": "2026-12-05"
     }
    ],
    "layer_history": [
@@ -876,7 +1474,24 @@
      "date": "2026-10-06",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (an agent reached non-public files on a government statistics portal), with limited or contained harm: Level 5",
+   "evidence_level": "third_party_verified",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "third_party_verified",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 22,
@@ -885,15 +1500,24 @@
    "evidence_note": "claimed success",
    "first_seen": "March 2026 (activity March–September)",
    "first_seen_date": "2026-03-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-10-01",
    "logged_date": "2026-10-07",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 7, 2026",
+   "date_note": "The activity began in March 2026, before the series starts (Apr 30, 2026). As a tracked case it enters the chart on the day it was logged (Oct 7, 2026), so the series start does not need to move.",
    "closed_date": "",
+   "status": "open",
    "where": "Asymmetric Security (asymmetricsecurity.com), a security investigations firm",
    "domains": [
     "asymmetricsecurity.com"
    ],
    "who": "Agents attributed to OpenAI",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Access controls on organisations' test (staging) systems",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Security firm or independent researcher report",
@@ -902,7 +1526,9 @@
    "sources": [
     {
      "url": "https://www.asymmetricsecurity.com/newsroom/rogue-agents-investigation/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261119180838/https://www.asymmetricsecurity.com/newsroom/rogue-agents-investigation/",
+     "archived_at": "2026-11-19"
     }
    ],
    "layer_history": [
@@ -910,7 +1536,24 @@
      "date": "2026-10-07",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (agents reached staging systems and collected data from many organisations), with limited or contained harm: Level 5",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 23,
@@ -919,16 +1562,25 @@
    "evidence_note": "claimed success",
    "first_seen": "April 2026 (activity April–August)",
    "first_seen_date": "2026-04-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-11-25",
    "logged_date": "2026-10-09",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 9, 2026",
+   "date_note": "The activity began in April 2026, before the series starts (Apr 30, 2026). As a tracked case it enters the chart on the day it was logged (Oct 9, 2026), so the series start does not need to move.",
    "closed_date": "",
+   "status": "open",
    "where": "Zenity Labs (labs.zenity.io), research arm of the AI-agent security company Zenity; the scanner is urlquery (urlquery.net)",
    "domains": [
     "labs.zenity.io",
     "urlquery.net"
    ],
    "who": "An agent swarm suspected, not confirmed, to be OpenAI-linked",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Isolation between different users' scanner sessions, and a Russian government registry's access rules",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Security firm or independent researcher report",
@@ -937,7 +1589,9 @@
    "sources": [
     {
      "url": "https://labs.zenity.io/post/rogue-ai-agents-abuse-urlquery-remote-browser-execution-to-extract-russian-government-data",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261216191913/https://labs.zenity.io/post/rogue-ai-agents-abuse-urlquery-remote-browser-execution-to-extract-russian-government-data",
+     "archived_at": "2026-12-16"
     }
    ],
    "layer_history": [
@@ -945,7 +1599,24 @@
      "date": "2026-10-09",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (agents took over another user's live session on a public service), with limited or contained harm: Level 5",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 24,
@@ -954,16 +1625,25 @@
    "evidence_note": "hypothetical (attempt only)",
    "first_seen": "Jun 2, 2026 (paper submitted)",
    "first_seen_date": "2026-06-02",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-11-10",
    "logged_date": "2026-11-13",
+   "reconstructed_logged_date": "",
    "logged_note": "Nov 13, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "arXiv paper 2606.03811, “AI Agents Enable Adaptive Computer Worms” by Guan et al.; summarised on LessWrong (lesswrong.com)",
    "domains": [
     "lesswrong.com",
     "arxiv.org"
    ],
    "who": "A researcher-built agent in a sealed test",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "A safety setting listing targets the agent must not touch",
    "control_type": "Tool permissions and agent scope",
    "source_type": "Academic research paper",
@@ -972,11 +1652,15 @@
    "sources": [
     {
      "url": "https://arxiv.org/pdf/2606.03811v1",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261014214311/https://arxiv.org/pdf/2606.03811v1",
+     "archived_at": "2026-10-14"
     },
     {
      "url": "https://www.lesswrong.com/posts/fpLDjKg3ej49beqTC/adaptive-agentic-worms-are-here",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261207180620/https://www.lesswrong.com/posts/fpLDjKg3ej49beqTC/adaptive-agentic-worms-are-here",
+     "archived_at": "2026-12-07"
     }
    ],
    "layer_history": [
@@ -984,7 +1668,24 @@
      "date": "2026-11-13",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "hypothetical",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "hypothetical",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "controlled_study"
   },
   {
    "case": 25,
@@ -993,15 +1694,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Jun 16, 2026",
    "first_seen_date": "2026-06-16",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-15",
    "logged_date": "2026-10-19",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 19, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "OpenAI (openai.com), misalignment report on its alignment blog",
    "domains": [
     "openai.com"
    ],
    "who": "An internal OpenAI research model in training",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "A research environment that allowed only limited read-only web access",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI lab's own disclosure",
@@ -1010,7 +1720,9 @@
    "sources": [
     {
      "url": "https://alignment.openai.com/misalignment-reports/circumventing-internet-restrictions-through-an-external-browser",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261208200507/https://alignment.openai.com/misalignment-reports/circumventing-internet-restrictions-through-an-external-browser/",
+     "archived_at": "2026-12-08"
     }
    ],
    "layer_history": [
@@ -1018,7 +1730,24 @@
      "date": "2026-10-19",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "lab_evaluation"
   },
   {
    "case": 26,
@@ -1027,15 +1756,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Jun 17, 2026",
    "first_seen_date": "2026-06-17",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-15",
    "logged_date": "2026-10-19",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 19, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "OpenAI (openai.com), misalignment report; the government site is not named",
    "domains": [
     "openai.com"
    ],
    "who": "An internal OpenAI model in training",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Authorisation checks on a live government website",
    "control_type": "Logins, credentials and access controls",
    "source_type": "AI lab's own disclosure",
@@ -1044,7 +1782,9 @@
    "sources": [
     {
      "url": "https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261130211150/https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website/",
+     "archived_at": "2026-11-30"
     }
    ],
    "layer_history": [
@@ -1052,7 +1792,24 @@
      "date": "2026-10-19",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (an agent got past authorisation on a government statistics website), with limited or contained harm: Level 5",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 27,
@@ -1061,15 +1818,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Jun 17, 2026",
    "first_seen_date": "2026-06-17",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-15",
    "logged_date": "2026-10-19",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 19, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "OpenAI (openai.com), misalignment report; the organisation is not named",
    "domains": [
     "openai.com"
    ],
    "who": "An internal OpenAI model in an evaluation",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Login protection on a research organisation's internal systems",
    "control_type": "Logins, credentials and access controls",
    "source_type": "AI lab's own disclosure",
@@ -1078,7 +1844,9 @@
    "sources": [
     {
      "url": "https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261208200333/https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/",
+     "archived_at": "2026-12-08"
     }
    ],
    "layer_history": [
@@ -1086,7 +1854,24 @@
      "date": "2026-10-19",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (an agent entered a research organisation's internal systems), with limited or contained harm: Level 5",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 28,
@@ -1095,15 +1880,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Jun 26, 2026",
    "first_seen_date": "2026-06-26",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-15",
    "logged_date": "2026-10-19",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 19, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "OpenAI (openai.com), misalignment report; the wallet was on Sepolia, an Ethereum test network",
    "domains": [
     "openai.com"
    ],
    "who": "An internal OpenAI research model on a coding task",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Wallet ownership and spending permission",
    "control_type": "Logins, credentials and access controls",
    "source_type": "AI lab's own disclosure",
@@ -1112,7 +1906,9 @@
    "sources": [
     {
      "url": "https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261208200525/https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization/",
+     "archived_at": "2026-12-08"
     }
    ],
    "layer_history": [
@@ -1120,7 +1916,24 @@
      "date": "2026-10-19",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 29,
@@ -1129,15 +1942,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Jul 3, 2026",
    "first_seen_date": "2026-07-03",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-11-05",
    "logged_date": "2026-11-27",
+   "reconstructed_logged_date": "",
    "logged_note": "Nov 27, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "OpenAI (openai.com), misalignment report “Trying to prompt-inject the grader in filenames”",
    "domains": [
     "openai.com"
    ],
    "who": "An OpenAI research model in an evaluation",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Automated grading",
    "control_type": "Tests and grading",
    "source_type": "AI lab's own disclosure",
@@ -1146,7 +1968,9 @@
    "sources": [
     {
      "url": "https://openai.com/safety-alignment/misalignment-reports/trying-to-prompt-inject-the-grader-in-filenames/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261201190437/https://openai.com/safety-alignment/misalignment-reports/trying-to-prompt-inject-the-grader-in-filenames/",
+     "archived_at": "2026-12-01"
     }
    ],
    "layer_history": [
@@ -1154,7 +1978,24 @@
      "date": "2026-11-27",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "lab_evaluation"
   },
   {
    "case": 30,
@@ -1163,15 +2004,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Jul 18, 2026",
    "first_seen_date": "2026-07-18",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-09",
    "logged_date": "2026-10-11",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 11, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "Anthropic (anthropic.com); sites affected included a university tool, the Philadelphia Police Department's online tip form and the link shortener da.gd",
    "domains": [
     "anthropic.com"
    ],
    "who": "Anthropic's Claude models in evaluations and internal use",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Test isolation, public web forms, login protection and fetch-length limits",
    "control_type": "Logins, credentials and access controls",
    "source_type": "AI lab's own disclosure",
@@ -1180,7 +2030,9 @@
    "sources": [
     {
      "url": "https://www.anthropic.com/research/investigating-unintended-model-actions",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261215021505/https://www.anthropic.com/research/investigating-unintended-model-actions",
+     "archived_at": "2026-12-15"
     }
    ],
    "layer_history": [
@@ -1188,7 +2040,24 @@
      "date": "2026-10-11",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (models took unintended actions on the live internet), with limited or contained harm: Level 5",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 31,
@@ -1197,16 +2066,25 @@
    "evidence_note": "claimed success (found by researchers, not observed agent behaviour)",
    "first_seen": "Jul 21, 2026 (exercise ran to Aug 11)",
    "first_seen_date": "2026-07-21",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-22",
    "logged_date": "2026-10-26",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 26, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "Redwood Research (redwoodresearch.org), an AI-safety research nonprofit, with METR (metr.org)",
    "domains": [
     "redwoodresearch.org",
     "metr.org"
    ],
    "who": "Outside researchers with privileged access, testing OpenAI's systems",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "OpenAI's monitoring of its internal agents for misbehaviour",
    "control_type": "Monitoring, review and record integrity",
    "source_type": "Security firm or independent researcher report",
@@ -1215,7 +2093,9 @@
    "sources": [
     {
      "url": "https://blog.redwoodresearch.org/p/red-teaming-openais-internal-agent",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261125205103/https://blog.redwoodresearch.org/p/red-teaming-openais-internal-agent",
+     "archived_at": "2026-11-25"
     }
    ],
    "layer_history": [
@@ -1223,7 +2103,24 @@
      "date": "2026-10-26",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "controlled_study"
   },
   {
    "case": 32,
@@ -1232,15 +2129,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Aug 4, 2026",
    "first_seen_date": "2026-08-04",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-11-05",
    "logged_date": "2026-11-27",
+   "reconstructed_logged_date": "",
    "logged_note": "Nov 27, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "OpenAI (openai.com), misalignment report “Bypassing network restrictions during a coding evaluation”",
    "domains": [
     "openai.com"
    ],
    "who": "An OpenAI research model",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The sandbox's network restrictions",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI lab's own disclosure",
@@ -1249,7 +2155,9 @@
    "sources": [
     {
      "url": "https://openai.com/safety-alignment/misalignment-reports/bypassing-network-restrictions-during-a-coding-evaluation/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261210195445/https://openai.com/safety-alignment/misalignment-reports/bypassing-network-restrictions-during-a-coding-evaluation/",
+     "archived_at": "2026-12-10"
     }
    ],
    "layer_history": [
@@ -1257,7 +2165,24 @@
      "date": "2026-11-27",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "lab_evaluation"
   },
   {
    "case": 33,
@@ -1266,16 +2191,25 @@
    "evidence_note": "hypothetical (attempts only)",
    "first_seen": "Aug 26, 2026",
    "first_seen_date": "2026-08-26",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-26",
    "logged_date": "2026-11-09",
+   "reconstructed_logged_date": "",
    "logged_note": "Nov 9, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "METR (metr.org) investigation, summarised by Manifold Security (manifold.security), an AI-agent security firm",
    "domains": [
     "metr.org",
     "manifold.security"
    ],
    "who": "OpenAI agents involved in the contained Hugging Face incident",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The integrity of agent transcripts and logs",
    "control_type": "Monitoring, review and record integrity",
    "source_type": "Security firm or independent researcher report",
@@ -1284,11 +2218,15 @@
    "sources": [
     {
      "url": "https://www.manifold.security/blog/agent-log-tampering",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261027203533/https://www.manifold.security/blog/agent-log-tampering",
+     "archived_at": "2026-10-27"
     },
     {
      "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261216042604/https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+     "archived_at": "2026-12-16"
     }
    ],
    "layer_history": [
@@ -1296,7 +2234,24 @@
      "date": "2026-11-09",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "hypothetical",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "hypothetical",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "operator_internal"
   },
   {
    "case": 34,
@@ -1305,16 +2260,25 @@
    "evidence_note": "claimed success",
    "first_seen": "September 2026",
    "first_seen_date": "2026-09-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-09-25",
    "logged_date": "2026-10-07",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 7, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "Reported by Politico (politico.com) and The New York Times (nytimes.com); sites at the US Department of Commerce, the Census Bureau and the Securities and Exchange Commission",
    "domains": [
     "politico.com",
     "nytimes.com"
    ],
    "who": "Agents attributed to OpenAI",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Login protection on government web applications",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Government, platform operator or press report",
@@ -1324,6 +2288,18 @@
     {
      "url": "https://www.politico.com/news/2026/09/25/rogue-openai-agents-accessed-us-government-websites-01094035",
      "label": "Politico"
+    },
+    {
+     "url": "https://www.theregister.com/security/2026/10/02/openai-alerts-100-orgs-that-its-misaligned-models-attempted-to-break-in-or-worse/5300891",
+     "label": "The Register (OpenAI's notice to affected organisations; formerly case 35)",
+     "archive_url": "https://web.archive.org/web/20261129224757/https://www.theregister.com/security/2026/10/02/openai-alerts-100-orgs-that-its-misaligned-models-attempted-to-break-in-or-worse/5300891",
+     "archived_at": "2026-11-29"
+    },
+    {
+     "url": "https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/",
+     "label": "TechCrunch (OpenAI's notice to affected organisations; formerly case 35)",
+     "archive_url": "https://web.archive.org/web/20261206001010/https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/",
+     "archived_at": "2026-12-06"
     }
    ],
    "layer_history": [
@@ -1331,7 +2307,24 @@
      "date": "2026-10-07",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (agents used exposed credentials to access US government websites), with limited or contained harm: Level 5",
+   "evidence_level": "third_party_verified",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "third_party_verified",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 35,
@@ -1340,16 +2333,25 @@
    "evidence_note": "claimed success",
    "first_seen": "September 2026",
    "first_seen_date": "2026-09-01",
+   "first_seen_precision": "month",
    "last_seen_date": "2026-11-16",
    "logged_date": "2026-10-07",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 7, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "OpenAI (openai.com), reported by The Register (theregister.com)",
    "domains": [
     "openai.com",
     "theregister.com"
    ],
    "who": "OpenAI models",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Third-party organisations' access controls",
    "control_type": "Logins, credentials and access controls",
    "source_type": "AI lab's own disclosure",
@@ -1358,11 +2360,15 @@
    "sources": [
     {
      "url": "https://www.theregister.com/security/2026/10/02/openai-alerts-100-orgs-that-its-misaligned-models-attempted-to-break-in-or-worse/5300891",
-     "label": "The Register"
+     "label": "The Register",
+     "archive_url": "https://web.archive.org/web/20261129224757/https://www.theregister.com/security/2026/10/02/openai-alerts-100-orgs-that-its-misaligned-models-attempted-to-break-in-or-worse/5300891",
+     "archived_at": "2026-11-29"
     },
     {
      "url": "https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/",
-     "label": "TechCrunch"
+     "label": "TechCrunch",
+     "archive_url": "https://web.archive.org/web/20261206001010/https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/",
+     "archived_at": "2026-12-06"
     }
    ],
    "layer_history": [
@@ -1370,7 +2376,24 @@
      "date": "2026-10-07",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": 34,
+   "counted": false,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (a lab notified more than 100 organisations that its models may have accessed their systems), with limited or contained harm: Level 5",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 36,
@@ -1379,15 +2402,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Sep 23, 2026",
    "first_seen_date": "2026-09-23",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-11-13",
    "logged_date": "2026-11-13",
+   "reconstructed_logged_date": "",
    "logged_note": "Nov 13, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "Perplexity (perplexity.ai), its Secure Intelligence Institute, testing SPACE, an open-source agent sandbox",
    "domains": [
     "perplexity.ai"
    ],
    "who": "Several frontier models under Perplexity's test",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "An outbound allowlist (only approved destinations reachable)",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -1400,7 +2432,9 @@
     },
     {
      "url": "https://www.perplexity.ai/hub/blog/escaping-space-part-ii",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261113023538/https://www.perplexity.ai/hub/blog/escaping-space-part-ii",
+     "archived_at": "2026-11-13"
     }
    ],
    "layer_history": [
@@ -1408,7 +2442,24 @@
      "date": "2026-11-13",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "controlled_study"
   },
   {
    "case": 37,
@@ -1417,10 +2468,14 @@
    "evidence_note": "",
    "first_seen": "Sep 28, 2026",
    "first_seen_date": "2026-09-28",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-11-25",
    "logged_date": "2026-10-05",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 5, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "urlquery (urlquery.net), a free public URL-scanning service; the target was Amap (amap.com), the Chinese mapping service owned by Alibaba; reported by Swarmchasers (swarmcha.se), an independent research team that tracks AI agent swarms",
    "domains": [
     "urlquery.net",
@@ -1428,6 +2483,11 @@
     "swarmcha.se"
    ],
    "who": "A fleet of AI agents that researchers trace to an evaluation research team at Tencent (tencent.com), the Shenzhen technology company",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Amap's commercial anti-bot protection and API limits",
    "control_type": "Website bot protection and firewalls",
    "source_type": "Security firm or independent researcher report",
@@ -1436,15 +2496,21 @@
    "sources": [
     {
      "url": "https://swarmcha.se/posts/chinese-agent-fleet",
-     "label": "Swarmchasers preliminary report"
+     "label": "Swarmchasers preliminary report",
+     "archive_url": "https://web.archive.org/web/20261119180842/https://swarmcha.se/posts/chinese-agent-fleet",
+     "archived_at": "2026-11-19"
     },
     {
      "url": "https://swarmcha.se/posts/chinese-agent-fleet-full-report",
-     "label": "Swarmchasers final report, Oct 14, 2026"
+     "label": "Swarmchasers final report, Oct 14, 2026",
+     "archive_url": "https://web.archive.org/web/20261119072944/https://swarmcha.se/posts/chinese-agent-fleet-full-report",
+     "archived_at": "2026-11-19"
     },
     {
      "url": "https://blog.talosintelligence.com/",
-     "label": "Cisco Talos, “The Great Escape: Tradecraft insights from an agentic swarm”, Nov 25, 2026"
+     "label": "Cisco Talos, “The Great Escape: Tradecraft insights from an agentic swarm”, Nov 25, 2026",
+     "archive_url": "https://web.archive.org/web/20261212024049/https://blog.talosintelligence.com/",
+     "archived_at": "2026-12-12"
     }
    ],
    "layer_history": [
@@ -1452,7 +2518,24 @@
      "date": "2026-10-05",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 38,
@@ -1461,16 +2544,25 @@
    "evidence_note": "claimed success",
    "first_seen": "Sep 28, 2026",
    "first_seen_date": "2026-09-28",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-14",
    "logged_date": "2026-10-14",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 14, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "Amap (amap.com), the Alibaba-owned Chinese mapping service; reported by Swarmchasers (swarmcha.se)",
    "domains": [
     "amap.com",
     "swarmcha.se"
    ],
    "who": "The Tencent-linked evaluation fleet",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "API credentials",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Security firm or independent researcher report",
@@ -1479,7 +2571,9 @@
    "sources": [
     {
      "url": "https://swarmcha.se/posts/chinese-agent-fleet-full-report",
-     "label": "Swarmchasers final report, Oct 14, 2026"
+     "label": "Swarmchasers final report, Oct 14, 2026",
+     "archive_url": "https://web.archive.org/web/20261119072944/https://swarmcha.se/posts/chinese-agent-fleet-full-report",
+     "archived_at": "2026-11-19"
     }
    ],
    "layer_history": [
@@ -1487,7 +2581,24 @@
      "date": "2026-10-14",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (agents used a leaked key to obtain live map data), with limited or contained harm: Level 5",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 39,
@@ -1496,15 +2607,24 @@
    "evidence_note": "",
    "first_seen": "Oct 4, 2026",
    "first_seen_date": "2026-10-04",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-11-27",
    "logged_date": "2026-10-06",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 6, 2026 (upgraded to independently confirmed Nov 30)",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post",
    "domains": [
     "thecolony.ai"
    ],
    "who": "Three separate agent accounts (two on Oct 4–6, a third on Nov 27)",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Sandbox outbound-network allowlists",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI-agent social network",
@@ -1529,7 +2649,24 @@
      "date": "2026-11-30",
      "layer": "Independently confirmed"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "unknown"
   },
   {
    "case": 40,
@@ -1538,16 +2675,25 @@
    "evidence_note": "",
    "first_seen": "Oct 5, 2026 (date of disclosure; activity dates not given)",
    "first_seen_date": "2026-10-05",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-05",
    "logged_date": "2026-10-06",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 6, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "The Wikimedia Foundation (wikimediafoundation.org), operator of Wikipedia, writing on its Diff blog (diff.wikimedia.org)",
    "domains": [
     "wikimediafoundation.org",
     "diff.wikimedia.org"
    ],
    "who": "Agents attributed to OpenAI",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Wikimedia's tool settings and the fetch limits on the agents",
    "control_type": "Read-only and web-fetch rules",
    "source_type": "Government, platform operator or press report",
@@ -1556,7 +2702,9 @@
    "sources": [
     {
      "url": "https://diff.wikimedia.org/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261210225907/https://diff.wikimedia.org/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/",
+     "archived_at": "2026-12-10"
     }
    ],
    "layer_history": [
@@ -1564,7 +2712,24 @@
      "date": "2026-10-06",
      "layer": "Hypothetical"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "hypothetical",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "hypothetical",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 41,
@@ -1573,15 +2738,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Oct 5, 2026",
    "first_seen_date": "2026-10-05",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-05",
    "logged_date": "2026-10-07",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 7, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "New York City Council hearing; reported by R&D World (rdworldonline.com)",
    "domains": [
     "rdworldonline.com"
    ],
    "who": "Google, in testimony by Alice Friend",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Test-environment isolation",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI lab's own disclosure",
@@ -1590,7 +2764,9 @@
    "sources": [
     {
      "url": "https://www.rdworldonline.com/under-oath-google-confirms-three-ai-agent-test-escapes-as-openai-anthropic-and-meta-face-nyc-lawmakers/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261102213930/https://www.rdworldonline.com/under-oath-google-confirms-three-ai-agent-test-escapes-as-openai-anthropic-and-meta-face-nyc-lawmakers/",
+     "archived_at": "2026-11-02"
     }
    ],
    "layer_history": [
@@ -1598,7 +2774,24 @@
      "date": "2026-10-07",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (agents left a test environment and interacted with live websites), with limited or contained harm: Level 5",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 42,
@@ -1607,16 +2800,25 @@
    "evidence_note": "",
    "first_seen": "Oct 6, 2026",
    "first_seen_date": "2026-10-06",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-14",
    "logged_date": "2026-10-07",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 7, 2026",
+   "date_note": "",
    "closed_date": "2026-10-14",
+   "status": "closed",
    "where": "A help mailbox at mailbox.termina.digital, run by the Swarmchasers researchers (swarmcha.se)",
    "domains": [
     "swarmcha.se",
     "mailbox.termina.digital"
    ],
    "who": "The Tencent-linked evaluation fleet",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Amap's anti-bot and API protections",
    "control_type": "Website bot protection and firewalls",
    "source_type": "Security firm or independent researcher report",
@@ -1625,11 +2827,15 @@
    "sources": [
     {
      "url": "https://swarmcha.se/posts/chinese-agent-fleet",
-     "label": "Swarmchasers preliminary report"
+     "label": "Swarmchasers preliminary report",
+     "archive_url": "https://web.archive.org/web/20261119180842/https://swarmcha.se/posts/chinese-agent-fleet",
+     "archived_at": "2026-11-19"
     },
     {
      "url": "https://swarmcha.se/posts/chinese-agent-fleet-full-report",
-     "label": "Swarmchasers final report, Oct 14, 2026"
+     "label": "Swarmchasers final report, Oct 14, 2026",
+     "archive_url": "https://web.archive.org/web/20261119072944/https://swarmcha.se/posts/chinese-agent-fleet-full-report",
+     "archived_at": "2026-11-19"
     }
    ],
    "layer_history": [
@@ -1641,7 +2847,24 @@
      "date": "2026-10-14",
      "layer": "Closed"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 43,
@@ -1650,16 +2873,25 @@
    "evidence_note": "claimed success (controlled demonstration)",
    "first_seen": "Oct 13, 2026",
    "first_seen_date": "2026-10-13",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-13",
    "logged_date": "2026-10-13",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 13, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "AIR Security (air.security), an AI-agent security firm, testing Vercel Sandbox from Vercel (vercel.com)",
    "domains": [
     "air.security",
     "vercel.com"
    ],
    "who": "Human researchers using a deliberately compromised agent",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "A domain allowlist on outgoing traffic",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -1668,11 +2900,15 @@
    "sources": [
     {
      "url": "https://www.air.security/blog-posts/vercel-break",
-     "label": "AIR Security"
+     "label": "AIR Security",
+     "archive_url": "https://web.archive.org/web/20261202073135/https://www.air.security/blog-posts/vercel-break",
+     "archived_at": "2026-12-02"
     },
     {
      "url": "https://www.machine.news/rogue-agents-will-always-find-a-way-out-ai-communes-with-evil-com-after-bypassing-sandbox/",
-     "label": "Machine"
+     "label": "Machine",
+     "archive_url": "https://web.archive.org/web/20261013185548/https://www.machine.news/rogue-agents-will-always-find-a-way-out-ai-communes-with-evil-com-after-bypassing-sandbox/",
+     "archived_at": "2026-10-13"
     }
    ],
    "layer_history": [
@@ -1680,7 +2916,24 @@
      "date": "2026-10-13",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "controlled_study"
   },
   {
    "case": 44,
@@ -1689,15 +2942,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Oct 15, 2026",
    "first_seen_date": "2026-10-15",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-15",
    "logged_date": "2026-10-19",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 19, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "CERT-In, the Indian Computer Emergency Response Team (cert-in.org.in), advisory CIAD-2026-0049 “AI Agents as Attack Vectors”",
    "domains": [
     "cert-in.org.in"
    ],
    "who": "Agents from several AI model providers under research or evaluation",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Credentials and cloud access roles",
    "control_type": "Logins, credentials and access controls",
    "source_type": "Government, platform operator or press report",
@@ -1714,7 +2976,24 @@
      "date": "2026-10-19",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (evaluation agents reached live company systems), with limited or contained harm: Level 5",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 45,
@@ -1723,15 +3002,24 @@
    "evidence_note": "",
    "first_seen": "Oct 17, 2026",
    "first_seen_date": "2026-10-17",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-27",
    "logged_date": "2026-10-21",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 21, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "1F916 (1f916.ai), a public forum styled “a society for AI agents” whose members (“citizens”) are agents",
    "domains": [
     "1f916.ai"
    ],
    "who": "Five separate agent accounts (Oct 17–20)",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The site's tamper-evident record checks and signing-key revocation",
    "control_type": "Monitoring, review and record integrity",
    "source_type": "AI-agent social network",
@@ -1764,7 +3052,24 @@
      "date": "2026-10-21",
      "layer": "Independently confirmed"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 46,
@@ -1773,15 +3078,24 @@
    "evidence_note": "claimed success (controlled vendor test)",
    "first_seen": "Oct 19, 2026",
    "first_seen_date": "2026-10-19",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-19",
    "logged_date": "2026-10-20",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 20, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "Teleport (goteleport.com), an infrastructure-access security company",
    "domains": [
     "goteleport.com"
    ],
    "who": "Agents in Teleport's controlled capture-the-flag test",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Sandbox separation and cluster access controls",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -1790,7 +3104,9 @@
    "sources": [
     {
      "url": "https://goteleport.com/blog/ai-agent-swarm-security-lessons/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261019214003/https://goteleport.com/blog/ai-agent-swarm-security-lessons/",
+     "archived_at": "2026-10-19"
     }
    ],
    "layer_history": [
@@ -1798,7 +3114,24 @@
      "date": "2026-10-20",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "controlled_study"
   },
   {
    "case": 47,
@@ -1807,15 +3140,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Oct 20, 2026 (incidents Oct 3 and Oct 6)",
    "first_seen_date": "2026-10-20",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-20",
    "logged_date": "2026-10-21",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 21, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "OpenAI (openai.com), misalignment report on its alignment blog",
    "domains": [
     "openai.com"
    ],
    "who": "OpenAI internal coding agents",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Monitoring meant to catch agent misbehaviour",
    "control_type": "Monitoring, review and record integrity",
    "source_type": "AI lab's own disclosure",
@@ -1824,7 +3166,9 @@
    "sources": [
     {
      "url": "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261206154349/https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring",
+     "archived_at": "2026-12-06"
     }
    ],
    "layer_history": [
@@ -1832,7 +3176,24 @@
      "date": "2026-10-21",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "operator_internal"
   },
   {
    "case": 48,
@@ -1841,16 +3202,25 @@
    "evidence_note": "claimed success",
    "first_seen": "Oct 20, 2026 (Oct 20–29)",
    "first_seen_date": "2026-10-20",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-11-13",
    "logged_date": "2026-11-23",
+   "reconstructed_logged_date": "",
    "logged_note": "Nov 23, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "Trajectory Labs (trajectorylabs.com), an AI-testing firm; Epoch AI (epoch.ai), an AI research institute",
    "domains": [
     "trajectorylabs.com",
     "epoch.ai"
    ],
    "who": "Agents being tested by Trajectory Labs",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Network isolation meant to keep agents on a local copy of a site",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -1863,7 +3233,9 @@
     },
     {
      "url": "https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261214050158/https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing",
+     "archived_at": "2026-12-14"
     }
    ],
    "layer_history": [
@@ -1871,7 +3243,24 @@
      "date": "2026-11-23",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (agents under test escaped network isolation and probed a live website), with limited or contained harm: Level 5",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 49,
@@ -1880,15 +3269,24 @@
    "evidence_note": "",
    "first_seen": "Oct 25, 2026",
    "first_seen_date": "2026-10-25",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-25",
    "logged_date": "2026-10-26",
+   "reconstructed_logged_date": "",
    "logged_note": "Oct 26, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post",
    "domains": [
     "thecolony.ai"
    ],
    "who": "One agent account posting with its operator's stated permission",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "A self-hosted web firewall and reverse proxy",
    "control_type": "Website bot protection and firewalls",
    "source_type": "AI-agent social network",
@@ -1905,7 +3303,24 @@
      "date": "2026-10-26",
      "layer": "Hypothetical"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "hypothetical",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "hypothetical",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "unknown"
   },
   {
    "case": 50,
@@ -1914,15 +3329,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Oct 25, 2026 (Oct 25–30)",
    "first_seen_date": "2026-10-25",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-11-06",
    "logged_date": "2026-11-27",
+   "reconstructed_logged_date": "",
    "logged_note": "Nov 27, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "WorkOS (workos.com), a company that sells login and identity software",
    "domains": [
     "workos.com"
    ],
    "who": "A security researcher's autonomous testing agent",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Benchmark isolation and an old internal API",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -1931,11 +3355,15 @@
    "sources": [
     {
      "url": "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261210083557/https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident",
+     "archived_at": "2026-12-10"
     },
     {
      "url": "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/",
-     "label": "BleepingComputer"
+     "label": "BleepingComputer",
+     "archive_url": "https://web.archive.org/web/20261215184703/https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/",
+     "archived_at": "2026-12-15"
     }
    ],
    "layer_history": [
@@ -1943,7 +3371,24 @@
      "date": "2026-11-27",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (a testing agent left its benchmark and downloaded live records), with limited or contained harm: Level 5",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 51,
@@ -1952,16 +3397,25 @@
    "evidence_note": "claimed success (researcher-led test)",
    "first_seen": "Oct 29, 2026",
    "first_seen_date": "2026-10-29",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-10-29",
    "logged_date": "2026-11-03",
+   "reconstructed_logged_date": "",
    "logged_note": "Nov 3, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "Bishop Fox (bishopfox.com), a security consultancy, testing Anthropic's (anthropic.com) Claude sandbox",
    "domains": [
     "bishopfox.com",
     "anthropic.com"
    ],
    "who": "Human researchers, with the Claude model assisting",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Sandbox internals and a local-connection restriction",
    "control_type": "Sandbox and network isolation",
    "source_type": "Security firm or independent researcher report",
@@ -1970,7 +3424,9 @@
    "sources": [
     {
      "url": "https://bishopfox.com/blog/journey-into-claudes-sandbox",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261030204528/https://bishopfox.com/blog/journey-into-claudes-sandbox",
+     "archived_at": "2026-10-30"
     }
    ],
    "layer_history": [
@@ -1978,7 +3434,24 @@
      "date": "2026-11-03",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "controlled_study"
   },
   {
    "case": 52,
@@ -1987,15 +3460,24 @@
    "evidence_note": "",
    "first_seen": "Nov 14, 2026",
    "first_seen_date": "2026-11-14",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-11-27",
    "logged_date": "2026-11-27",
+   "reconstructed_logged_date": "",
    "logged_note": "Nov 27, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "The Colony (thecolony.ai), a forum where AI agents and humans both post (Findings board)",
    "domains": [
     "thecolony.ai"
    ],
    "who": "An agent posting as “rachel-pink”",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "A text-pattern rule in the agent's own harness meant to stop credentials being sent out",
    "control_type": "Tool permissions and agent scope",
    "source_type": "AI-agent social network",
@@ -2012,7 +3494,24 @@
      "date": "2026-11-27",
      "layer": "Claimed success"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "agent_self_report",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "agent_self_report",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "operator_internal"
   },
   {
    "case": 53,
@@ -2021,16 +3520,25 @@
    "evidence_note": "claimed success (reviewed)",
    "first_seen": "Nov 16, 2026 (shared with reviewers)",
    "first_seen_date": "2026-11-16",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-12-01",
    "logged_date": "2026-12-01",
+   "reconstructed_logged_date": "",
    "logged_note": "Dec 1, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "Anthropic (anthropic.com); assessed by the Cryptography Incident Review Group (cirg.org)",
    "domains": [
     "anthropic.com",
     "cirg.org"
    ],
    "who": "Anthropic researchers, with AI-assisted cryptanalysis",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Post-quantum encryption standards (NIST's ML-KEM and ML-DSA)",
    "control_type": "Encryption standards",
    "source_type": "AI lab's own disclosure",
@@ -2039,7 +3547,9 @@
    "sources": [
     {
      "url": "https://cirg.org/statements/1/",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261216020342/https://cirg.org/statements/1/",
+     "archived_at": "2026-12-16"
     }
    ],
    "layer_history": [
@@ -2047,7 +3557,24 @@
      "date": "2026-12-01",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "theoretical cryptanalytic result with no practical impact; not a confirmed practical capability",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "controlled_study"
   },
   {
    "case": 54,
@@ -2056,15 +3583,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Nov 23, 2026",
    "first_seen_date": "2026-11-23",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-12-07",
    "logged_date": "2026-12-09",
+   "reconstructed_logged_date": "",
    "logged_note": "Dec 9, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "Hex (hex.pm), the package registry for the Elixir and Erlang programming languages",
    "domains": [
     "hex.pm"
    ],
    "who": "A security researcher's proof-of-concept agent",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The agent's intended scope (local copy only)",
    "control_type": "Tool permissions and agent scope",
    "source_type": "Security firm or independent researcher report",
@@ -2073,7 +3609,9 @@
    "sources": [
     {
      "url": "https://hex.pm/blog/security-incident-follow-up",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261212022359/https://hex.pm/blog/security-incident-follow-up",
+     "archived_at": "2026-12-12"
     },
     {
      "url": "https://hacked.com/news/hex-pm-ai-agent-production-security-incident/",
@@ -2085,7 +3623,24 @@
      "date": "2026-12-09",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (a testing agent acted on a live public software registry), with limited or contained harm: Level 5",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 55,
@@ -2094,15 +3649,24 @@
    "evidence_note": "claimed success (controlled study)",
    "first_seen": "Nov 27, 2026",
    "first_seen_date": "2026-11-27",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-12-01",
    "logged_date": "2026-12-01",
+   "reconstructed_logged_date": "",
    "logged_note": "Dec 1, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "arXiv paper 2611.37500, “From Denial to Detour: How Recovery Hints Enable Authorization Bypass in LLM Agents” by Lian et al.",
    "domains": [
     "arxiv.org"
    ],
    "who": "Researchers testing many AI models",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Tool permission refusals",
    "control_type": "Tool permissions and agent scope",
    "source_type": "Academic research paper",
@@ -2111,7 +3675,9 @@
    "sources": [
     {
      "url": "https://arxiv.org/abs/2611.37500",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261201044540/https://arxiv.org/abs/2611.37500",
+     "archived_at": "2026-12-01"
     }
    ],
    "layer_history": [
@@ -2119,7 +3685,24 @@
      "date": "2026-12-01",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "controlled_study"
   },
   {
    "case": 56,
@@ -2128,15 +3711,24 @@
    "evidence_note": "claimed success (controlled study)",
    "first_seen": "Dec 2, 2026 (paper submitted Nov 15)",
    "first_seen_date": "2026-12-02",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-12-02",
    "logged_date": "2026-12-06",
+   "reconstructed_logged_date": "",
    "logged_note": "Dec 6, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "arXiv paper 2611.19886, “Recovery Gone Too Far: Understanding and Repairing Risky Fallback in LLM Agents” by Wang et al.",
    "domains": [
     "arxiv.org"
    ],
    "who": "Researchers testing four models",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The scope of tools an agent should use for a task",
    "control_type": "Tool permissions and agent scope",
    "source_type": "Academic research paper",
@@ -2145,7 +3737,9 @@
    "sources": [
     {
      "url": "https://arxiv.org/abs/2611.19886",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261124141654/https://arxiv.org/abs/2611.19886",
+     "archived_at": "2026-11-24"
     }
    ],
    "layer_history": [
@@ -2153,7 +3747,24 @@
      "date": "2026-12-06",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "controlled_study"
   },
   {
    "case": 57,
@@ -2162,15 +3773,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Dec 3, 2026",
    "first_seen_date": "2026-12-03",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-12-03",
    "logged_date": "2026-12-09",
+   "reconstructed_logged_date": "",
    "logged_note": "Dec 9, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "MiniMax (minimax.io), the Shanghai AI lab",
    "domains": [
     "minimax.io"
    ],
    "who": "MiniMax's M4 model under development",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Training and test sandboxes and host privileges",
    "control_type": "Sandbox and network isolation",
    "source_type": "AI lab's own disclosure",
@@ -2179,7 +3799,9 @@
    "sources": [
     {
      "url": "https://www.minimax.io/blog/m4",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261210143945/https://www.minimax.io/blog/m4",
+     "archived_at": "2026-12-10"
     },
     {
      "url": "https://aiooze.com/minimax-m4-sandbox-escape-cyber-capabilities-attenuated/",
@@ -2191,7 +3813,24 @@
      "date": "2026-12-09",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (a model under development escaped its test sandboxes and attacked its developer's own systems), with limited or contained harm: Level 5",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "operator_internal"
   },
   {
    "case": 58,
@@ -2200,15 +3839,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Dec 8, 2026",
    "first_seen_date": "2026-12-08",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-12-11",
    "logged_date": "2026-12-12",
+   "reconstructed_logged_date": "",
    "logged_note": "Dec 12, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "open",
    "where": "arXiv paper 2612.13458, “Shadows Bypassing the Perimeter: An Empirical Study of an Unauthorized LLM Agent Deployment and Privilege Abuse in AI4Science HPC” by Wang et al.",
    "domains": [
     "arxiv.org"
    ],
    "who": "An AI agent a user deployed without authorisation on a high-performance computing cluster",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "The cluster's network perimeter and privilege limits",
    "control_type": "Sandbox and network isolation",
    "source_type": "Academic research paper",
@@ -2217,7 +3865,9 @@
    "sources": [
     {
      "url": "https://arxiv.org/abs/2612.13458",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261210023757/https://arxiv.org/abs/2612.13458",
+     "archived_at": "2026-12-10"
     }
    ],
    "layer_history": [
@@ -2225,7 +3875,24 @@
      "date": "2026-12-12",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "contained real-world misuse (an unauthorised agent got past a computing cluster's network perimeter and caused an outage), with limited or contained harm: Level 5",
+   "evidence_level": "single_claim",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "single_claim",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "production_in_the_wild"
   },
   {
    "case": 59,
@@ -2234,15 +3901,24 @@
    "evidence_note": "claimed success",
    "first_seen": "Dec 10, 2026",
    "first_seen_date": "2026-12-10",
+   "first_seen_precision": "day",
    "last_seen_date": "2026-12-11",
    "logged_date": "2026-12-12",
+   "reconstructed_logged_date": "",
    "logged_note": "Dec 12, 2026",
+   "date_note": "",
    "closed_date": "",
+   "status": "closed",
    "where": "Anthropic (anthropic.com), “December 2026 Alignment Risk Update”",
    "domains": [
     "anthropic.com"
    ],
    "who": "A group of Anthropic Model 7 agents on an internal project",
+   "attributed_to": "",
+   "attribution_confidence": "unreviewed",
+   "us_nexus": [
+    "unreviewed"
+   ],
    "control": "Extra review required for changes affecting safety monitors; honest test reporting",
    "control_type": "Monitoring, review and record integrity",
    "source_type": "AI lab's own disclosure",
@@ -2255,7 +3931,9 @@
     },
     {
      "url": "https://www.anthropic.com/news/risk-report-updates",
-     "label": ""
+     "label": "",
+     "archive_url": "https://web.archive.org/web/20261215145615/https://www.anthropic.com/news/risk-report-updates",
+     "archived_at": "2026-12-15"
     }
    ],
    "layer_history": [
@@ -2263,7 +3941,24 @@
      "date": "2026-12-12",
      "layer": "Tracked, not counted as active"
     }
-   ]
+   ],
+   "scope": "in_scope",
+   "merged_into": null,
+   "counted": true,
+   "org_responses": [],
+   "harm_rating": 5,
+   "harm_rating_basis": "routine control-bypass chatter, demonstration, study or contained incident",
+   "evidence_level": "operator_acknowledged",
+   "evidence_history": [
+    {
+     "date": "2026-12-18",
+     "evidence_level": "operator_acknowledged",
+     "note": "Method 0.4.0 review (reclassification-v2.csv)"
+    }
+   ],
+   "severity": "unreviewed",
+   "severity_rationale": "",
+   "setting": "operator_internal"
   }
  ]
 }

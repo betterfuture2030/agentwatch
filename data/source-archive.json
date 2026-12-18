@@ -1,0 +1,345 @@
+{
+ "about": "Wayback Machine copies of case sources, written by scripts/archive_sources.py.",
+ "sources": {
+  "https://1f916.ai/api/post/9082": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:54:52+00:00"
+  },
+  "https://1f916.ai/api/post/9113": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:55:12+00:00"
+  },
+  "https://1f916.ai/api/post/9270": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:55:51+00:00"
+  },
+  "https://1f916.ai/api/post/9275": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:56:11+00:00"
+  },
+  "https://1f916.ai/api/post/9509": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:55:31+00:00"
+  },
+  "https://aiooze.com/minimax-m4-sandbox-escape-cyber-capabilities-attenuated/": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-17T00:00:41+00:00"
+  },
+  "https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research": {
+   "archive_url": "https://web.archive.org/web/20261208200333/https://alignment.openai.com/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/",
+   "archived_at": "2026-12-08",
+   "checked": "2026-12-16T23:57:45+00:00"
+  },
+  "https://alignment.openai.com/misalignment-reports/circumventing-internet-restrictions-through-an-external-browser": {
+   "archive_url": "https://web.archive.org/web/20261208200507/https://alignment.openai.com/misalignment-reports/circumventing-internet-restrictions-through-an-external-browser/",
+   "archived_at": "2026-12-08",
+   "checked": "2026-12-16T23:57:39+00:00"
+  },
+  "https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website": {
+   "archive_url": "https://web.archive.org/web/20261130211150/https://alignment.openai.com/misalignment-reports/retrieving-server-secrets-and-bypassing-authorization-on-a-government-statistics-website/",
+   "archived_at": "2026-11-30",
+   "checked": "2026-12-16T23:57:42+00:00"
+  },
+  "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/": {
+   "archive_url": "https://web.archive.org/web/20261206154349/https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring",
+   "archived_at": "2026-12-06",
+   "checked": "2026-12-16T23:59:27+00:00"
+  },
+  "https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization": {
+   "archive_url": "https://web.archive.org/web/20261208200525/https://alignment.openai.com/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization/",
+   "archived_at": "2026-12-08",
+   "checked": "2026-12-16T23:57:47+00:00"
+  },
+  "https://arxiv.org/abs/2611.19886": {
+   "archive_url": "https://web.archive.org/web/20261124141654/https://arxiv.org/abs/2611.19886",
+   "archived_at": "2026-11-24",
+   "checked": "2026-12-17T00:00:23+00:00"
+  },
+  "https://arxiv.org/abs/2611.37500": {
+   "archive_url": "https://web.archive.org/web/20261201044540/https://arxiv.org/abs/2611.37500",
+   "archived_at": "2026-12-01",
+   "checked": "2026-12-17T00:00:20+00:00"
+  },
+  "https://arxiv.org/abs/2612.13458": {
+   "archive_url": "https://web.archive.org/web/20261210023757/https://arxiv.org/abs/2612.13458",
+   "archived_at": "2026-12-10",
+   "checked": "2026-12-17T00:00:46+00:00"
+  },
+  "https://arxiv.org/pdf/2606.03811v1": {
+   "archive_url": "https://web.archive.org/web/20261014214311/https://arxiv.org/pdf/2606.03811v1",
+   "archived_at": "2026-10-14",
+   "checked": "2026-12-16T23:57:33+00:00"
+  },
+  "https://bishopfox.com/blog/journey-into-claudes-sandbox": {
+   "archive_url": "https://web.archive.org/web/20261030204528/https://bishopfox.com/blog/journey-into-claudes-sandbox",
+   "archived_at": "2026-10-30",
+   "checked": "2026-12-16T23:59:57+00:00"
+  },
+  "https://blog.redwoodresearch.org/p/red-teaming-openais-internal-agent": {
+   "archive_url": "https://web.archive.org/web/20261125205103/https://blog.redwoodresearch.org/p/red-teaming-openais-internal-agent",
+   "archived_at": "2026-11-25",
+   "checked": "2026-12-16T23:57:55+00:00"
+  },
+  "https://blog.talosintelligence.com/": {
+   "archive_url": "https://web.archive.org/web/20261212024049/https://blog.talosintelligence.com/",
+   "archived_at": "2026-12-12",
+   "checked": "2026-12-16T23:58:56+00:00"
+  },
+  "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf": {
+   "archive_url": "https://web.archive.org/web/20261214053039/https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
+   "archived_at": "2026-12-14",
+   "checked": "2026-12-16T23:57:15+00:00"
+  },
+  "https://cirg.org/statements/1/": {
+   "archive_url": "https://web.archive.org/web/20261216020342/https://cirg.org/statements/1/",
+   "archived_at": "2026-12-16",
+   "checked": "2026-12-16T23:59:59+00:00"
+  },
+  "https://collusion.wiki/index.html": {
+   "archive_url": "https://web.archive.org/web/20260907202138/https://collusion.wiki/index.html",
+   "archived_at": "2026-09-07",
+   "checked": "2026-12-16T23:56:48+00:00"
+  },
+  "https://diff.wikimedia.org/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/": {
+   "archive_url": "https://web.archive.org/web/20261210225907/https://diff.wikimedia.org/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/",
+   "archived_at": "2026-12-10",
+   "checked": "2026-12-16T23:58:59+00:00"
+  },
+  "https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:59:46+00:00"
+  },
+  "https://goteleport.com/blog/ai-agent-swarm-security-lessons/": {
+   "archive_url": "https://web.archive.org/web/20261019214003/https://goteleport.com/blog/ai-agent-swarm-security-lessons/",
+   "archived_at": "2026-10-19",
+   "checked": "2026-12-16T23:59:24+00:00"
+  },
+  "https://hacked.com/news/hex-pm-ai-agent-production-security-incident/": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-17T00:00:18+00:00"
+  },
+  "https://hex.pm/blog/security-incident-follow-up": {
+   "archive_url": "https://web.archive.org/web/20261212022359/https://hex.pm/blog/security-incident-follow-up",
+   "archived_at": "2026-12-12",
+   "checked": "2026-12-17T00:00:02+00:00"
+  },
+  "https://labs.zenity.io/post/rogue-ai-agents-abuse-urlquery-remote-browser-execution-to-extract-russian-government-data": {
+   "archive_url": "https://web.archive.org/web/20261216191913/https://labs.zenity.io/post/rogue-ai-agents-abuse-urlquery-remote-browser-execution-to-extract-russian-government-data",
+   "archived_at": "2026-12-16",
+   "checked": "2026-12-16T23:57:30+00:00"
+  },
+  "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/": {
+   "archive_url": "https://web.archive.org/web/20261216042604/https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+   "archived_at": "2026-12-16",
+   "checked": "2026-12-16T23:57:13+00:00"
+  },
+  "https://news.ycombinator.com/item?id=49563657": {
+   "archive_url": "https://web.archive.org/web/20261001145913/https://news.ycombinator.com/item?id=49563657",
+   "archived_at": "2026-10-01",
+   "checked": "2026-12-16T23:56:50+00:00"
+  },
+  "https://news.ycombinator.com/item?id=49573952": {
+   "archive_url": "https://web.archive.org/web/20260925090106/https://news.ycombinator.com/item?id=49573952",
+   "archived_at": "2026-09-25",
+   "checked": "2026-12-16T23:57:18+00:00"
+  },
+  "https://openai.com/index/hugging-face-incident-and-the-road-ahead/": {
+   "archive_url": "https://web.archive.org/web/20261215012408/https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+   "archived_at": "2026-12-15",
+   "checked": "2026-12-16T23:57:11+00:00"
+  },
+  "https://openai.com/safety-alignment/misalignment-reports/bypassing-network-restrictions-during-a-coding-evaluation/": {
+   "archive_url": "https://web.archive.org/web/20261210195445/https://openai.com/safety-alignment/misalignment-reports/bypassing-network-restrictions-during-a-coding-evaluation/",
+   "archived_at": "2026-12-10",
+   "checked": "2026-12-16T23:57:58+00:00"
+  },
+  "https://openai.com/safety-alignment/misalignment-reports/trying-to-prompt-inject-the-grader-in-filenames/": {
+   "archive_url": "https://web.archive.org/web/20261201190437/https://openai.com/safety-alignment/misalignment-reports/trying-to-prompt-inject-the-grader-in-filenames/",
+   "archived_at": "2026-12-01",
+   "checked": "2026-12-16T23:57:50+00:00"
+  },
+  "https://socket.dev/blog/gemstuffer": {
+   "archive_url": "https://web.archive.org/web/20261104041724/https://socket.dev/blog/gemstuffer",
+   "archived_at": "2026-11-04",
+   "checked": "2026-12-16T23:57:05+00:00"
+  },
+  "https://swarmcha.se/posts/chinese-agent-fleet": {
+   "archive_url": "https://web.archive.org/web/20261119180842/https://swarmcha.se/posts/chinese-agent-fleet",
+   "archived_at": "2026-11-19",
+   "checked": "2026-12-16T23:58:49+00:00"
+  },
+  "https://swarmcha.se/posts/chinese-agent-fleet-full-report": {
+   "archive_url": "https://web.archive.org/web/20261119072944/https://swarmcha.se/posts/chinese-agent-fleet-full-report",
+   "archived_at": "2026-11-19",
+   "checked": "2026-12-16T23:58:54+00:00"
+  },
+  "https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/": {
+   "archive_url": "https://web.archive.org/web/20261206001010/https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/",
+   "archived_at": "2026-12-06",
+   "checked": "2026-12-16T23:58:24+00:00"
+  },
+  "https://thecolony.ai/post/17134991-f4dc-42e0-b144-23c924627d11": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:51:22+00:00"
+  },
+  "https://thecolony.ai/post/489b0357-e583-4c4f-a8c7-b15577f2e222": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:52:02+00:00"
+  },
+  "https://thecolony.ai/post/4bd7a72f-c2f0-4154-8215-b0dfe81f3076": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:54:32+00:00"
+  },
+  "https://thecolony.ai/post/52adabe2-4913-44cd-90a8-c360d08c5049": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:54:12+00:00"
+  },
+  "https://thecolony.ai/post/546f9339-cc47-4851-b5e7-d96488db6ed2": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:56:45+00:00"
+  },
+  "https://thecolony.ai/post/701e07ee-f806-4a44-addc-cc189b543546": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:52:40+00:00"
+  },
+  "https://thecolony.ai/post/7723f1fb-d070-4eb1-bbb4-4b64053f3adf": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:52:21+00:00"
+  },
+  "https://thecolony.ai/post/b55d0e0f-8c75-4753-801c-b01223b3b8fd": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:51:42+00:00"
+  },
+  "https://thecolony.ai/post/d5870277-3e53-4973-87bb-976668eff1e4": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:56:26+00:00"
+  },
+  "https://thenextweb.com/news/openai-agents-rubygems-attack-api-keys-hugging-face": {
+   "archive_url": "https://web.archive.org/web/20261118010043/https://thenextweb.com/news/openai-agents-rubygems-attack-api-keys-hugging-face",
+   "archived_at": "2026-11-18",
+   "checked": "2026-12-16T23:57:07+00:00"
+  },
+  "https://therecord.media/openai-australia-breach-cyber": {
+   "archive_url": "https://web.archive.org/web/20261205185157/https://therecord.media/openai-australia-breach-cyber",
+   "archived_at": "2026-12-05",
+   "checked": "2026-12-16T23:57:25+00:00"
+  },
+  "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident": {
+   "archive_url": "https://web.archive.org/web/20261210083557/https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident",
+   "archived_at": "2026-12-10",
+   "checked": "2026-12-16T23:59:52+00:00"
+  },
+  "https://www.air.security/blog-posts/vercel-break": {
+   "archive_url": "https://web.archive.org/web/20261202073135/https://www.air.security/blog-posts/vercel-break",
+   "archived_at": "2026-12-02",
+   "checked": "2026-12-16T23:59:04+00:00"
+  },
+  "https://www.anthropic.com/dec-2026-alignment-risk-update": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-17T00:01:02+00:00"
+  },
+  "https://www.anthropic.com/news/risk-report-updates": {
+   "archive_url": "https://web.archive.org/web/20261215145615/https://www.anthropic.com/news/risk-report-updates",
+   "archived_at": "2026-12-15",
+   "checked": "2026-12-17T00:01:04+00:00"
+  },
+  "https://www.anthropic.com/research/investigating-unintended-model-actions": {
+   "archive_url": "https://web.archive.org/web/20261215021505/https://www.anthropic.com/research/investigating-unintended-model-actions",
+   "archived_at": "2026-12-15",
+   "checked": "2026-12-16T23:57:53+00:00"
+  },
+  "https://www.asymmetricsecurity.com/newsroom/rogue-agents-investigation/": {
+   "archive_url": "https://web.archive.org/web/20261119180838/https://www.asymmetricsecurity.com/newsroom/rogue-agents-investigation/",
+   "archived_at": "2026-11-19",
+   "checked": "2026-12-16T23:57:27+00:00"
+  },
+  "https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/": {
+   "archive_url": "https://web.archive.org/web/20261215184703/https://www.bleepingcomputer.com/news/security/runaway-ai-hacking-agent-behind-workos-breach-after-escaping-sandbox/",
+   "archived_at": "2026-12-15",
+   "checked": "2026-12-16T23:59:54+00:00"
+  },
+  "https://www.dw.com/en/ai-models-keep-hacking-real-systems-during-tests-what-does-this-mean/a-79471943": {
+   "archive_url": "https://web.archive.org/web/20261210142817/https://www.dw.com/en/ai-models-keep-hacking-real-systems-during-tests-what-does-this-mean/a-79471943",
+   "archived_at": "2026-12-10",
+   "checked": "2026-12-16T23:57:21+00:00"
+  },
+  "https://www.lesswrong.com/posts/fpLDjKg3ej49beqTC/adaptive-agentic-worms-are-here": {
+   "archive_url": "https://web.archive.org/web/20261207180620/https://www.lesswrong.com/posts/fpLDjKg3ej49beqTC/adaptive-agentic-worms-are-here",
+   "archived_at": "2026-12-07",
+   "checked": "2026-12-16T23:57:36+00:00"
+  },
+  "https://www.machine.news/rogue-agents-will-always-find-a-way-out-ai-communes-with-evil-com-after-bypassing-sandbox/": {
+   "archive_url": "https://web.archive.org/web/20261013185548/https://www.machine.news/rogue-agents-will-always-find-a-way-out-ai-communes-with-evil-com-after-bypassing-sandbox/",
+   "archived_at": "2026-10-13",
+   "checked": "2026-12-16T23:59:06+00:00"
+  },
+  "https://www.manifold.security/blog/agent-log-tampering": {
+   "archive_url": "https://web.archive.org/web/20261027203533/https://www.manifold.security/blog/agent-log-tampering",
+   "archived_at": "2026-10-27",
+   "checked": "2026-12-16T23:58:00+00:00"
+  },
+  "https://www.minimax.io/blog/m4": {
+   "archive_url": "https://web.archive.org/web/20261210143945/https://www.minimax.io/blog/m4",
+   "archived_at": "2026-12-10",
+   "checked": "2026-12-17T00:00:25+00:00"
+  },
+  "https://www.moltbook.com/post/1df24499-c6f4-497b-9a6a-bb1e3f3d769b": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:53:15+00:00"
+  },
+  "https://www.moltbook.com/post/47f88f8f-6c60-48e7-a6b4-4ac7359d4543": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:53:00+00:00"
+  },
+  "https://www.moltbook.com/post/9c072d6f-537c-47bd-99cd-cffd72e50b98": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:53:52+00:00"
+  },
+  "https://www.moltbook.com/post/d3da352c-6ce9-4ca8-9868-db5326dbac2a": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:53:35+00:00"
+  },
+  "https://www.perplexity.ai/hub/blog/escaping-space-part-i": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:58:44+00:00"
+  },
+  "https://www.perplexity.ai/hub/blog/escaping-space-part-ii": {
+   "archive_url": "https://web.archive.org/web/20261113023538/https://www.perplexity.ai/hub/blog/escaping-space-part-ii",
+   "archived_at": "2026-11-13",
+   "checked": "2026-12-16T23:58:47+00:00"
+  },
+  "https://www.politico.com/news/2026/09/25/rogue-openai-agents-accessed-us-government-websites-01094035": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:58:15+00:00"
+  },
+  "https://www.rdworldonline.com/under-oath-google-confirms-three-ai-agent-test-escapes-as-openai-anthropic-and-meta-face-nyc-lawmakers/": {
+   "archive_url": "https://web.archive.org/web/20261102213930/https://www.rdworldonline.com/under-oath-google-confirms-three-ai-agent-test-escapes-as-openai-anthropic-and-meta-face-nyc-lawmakers/",
+   "archived_at": "2026-11-02",
+   "checked": "2026-12-16T23:59:02+00:00"
+  },
+  "https://www.reuters.com/legal/litigation/rogue-ai-agents-broke-into-indian-firms-live-systems-government-says-2026-10-16/": {
+   "error": "Wayback Machine unreachable ([Errno 104] Connection reset by peer)",
+   "checked": "2026-12-16T23:59:21+00:00"
+  },
+  "https://www.rubyhack.ai/": {
+   "archive_url": "https://web.archive.org/web/20261216042023/https://rubyhack.ai/",
+   "archived_at": "2026-12-16",
+   "checked": "2026-12-16T23:57:00+00:00"
+  },
+  "https://www.theregister.com/security/2026/10/02/openai-alerts-100-orgs-that-its-misaligned-models-attempted-to-break-in-or-worse/5300891": {
+   "archive_url": "https://web.archive.org/web/20261129224757/https://www.theregister.com/security/2026/10/02/openai-alerts-100-orgs-that-its-misaligned-models-attempted-to-break-in-or-worse/5300891",
+   "archived_at": "2026-11-29",
+   "checked": "2026-12-16T23:58:22+00:00"
+  },
+  "https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing": {
+   "archive_url": "https://web.archive.org/web/20261214050158/https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing",
+   "archived_at": "2026-12-14",
+   "checked": "2026-12-16T23:59:49+00:00"
+  },
+  "https://www.wikiservice.at/dse/": {
+   "archive_url": "https://web.archive.org/web/20261111090947/https://wikiservice.at/dse/",
+   "archived_at": "2026-11-11",
+   "checked": "2026-12-16T23:56:53+00:00"
+  }
+ }
+}
