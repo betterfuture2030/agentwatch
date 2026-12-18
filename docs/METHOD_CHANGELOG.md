@@ -11,6 +11,24 @@ The version in force is in `data/incidents.json` (`meta.method_version`), in eve
 Entries for 0.1.0 to 0.3.0 were written after the fact on 2026-12-16, because the changes of that day were made
 without a changelog. Their version numbers were assigned retroactively.
 
+## 0.5.0 (2026-12-18, pre-release)
+
+The owner adopted the evidence model. The public headline and the chart now use it.
+
+- All 59 cases reviewed: `evidence_level`, `setting` and `status` applied from `proposals/reclassification-v2.csv`
+  (owner decision 2026-12-18), with two changes from the draft:
+  - Case 37 is a **single claim**, not third-party verified, until a specific Cisco Talos article is cited (the Talos
+    source is the blog's home page).
+  - Case 35 (OpenAI's notice to more than 100 organisations) is a later report of the incident counted as case 34. It
+    is merged into case 34 and counted once there.
+- New field `merged_into`: a case merged into another is listed under "Related, not counted" and excluded from every
+  count. This applies the existing rule that later reports update a case rather than add a new one.
+- Headline: confirmed real-world incidents, meaning operator-acknowledged or third-party verified, in production
+  systems or the operator's own systems. As of 2026-12-15: 18 all-time, 2 still open. Other evidence groups are
+  shown alongside and are not counted as confirmed.
+- The chart's primary series is open threat vectors, stacked by evidence group, with the all-time total as a line.
+- ATCON is unchanged.
+
 ## 0.4.0 (2026-12-16, pre-release)
 
 Evidence model, independence rule and data-integrity changes from the 2026-12-16 audit. **No case's published

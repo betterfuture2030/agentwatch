@@ -6,7 +6,12 @@ Data and method changes to AgentWatch, newest first. Method changes are describe
 
 Data releases are tagged `data-vYYYY.MM.DD`; checksums of the data files are in `data/SHA256SUMS`.
 
-## Unreleased (method 0.4.0, pre-release)
+## Unreleased (method 0.5.0, pre-release)
+
+- **method** Owner adopted the evidence model (method 0.5.0). The headline now reports confirmed real-world
+  incidents: 18 all-time and 2 open as of 2026-12-15. It previously reported 21 "active" cases, most of them agent
+  posts. Case 37 is rated a single claim pending a specific Cisco Talos article. Case 35 is merged into case 34, so
+  the all-time total is 58.
 
 - **method** Evidence level, setting and status added to every case as separate fields; values are `unreviewed` until
   owner review. Proposals: `proposals/reclassification-v2.csv`.

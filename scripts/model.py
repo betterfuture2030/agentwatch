@@ -20,7 +20,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 
-METHOD_VERSION = "0.4.0"
+METHOD_VERSION = "0.5.0"
 METHOD_DATE = "2026-12-16"
 SITE = "https://agentwatch.sie.life"
 DOI = "10.5281/zenodo.25253994"
@@ -147,7 +147,9 @@ CASE_FIELDS = [
     ("layer_history", "editorial", "Dated layer changes on the legacy chart."),
     ("scope", "editorial-new", "in_scope (counted) or related_out_of_scope (listed separately as 'Related, not counted' "
                                "and excluded from every count). Defaults to in_scope."),
-    ("counted", "derived", "true when scope is in_scope, so the case is included in counts."),
+    ("merged_into", "editorial-new", "Case number this case was merged into, because it is a later report of the same incident "
+                                     "(counted once, in that case). Empty when the case stands on its own."),
+    ("counted", "derived", "true when scope is in_scope and the case is not merged into another, so it is included in counts."),
     ("org_responses", "editorial-new", "Statements from named organisations (right of reply): list of {date, organisation, "
                                        "statement, url}."),
     ("harm_rating", "derived", "Reviewed ATCON harm rating (5 routine to 1 catastrophic), copied from data/threat-assessments.json."),
@@ -232,6 +234,7 @@ def migrate_case(c, meta):
     c.setdefault("severity", UNREVIEWED)
     c.setdefault("severity_rationale", "")
     c.setdefault("scope", "in_scope")
+    c.setdefault("merged_into", None)
     c.setdefault("us_nexus", [UNREVIEWED])
     c.setdefault("attributed_to", "")
     c.setdefault("attribution_confidence", UNREVIEWED)
@@ -252,7 +255,7 @@ def derive_case(c, assess, archive):
     a = assess.get(c["case"])
     c["harm_rating"] = a["harm_rating"] if a else None
     c["harm_rating_basis"] = a["basis"] if a else ""
-    c["counted"] = c.get("scope", "in_scope") == "in_scope"
+    c["counted"] = c.get("scope", "in_scope") == "in_scope" and not c.get("merged_into")
     for s in c["sources"]:
         s.pop("archive_url", None)
         s.pop("archived_at", None)
@@ -334,6 +337,7 @@ def field_schemas():
         "owasp_agentic_refs": {"type": "array", "uniqueItems": True, "items": {"type": "string", "minLength": 2}},
         "attributed_to": STR, "attribution_confidence": _enum(ATTRIBUTION),
         "scope": {"type": "string", "enum": keys(SCOPES)}, "counted": {"type": "boolean"},
+        "merged_into": {"type": ["integer", "null"], "minimum": 1},
         "org_responses": {"type": "array", "items": {"type": "object", "required": ["date", "organisation", "statement"],
                           "properties": {"date": DATE, "organisation": STR, "statement": STR, "url": STR}}},
         "setting": _enum(SETTINGS), "severity": _enum(SEVERITY), "severity_rationale": STR,

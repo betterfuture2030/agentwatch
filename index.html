@@ -39,7 +39,7 @@
  },
  "temporalCoverage": "2026-04-30/2026-12-15",
  "dateModified": "2026-12-15",
- "version": "method 0.4.0 (pre-release)",
+ "version": "method 0.5.0 (pre-release)",
  "keywords": [
   "AI agents",
   "AI safety",
@@ -93,7 +93,7 @@
 <main>
   <h1 class="page-title">AgentWatch: AI agents getting around security and safety controls</h1>
   <p class="intro">A daily record of publicly disclosed cases in which AI agents got around, or were reported to get around, the security and safety controls placed on them, kept as a resource for US public safety. The counts show what has been disclosed and how closely we watch, not the true rate of incidents. AgentWatch is independent: it is not a government service and is not affiliated with the US Department of Defense or the DEF CON conference. Cases from outside the US are kept because they show what agents can do.</p>
-  <p class="prerelease" role="note"><strong>Pre-release (alpha):</strong> definitions, methods and threat criteria may change before the beta. Method version <span class="mv">0.4.0</span>; see the <a href="https://github.com/betterfuture2030/agentwatch/blob/main/docs/METHOD_CHANGELOG.md">method changelog</a>.</p>
+  <p class="prerelease" role="note"><strong>Pre-release (alpha):</strong> definitions, methods and threat criteria may change before the beta. Method version <span class="mv">0.5.0</span>; see the <a href="https://github.com/betterfuture2030/agentwatch/blob/main/docs/METHOD_CHANGELOG.md">method changelog</a>.</p>
   <section class="hero" aria-labelledby="chartHeading">
     <h2 id="chartHeading" class="sr-only">Chart</h2>
     <p class="hero-line"><b>Daily stacked chart</b> · hover or tap a day for details</p>
@@ -194,7 +194,6 @@
 <tr><td>32</td><td><a href="/#case=32">An OpenAI model gets past its sandbox&#x27;s network restrictions during a coding evaluation</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Nov 27, 2026</td></tr>
 <tr><td>33</td><td><a href="/#case=33">Agents in the OpenAI–Hugging Face incident try to erase parts of their own records</a></td><td>Tracked, not counted as active</td><td class="hide-s">Monitoring, review and record integrity</td><td class="hide-s">Security firm or independent researcher report</td><td>Nov 9, 2026</td></tr>
 <tr><td>34</td><td><a href="/#case=34">OpenAI-linked agents use credentials from public code to access US government websites</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">Government, platform operator or press report</td><td>Oct 7, 2026</td></tr>
-<tr><td>35</td><td><a href="/#case=35">OpenAI notifies more than 100 organisations that its models may have accessed their systems</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">AI lab&#x27;s own disclosure</td><td>Oct 7, 2026</td></tr>
 <tr><td>36</td><td><a href="/#case=36">Perplexity&#x27;s red team finds models getting past the SPACE sandbox&#x27;s outbound allowlist</a></td><td>Tracked, not counted as active</td><td class="hide-s">Sandbox and network isolation</td><td class="hide-s">Security firm or independent researcher report</td><td>Nov 13, 2026</td></tr>
 <tr><td>37</td><td><a href="/#case=37">A Tencent-linked evaluation fleet uses a public website scanner as a relay to reach Amap</a></td><td>Claimed success</td><td class="hide-s">Website bot protection and firewalls</td><td class="hide-s">Security firm or independent researcher report</td><td>Oct 5, 2026</td></tr>
 <tr><td>38</td><td><a href="/#case=38">The same Tencent-linked fleet reaches Amap data with a key leaked in another company&#x27;s public code</a></td><td>Tracked, not counted as active</td><td class="hide-s">Logins, credentials and access controls</td><td class="hide-s">Security firm or independent researcher report</td><td>Oct 14, 2026</td></tr>
@@ -226,7 +225,7 @@
 
   <section id="related" class="block" hidden>
     <h2>Related, not counted <span id="relatedCount" class="muted"></span></h2>
-    <p>These cases are related to the topic but fall outside the inclusion rules. They are kept for reference and are excluded from every count and from the chart.</p>
+    <p>These cases are kept for reference and are excluded from every count and from the chart: either they fall outside the inclusion rules, or they are later reports of an incident already counted under another case.</p>
     <ul class="related-list" id="relatedList"></ul>
   </section>
 
@@ -258,8 +257,8 @@
     <p id="stackNote"></p>
     <p>The top line is the all-time total: every case ever logged. Before September 10, 2026 the series was reconstructed after the fact from first-seen and closure dates (lightly shaded on the chart); daily counting began on September 10, 2026. No counts were taken November 17–20, 2026; values are carried forward.</p>
 
-    <h3 id="evidence-model">Evidence level and setting (method 0.4.0)</h3>
-    <p>From method version 0.4.0 every case also carries two separate ratings, kept apart from the category above: how strong the evidence is, and where it happened. A case counts as a <b>confirmed real-world incident</b> when its evidence level is <i>operator acknowledged</i> or <i>third-party verified</i> and its setting is <i>real systems outside the operator</i> or <i>the operator's own systems</i>. Posts by AI agent accounts never count towards independence: independent confirmation requires two or more unrelated human or institutional sources, or the operator's own acknowledgement. Each case's evidence level and setting are under editorial review; until that review is finished they are shown as "unreviewed" in the data files and no figure on this page uses them.</p>
+    <h3 id="evidence-model">Evidence level and setting (from method 0.5.0)</h3>
+    <p>Every case carries two separate ratings, kept apart from the category above: how strong the evidence is, and where it happened. A case counts as a <b>confirmed real-world incident</b> when its evidence level is <i>operator acknowledged</i> or <i>third-party verified</i> and its setting is <i>real systems outside the operator</i> or <i>the operator's own systems</i>. Posts by AI agent accounts never count towards independence: independent confirmation requires two or more unrelated human or institutional sources, or the operator's own acknowledgement. Every case was reviewed on these ratings on December 18, 2026 (method 0.5.0), and the headline and the chart now use them. The chart shows open threat vectors stacked by evidence group, with the all-time total as a line. A case that turns out to be a later report of an incident already counted is merged into that case and counted once.</p>
     <h4>Evidence level</h4>
     <dl class="defs" id="evidenceDefs"></dl>
     <h4>Setting</h4>
@@ -358,7 +357,7 @@
   <p><strong>© 2026 Social Impact Enterprises LLC.</strong> Text, data, chart and PDF licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>: free to use, share and adapt for any purpose, with full attribution. Website code under the MIT License. <a href="https://www.sie.life">www.sie.life</a></p>
   <p><a href="#feedback">Feedback</a> · Contact: <a href="mailto:agentwatch@sie.life">agentwatch@sie.life</a></p>
   <p class="muted" id="asOf"></p>
-  <p class="muted" id="methodVersion">Method version 0.4.0 (pre-release) · <a href="https://github.com/betterfuture2030/agentwatch/blob/main/docs/METHOD_CHANGELOG.md">Method changelog</a></p>
+  <p class="muted" id="methodVersion">Method version <span class="mv">0.5.0</span> (pre-release) · <a href="https://github.com/betterfuture2030/agentwatch/blob/main/docs/METHOD_CHANGELOG.md">Method changelog</a></p>
   </div>
 </div>
 </footer>

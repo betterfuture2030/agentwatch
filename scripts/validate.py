@@ -73,10 +73,24 @@ def check_dates(c, meta, errors, warnings):
         warnings.append(f"case {c['case']}: status is closed but closed_date is empty")
 
 
+def check_merges(cases, errors):
+    by = {c["case"]: c for c in cases}
+    for c in cases:
+        m = c.get("merged_into")
+        if not m:
+            continue
+        t = by.get(m)
+        if t is None or m == c["case"]:
+            errors.append(f"case {c['case']}: merged_into {m} is not another case in the dataset")
+        elif t.get("merged_into") or t.get("scope", "in_scope") != "in_scope":
+            errors.append(f"case {c['case']}: merged_into {m}, which is itself merged or out of scope")
+
+
 def validate(root=model.ROOT):
     errors, warnings = [], []
     J = json.load(open(os.path.join(root, "data", "incidents.json"), encoding="utf-8"))
     check_schema(J, root, errors)
+    check_merges(J["cases"], errors)
     exempt = model.load_json(os.path.join(HERE, "validation_exemptions.json"), {}).get("home_page_sources", {})
     if exempt:
         warnings.append(f"{len(exempt)} home-page source(s) allowed pending owner action: " + ", ".join(exempt))

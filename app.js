@@ -558,7 +558,7 @@
     var rel = cases.filter(function (c) { return c.counted === false; });
     $("related").hidden = !rel.length; if (!rel.length) return;
     $("relatedCount").textContent = "(" + rel.length + ")";
-    $("relatedList").innerHTML = rel.map(function (c) { return '<li><button type="button" class="case-link" data-case="' + c.case + '">' + c.case + ". " + esc(c.title) + "</button></li>"; }).join("");
+    $("relatedList").innerHTML = rel.map(function (c) { return '<li><button type="button" class="case-link" data-case="' + c.case + '">' + c.case + ". " + esc(c.title) + "</button>" + (c.merged_into ? ' <span class="muted">(merged into case ' + c.merged_into + ")</span>" : "") + "</li>"; }).join("");
   }
   function renderControls() {
     var end = days[days.length - 1].date, months = [];
@@ -626,7 +626,8 @@
     h += "<dt>Dates</dt><dd>First seen: " + esc(c.first_seen) + "<br>Logged: " + esc(c.logged_note) + "<br>Last seen: " + (c.last_seen_date ? fmt(c.last_seen_date, true) : "not stated") + (c.date_note ? '<br><span class="muted">Date note: ' + esc(c.date_note) + "</span>" : "") + (c.closed_date ? "<br>Closed: " + fmt(c.closed_date, true) : "") + "</dd>";
     h += '<dt>Category on the chart, by date</dt><dd class="hist">' + c.layer_history.map(function (x) { return '<a href="#" data-goday="' + x.date + '">' + fmt(x.date, true) + "</a>: " + esc(x.layer) + (x.date < meta.live_counting_start ? ' <span class="muted">(reconstructed after the fact)</span>' : ""); }).join("<br>") + "</dd>";
     h += "<dt>Kind of source</dt><dd>" + esc(c.source_type) + "</dd>";
-    if (c.counted === false) h += '<dt>Scope</dt><dd>Related, not counted: outside the inclusion rules, so excluded from every count.</dd>';
+    if (c.merged_into) h += '<dt>Merged</dt><dd>A later report of the same incident as <button type="button" class="case-link" data-case="' + c.merged_into + '">case ' + c.merged_into + '</button>, so it is counted once, there.</dd>';
+    else if (c.counted === false) h += '<dt>Scope</dt><dd>Related, not counted: outside the inclusion rules, so excluded from every count.</dd>';
     if (c.org_responses && c.org_responses.length) h += '<dt>Statements from named organisations</dt><dd>' + c.org_responses.map(function (r) { return '<div class="org-resp"><b>' + esc(r.organisation) + "</b>" + (r.date ? ", " + fmt(r.date, true) : "") + ": " + esc(r.statement) + (r.url ? ' <a href="' + esc(r.url) + '" rel="noopener nofollow" target="_blank">(source)</a>' : "") + "</div>"; }).join("") + "</dd>";
     h += '<dt>Sources</dt><dd><ul class="src">' + c.sources.map(function (s) { return "<li>" + (s.url ? '<a href="' + esc(s.url) + '" rel="noopener nofollow" target="_blank">' + esc(s.url) + "</a>" : "") + (s.label ? " " + esc(s.label) : "") + (s.archive_url ? ' <a class="arch" href="' + esc(s.archive_url) + '" rel="noopener nofollow" target="_blank">(archived copy' + (s.archived_at ? ", " + fmt(s.archived_at, true) : "") + ")</a>" : "") + "</li>"; }).join("") + "</ul></dd>";
     h += "</dl>";

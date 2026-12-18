@@ -1,7 +1,7 @@
 {
  "about": "Stable summary of the latest AgentWatch figures. Field names here are kept stable across releases.",
  "as_of": "2026-12-15",
- "method_version": "0.4.0",
+ "method_version": "0.5.0",
  "release_stage": "pre-release (alpha)",
  "atcon": {
   "level": 5,
@@ -14,8 +14,8 @@
   "claimed": 12,
   "confirmed": 6,
   "closed": 4,
-  "tracked": 34,
-  "all_time": 59
+  "tracked": 33,
+  "all_time": 58
  },
  "new_cases_last_7_days": 4,
  "files": {
